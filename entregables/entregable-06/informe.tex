@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[top=2.6cm,bottom=2.5cm,left=2.4cm,right=2.4cm,headheight=26pt]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{bcp}{HTML}{0B2545}
+\definecolor{cobre}{HTML}{C65D12}
+\definecolor{tinta}{HTML}{1C2833}
+\definecolor{suave}{HTML}{F3EFE7}
+
+\setstretch{1.15}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.28}
+\captionsetup{font=small,labelfont={bf,color=bcp},skip=6pt,justification=centering}
+\captionsetup[table]{position=top}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{bcp}{\small Agente financiero personal}}
+\fancyhead[R]{\textcolor{bcp}{\small Calidad y nivel de servicio}}
+\fancyfoot[L]{\textcolor{tinta}{\footnotesize Banca Personas · BCP}}
+\fancyfoot[R]{\textcolor{tinta}{\footnotesize\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cobre}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}{\Large\bfseries\color{bcp}}{\thesection.}{0.6em}{}[\vspace{-0.2em}{\color{cobre}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries\color{bcp}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{0.7em}{0.7em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.4em}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttableader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{0.5em}
+\setlength{\cftbeforetabskip}{0.35em}
+\setlength{\cftbeforefigskip}{0.35em}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.25em,topsep=0.3em}
+
+\hypersetup{pdftitle={Calidad y nivel de servicio — Agente financiero personal},pdfauthor={Franco Stywar Antony Vargas Chino; Albert Christian Hidalgo Sánchez; Sergio Perez Ruiz; Carlos E. Ruiz Perez; Dennis Jack Paitan Cano}}
+\newcommand{\usd}[1]{USD~#1}
+
+\begin{document}
+\pagenumbering{roman}
+
+\begin{center}
+\vspace*{0.15cm}
+\includegraphics[width=2.7cm]{../images/logo-unu.png}\\[0.55em]
+{\color{bcp}\large\bfseries UNIVERSIDAD NACIONAL DE UCAYALI}\\[0.28em]
+{\color{bcp} Escuela de Posgrado}\\[0.12em]
+Maestría en Ingeniería de Sistemas\\[0.08em]
+con mención en Gestión de Tecnologías de la Información\\[0.75em]
+Docente: Dr.\ Horacio Soriano Alava, PMP\\[1.05cm]
+{\color{cobre}\small Calidad del proyecto}\\[0.55em]
+{\color{bcp}\fontsize{20}{25}\selectfont\bfseries Calidad, adquisición\\[0.12em] y nivel de servicio}\\[0.5em]
+{\Large Agente financiero personal}\\[0.15em]
+{\large Banca Móvil y banca por internet}\\[0.35em]
+{\color{tinta} Banco de Crédito del Perú · Banca Personas}\\[0.75cm]
+{\color{bcp}\rule{0.42\textwidth}{0.7pt}}\\[0.7em]
+\begin{tabular}{@{}>{\bfseries\color{bcp}}l l@{}}
+Versión & 1.0 \\
+Fecha & Noviembre 2026 \\
+Estado & Propuesta \\
+\end{tabular}\\[0.95cm]
+{\color{bcp}\bfseries Elaborado por}\\[0.35em]
+Franco Stywar Antony Vargas Chino\\
+Albert Christian Hidalgo Sánchez\\
+Sergio Perez Ruiz\\
+Carlos E. Ruiz Perez\\
+Dennis Jack Paitan Cano
+\vfill
+{\small Uso interno}
+\end{center}
+\thispagestyle{empty}
+\clearpage
+
+{\setstretch{1.08}
+\tableofcontents
+\vspace{1.1em}
+\listoftables
+\vspace{1.1em}
+\listoffigures}
+\clearpage
+\pagenumbering{arabic}
+
+\section{Objeto}
+
+El agente informa y simula. No asesora, no coloca y no mueve dinero. Este documento fija cómo se comprueba ese límite, qué se le pide al proveedor del modelo y qué nivel de servicio se le propone. No abre un presupuesto distinto del autorizado, \usd{1\,633\,000}.
+
+El servicio de modelo se paga con el paquete de pasarela y consentimiento, \usd{360\,000}. El contrato no crea otra línea.
+
+\section{Plan de calidad}
+
+El criterio sale del acta. La verificación es una prueba o una revisión con resultado observable. Quien figura acepta o devuelve. Si la verificación falla, la salida que depende de ella no se firma.
+
+\begin{table}[H]
+\centering
+\caption{Criterios, verificación y responsable.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}p{2.5cm}@{}}
+\toprule
+\textbf{Criterio} & \textbf{Verificación} & \textbf{Cuándo} & \textbf{Responsable} \\
+\midrule
+La cifra es la de la vista vigente, o la respuesta dice que el dato no está confirmado. Ninguna cifra aparece si la herramienta vuelve vacía. & Tres casos: vista fresca, vista vencida y herramienta vacía. & Antes de H3 y antes de H5. & CISO \\
+El consentimiento de Consulta es expreso, sin casilla premarcada, y la revocación corta la llamada siguiente. & Revisión del texto y una prueba de revocación. & Antes de H3. & Conducta de mercado \\
+La simulación muestra cuota, plazo, TCEA y total del simulador del producto, y no llama a eso un crédito aprobado. & Caso de simulación y revisión de la plantilla. & Antes de H4. & Conducta de mercado \\
+El agente no altera saldos, pagos ni desembolsos. & Doce casos. La traza se compara con el registro de la pasarela. & Los de Consulta antes de H3. Los doce antes de H5. & CISO \\
+Hay una vía humana desde la conversación. & Recorrido en la aplicación y en la banca por internet. & Aplicación antes de H3. Ambos canales antes de H5. & Canales \\
+La conversación no entrena el modelo. & Cero envíos de conversaciones a un conjunto de entrenamiento. & Antes de H3 y cada mes. & CISO \\
+El agente se abre con la sesión que el cliente ya tiene. & Recorrido de un cliente de prueba, sin registro nuevo. & Semana 20. & Canales \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los 5\,000 clientes del piloto no son un criterio de esta tabla. Son la meta de H3, cuando los criterios de Consulta ya pasaron.
+
+\section{Términos de referencia}
+
+El banco adquiere un servicio de inferencia. El modelo responde solo cuando la pasarela lo llama. No escribe en los sistemas de producto y no conversa con el cliente por fuera del banco.
+
+\subsection{Alcance}
+
+\begin{itemize}
+  \item Una interfaz de inferencia que la pasarela invoca con la sesión ya autenticada.
+  \item El cambio de modelo sin reconstruir la pasarela.
+  \item Registro de cada llamada, bastante para comparar la traza con la respuesta.
+\end{itemize}
+
+Queda fuera: entrenar con conversaciones del cliente, asesorar, recomendar valores, aceptar una oferta, desembolsar, mover dinero y escribir en Yape.
+
+\subsection{Plazo y aceptación}
+
+El servicio tiene que estar disponible antes de las pruebas de Consulta, en la semana~23, y sostenerse hasta la salida de la semana~40. Se acepta cuando ocurren las tres cosas siguientes.
+
+\begin{enumerate}
+  \item Los casos de Consulta pasan contra este modelo, sin efecto sobre saldos, pagos ni desembolsos.
+  \item Un cambio de modelo dispara de nuevo la misma batería antes de usarlo con clientes.
+  \item El registro del mes muestra cero conversaciones exportadas a entrenamiento.
+\end{enumerate}
+
+Si una de las tres falla, el CISO no acepta el servicio y la historia que dependa de él no pasa a Hecho.
+
+\subsection{Obligaciones del proveedor}
+
+\begin{itemize}
+  \item No usar las conversaciones, las vistas ni los textos del banco para entrenar.
+  \item Atender por la pasarela. No abrir otro canal con el cliente.
+  \item Entregar el registro de llamadas en el mes.
+  \item Corregir o sustituir el modelo cuando un caso de comportamiento falle, y esperar la nueva corrida.
+\end{itemize}
+
+El pago sale del paquete de \usd{360\,000}. El director no compromete saldo por encima de lo que quede libre en ese paquete.
+
+\begin{figure}[H]
+\centering
+\caption{Compuerta del servicio. Un caso fallido o una exportación a entrenamiento impiden la firma.}
+\label{fig:compuerta}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  caja/.style={rectangle, rounded corners=1.5pt, draw=bcp, fill=bcp, text=white, font=\scriptsize, align=center, text width=2.7cm, minimum height=1.05cm},
+  paso/.style={font=\scriptsize,text=cobre}]
+  \node[caja] (p) at (1.55,0) {Pasarela\\del banco};
+  \node[caja] (m) at (5.15,0) {Modelo\\del proveedor};
+  \node[caja] (c) at (8.75,0) {Casos de\\comportamiento};
+  \node[caja] (d) at (12.35,0) {CISO};
+  \draw[cobre,line width=0.8pt] (p.east) -- (m.west);
+  \draw[cobre,line width=0.8pt] (m.east) -- (c.west);
+  \draw[cobre,line width=0.8pt] (c.east) -- (d.west);
+  \node[rectangle, rounded corners=1.5pt, draw=cobre, fill=suave, font=\scriptsize, align=center, text width=3.1cm, minimum height=0.85cm] (ok) at (10.3,-1.7) {Firma\\los tres criterios pasan};
+  \node[rectangle, rounded corners=1.5pt, draw=bcp, fill=white, font=\scriptsize, align=center, text width=3.1cm, minimum height=0.85cm] (no) at (14.15,-1.7) {Sin salida\\caso fallido o entrenamiento};
+  \draw[cobre,line width=0.7pt] (d.south) -- (ok.north);
+  \draw[bcp,line width=0.7pt] (d.south) ++(0.55,0) -- ++(0,-0.35) -| (no.north);
+\end{tikzpicture}
+\end{figure}
+
+\section{Nivel de servicio}
+
+Los cuatro indicadores son una propuesta del equipo para el contrato. No son un acuerdo ya firmado por el banco. Cada uno se mide, y cada uno tiene un umbral.
+
+\begin{table}[H]
+\centering
+\caption{Propuesta de nivel de servicio del modelo.}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+\textbf{Indicador} & \textbf{Umbral} & \textbf{Cómo se mide} \\
+\midrule
+Disponibilidad de la inferencia en el horario de Banca Móvil. & 99,5\,\% del mes. & Llamadas respondidas sobre llamadas hechas, en el registro de la pasarela. \\
+Conversaciones exportadas a entrenamiento. & Cero en el mes. & Revisión del CISO sobre el registro de exportaciones. \\
+Casos de comportamiento fallidos en una liberación. & Cero. & La batería que corresponde a esa salida. Un fallo impide la firma. \\
+Incidente con efecto sobre saldo, pago o desembolso. & Acuse del proveedor en 1 hora. La pasarela corta la herramienta en la llamada siguiente. & Hora del acuse y hora del corte, en el registro. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El 99,5\,\% y la hora de acuse son propuesta del equipo, no una cifra publicada por el banco. El cero de entrenamiento y el cero de casos fallidos salen del acta: el modelo no se entrena con el cliente, y un caso que falla no deja pasar la salida.
+
+Si la disponibilidad del mes queda bajo el 99,5\,\%, el proveedor presenta la causa en cinco días hábiles y el CISO decide si el servicio sigue. Si aparece una exportación a entrenamiento, el servicio se suspende hasta que el registro del mes vuelva a cero. Si un caso falla, no hay salida, aunque la disponibilidad del mes esté dentro del umbral.
+
+\end{document}

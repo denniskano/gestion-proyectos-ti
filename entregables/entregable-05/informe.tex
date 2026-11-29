@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[top=2.6cm,bottom=2.5cm,left=2.4cm,right=2.4cm,headheight=26pt]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{bcp}{HTML}{0B2545}
+\definecolor{cobre}{HTML}{C65D12}
+\definecolor{tinta}{HTML}{1C2833}
+\definecolor{suave}{HTML}{F3EFE7}
+
+\setstretch{1.15}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.28}
+\captionsetup{font=small,labelfont={bf,color=bcp},skip=6pt,justification=centering}
+\captionsetup[table]{position=top}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{bcp}{\small Agente financiero personal}}
+\fancyhead[R]{\textcolor{bcp}{\small Riesgos y valor ganado}}
+\fancyfoot[L]{\textcolor{tinta}{\footnotesize Banca Personas · BCP}}
+\fancyfoot[R]{\textcolor{tinta}{\footnotesize\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cobre}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}{\Large\bfseries\color{bcp}}{\thesection.}{0.6em}{}[\vspace{-0.2em}{\color{cobre}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries\color{bcp}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{0.7em}{0.7em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.4em}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttableader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{0.5em}
+\setlength{\cftbeforetabskip}{0.35em}
+\setlength{\cftbeforefigskip}{0.35em}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.25em,topsep=0.3em}
+
+\hypersetup{pdftitle={Riesgos y valor ganado — Agente financiero personal},pdfauthor={Franco Stywar Antony Vargas Chino; Albert Christian Hidalgo Sánchez; Sergio Perez Ruiz; Carlos E. Ruiz Perez; Dennis Jack Paitan Cano}}
+\newcommand{\usd}[1]{USD~#1}
+
+\begin{document}
+\pagenumbering{roman}
+
+\begin{center}
+\vspace*{0.15cm}
+\includegraphics[width=2.7cm]{../images/logo-unu.png}\\[0.55em]
+{\color{bcp}\large\bfseries UNIVERSIDAD NACIONAL DE UCAYALI}\\[0.28em]
+{\color{bcp} Escuela de Posgrado}\\[0.12em]
+Maestría en Ingeniería de Sistemas\\[0.08em]
+con mención en Gestión de Tecnologías de la Información\\[0.75em]
+Docente: Dr.\ Horacio Soriano Alava, PMP\\[1.05cm]
+{\color{cobre}\small Control del proyecto}\\[0.55em]
+{\color{bcp}\fontsize{20}{25}\selectfont\bfseries Riesgos y\\[0.12em] valor ganado}\\[0.5em]
+{\Large Agente financiero personal}\\[0.15em]
+{\large Banca Móvil y banca por internet}\\[0.35em]
+{\color{tinta} Banco de Crédito del Perú · Banca Personas}\\[0.75cm]
+{\color{bcp}\rule{0.42\textwidth}{0.7pt}}\\[0.7em]
+\begin{tabular}{@{}>{\bfseries\color{bcp}}l l@{}}
+Versión & 1.0 \\
+Fecha & Noviembre 2026 \\
+Estado & Escenario de control \\
+\end{tabular}\\[0.95cm]
+{\color{bcp}\bfseries Elaborado por}\\[0.35em]
+Franco Stywar Antony Vargas Chino\\
+Albert Christian Hidalgo Sánchez\\
+Sergio Perez Ruiz\\
+Carlos E. Ruiz Perez\\
+Dennis Jack Paitan Cano
+\vfill
+{\small Uso interno}
+\end{center}
+\thispagestyle{empty}
+\clearpage
+
+{\setstretch{1.08}
+\tableofcontents
+\vspace{1.1em}
+\listoftables
+\vspace{1.1em}
+\listoffigures}
+\clearpage
+\pagenumbering{arabic}
+
+\section{Objeto}
+
+El acta fija la escala y los riesgos de alto nivel. La probabilidad y el impacto van de 1 a 5. La severidad es el producto de las dos. Este documento toma los riesgos de tecnología que pueden mover la vista, la pasarela o el modelo durante las 44 semanas, les pone responsable y una respuesta que se puede ejecutar, y arma un escenario de control en la semana~16.
+
+La línea base no se reemplaza. El presupuesto autorizado sigue en \usd{1\,633\,000}. De ese monto, \usd{1\,491\,000} tienen semana: los paquetes y la dirección. Los \usd{142\,000} de contingencia no tienen semana hasta que un riesgo los active, y por eso no entran al valor planificado.
+
+Los riesgos de conversión y de permisos vigentes miran el año~3, después del cierre. Siguen en el acta. No entran a este control, porque no tienen costo en los once meses.
+
+\section{Registro}
+
+\begin{table}[H]
+\centering
+\caption{Riesgos de tecnología. Probabilidad e impacto son los del acta.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c c c >{\raggedright\arraybackslash}p{2.55cm}@{}}
+\toprule
+\textbf{Id} & \textbf{Riesgo} & \textbf{P} & \textbf{I} & \textbf{P$\times$I} & \textbf{Responsable} \\
+\midrule
+R01 & El agente responde con una cifra de una vista vencida. & 3 & 5 & 15 & CISO \\
+R02 & Una simulación se presenta como crédito aprobado. & 2 & 5 & 10 & Conducta de mercado \\
+R06 & El proveedor del modelo depende de un entrenamiento con conversaciones del cliente. & 3 & 3 & 9 & CISO \\
+\rowcolor{suave} R07 & El CIO no entrega la vista de posición en H2. & 3 & 5 & 15 & CIO. Escala el director del proyecto. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Respuesta que se puede ejecutar, sin abrir un monto nuevo.}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Id} & \textbf{Respuesta} \\
+\midrule
+R01 & Si la vista no trae marca de vigencia, la pasarela no entrega la cifra. Los casos de vista vencida y de herramienta vacía se corren antes del piloto. \\
+R02 & Conducta de mercado rechaza el texto que llame aprobación a una simulación. Ese caso bloquea la salida. \\
+R06 & El contrato prohíbe entrenar con conversaciones del cliente y permite cambiar de modelo sin rehacer la pasarela. \\
+R07 & A las dos semanas de atraso, el director escala al patrocinador. Las historias que leen la posición no entran a En curso. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Escenario de control}
+
+La fecha de estado es el viernes de la semana~16, el cierre previsto de H2. El valor planificado sale de la línea base: es el gasto de las actividades hasta el mes~4, \usd{875\,808}.
+
+El valor ganado y el costo real son simulados. El supuesto del escenario es que R07 ocurrió a medias. La vista de cuentas quedó aceptada. Tarjetas y créditos no están en prueba. El equipo dejó de gastar la segunda mitad de la vista, \usd{240\,000}, que era el tramo del mes~4. No se gastó dos veces.
+
+\begin{table}[H]
+\centering
+\caption{Escenario al fin de la semana 16, en USD. EV y AC están sombreados: son simulados.}
+\small
+\begin{tabularx}{\textwidth}{@{}l r r r@{}}
+\toprule
+\textbf{Paquete} & \textbf{PV} & \textbf{EV} & \textbf{AC} \\
+\midrule
+1.0 Dirección & 40\,808 & 40\,808 & 40\,808 \\
+\rowcolor{suave} 1.1 Vista de posición & 480\,000 & 240\,000 & 240\,000 \\
+1.2 Pasarela, tramo de Consulta & 200\,000 & 200\,000 & 200\,000 \\
+1.4 Descubrimiento Yape & 80\,000 & 80\,000 & 80\,000 \\
+1.5 Seguridad, tramo ya previsto & 60\,000 & 60\,000 & 60\,000 \\
+1.6 Habilitación, tramo ya previsto & 15\,000 & 15\,000 & 15\,000 \\
+\midrule
+Total & 875\,808 & 635\,808 & 635\,808 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El paquete 1.3 todavía no empieza en el plan, y en el escenario tampoco. Su valor planificado a esta fecha es cero.
+
+\section{CPI y SPI}
+
+El costo presupuestado del trabajo con semana es \usd{1\,491\,000}. A esta fecha:
+
+\[
+\mathrm{CPI}=\frac{\mathrm{EV}}{\mathrm{AC}}=\frac{635\,808}{635\,808}=1{,}00
+\]
+
+\[
+\mathrm{SPI}=\frac{\mathrm{EV}}{\mathrm{PV}}=\frac{635\,808}{875\,808}=0{,}726
+\]
+
+\begin{figure}[H]
+\centering
+\caption{Valor a la semana 16, en USD. EV y AC son el escenario simulado.}
+\label{fig:eva}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[bcp] (0,1.7) rectangle (12.2,2.25);
+  \fill[cobre] (0,0.85) rectangle (8.86,1.4);
+  \fill[cobre!55] (0,0) rectangle (8.86,0.55);
+  \node[anchor=west,font=\scriptsize,text=white] at (0.18,1.97) {PV};
+  \node[anchor=east,font=\scriptsize,text=white] at (12.02,1.97) {875\,808};
+  \node[anchor=west,font=\scriptsize,text=white] at (0.18,1.12) {EV};
+  \node[anchor=west,font=\scriptsize,text=tinta] at (9.05,1.12) {635\,808};
+  \node[anchor=west,font=\scriptsize,text=tinta] at (0.18,0.27) {AC};
+  \node[anchor=west,font=\scriptsize,text=tinta] at (9.05,0.27) {635\,808};
+\end{tikzpicture}
+\end{figure}
+
+El CPI en 1,00 dice que lo gastado compró el trabajo que se acreditó. No hay sobrecosto en lo ya hecho: la segunda mitad de la vista no se pagó. El SPI en 0,726 dice que se acreditó el 72,6\,\% del trabajo que el plan daba por hecho al viernes de la semana~16. Falta la mitad de la vista, \usd{240\,000} de valor, y por eso H2 no se puede declarar.
+
+Si el trabajo que falta cuesta lo que ya estaba previsto, el estimado al cierre del trabajo con semana es el costo real más esa diferencia:
+
+\[
+\mathrm{EAC}=\mathrm{AC}+(\mathrm{BAC}-\mathrm{EV})=635\,808+(1\,491\,000-635\,808)=1\,491\,000
+\]
+
+\begin{figure}[H]
+\centering
+\caption{Lectura del plazo en el escenario. No reemplaza la línea base.}
+\label{fig:plazo}
+\begin{tikzpicture}[x=0.38cm,y=1cm]
+  \draw[bcp!30] (16,0) -- (48,0);
+  \draw[bcp!30] (16,1.35) -- (48,1.35);
+  \fill[bcp] (16,1.15) rectangle (44,1.55);
+  \fill[cobre] (20,-0.2) rectangle (48,0.2);
+  \node[font=\scriptsize,text=white] at (30,1.35) {Plan};
+  \node[font=\scriptsize,text=white] at (32,0) {Escenario};
+  \foreach \w/\name in {16/H2,44/H6}
+    \node[circle,fill=white,draw=bcp,inner sep=1.4pt,font=\scriptsize] at (\w,1.35) {\name};
+  \foreach \w/\name in {20/H2,48/H6}
+    \node[circle,fill=white,draw=cobre,inner sep=1.4pt,font=\scriptsize] at (\w,0) {\name};
+  \node[anchor=east,font=\scriptsize,text=bcp] at (15.4,1.35) {Semana};
+\end{tikzpicture}
+\end{figure}
+
+El monto con semana se sostiene. El plazo no. La mitad que falta de la vista tenía cuatro semanas en el plan. Si esas cuatro semanas empiezan ahora, H2 pasa a la semana~20 y el camino crítico, que hoy cierra en la semana~44, cierra en la semana~48. Esa fecha es la lectura del escenario. No es una línea base nueva.
+
+\section{Medidas}
+
+\begin{enumerate}
+  \item El director escala R07 al patrocinador en esta semana. El acta ya fijó el disparador en dos semanas de atraso, y H2 no se cumplió.
+  \item El CIO termina tarjetas y créditos con el mismo equipo. El tramo de \usd{240\,000} que no se gastó sigue siendo el presupuesto de esa mitad. No se pide otro monto.
+  \item Cuentas aceptadas no equivalen a H2. HU-03, HU-04 y HU-05 no entran a En curso hasta que la vista completa esté en prueba. HU-01 y HU-02 pueden seguir: no leen la posición.
+  \item La contingencia de \usd{142\,000} no se usa para repetir el gasto de la vista. Sigue sin asignar.
+  \item El director informa que, si la mitad restante toma sus cuatro semanas, el cierre se mueve a la semana~48. Recuperar esas cuatro semanas no se da por hecho.
+\end{enumerate}
+
+\end{document}
