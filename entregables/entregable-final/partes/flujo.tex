@@ -1,0 +1,118 @@
+\subsection{Tablero}
+
+El tablero tiene cuatro estados. Una historia entra a Listo cuando ya se puede tomar. En curso significa que alguien la está construyendo. En verificación espera la revisión del texto o de la traza. Hecho exige el criterio de aceptación, la traza coincidente con lo que vio el cliente, y ningún efecto sobre saldos, pagos ni desembolsos.
+
+\begin{table}[H]
+\centering
+\caption{Estados y límite de trabajo en curso.}
+\small
+\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\toprule
+\textbf{Estado} & \textbf{Límite} & \textbf{Regla} \\
+\midrule
+Listo & Ninguno & Solo historias de Consulta que el sprint ya eligió. El orden es el del cliente. \\
+En curso & 2 & No se abre una tercera mientras dos sigan abiertas. \\
+En verificación & 1 & Conducta de mercado o el CISO revisan un texto a la vez. \\
+Hecho & Ninguno & El criterio se cumplió. La historia no vuelve a Listo. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El límite de dos en curso cabe en el equipo del sprint: un desarrollador de canales y dos de herramientas y consentimiento. Abrir más historias no adelanta la semana~24. Si la vista de posición no está en prueba, HU-03, HU-04 y HU-05 salen de Listo y vuelven al backlog. El equipo no fabrica un saldo para llenar el tablero.
+
+La figura muestra el lunes de la semana~17, con la vista ya aceptada en H2, que es lo que el plan supone. HU-01 y HU-03 ocupan los dos lugares de En curso. HU-02 espera, aunque no necesite la vista.
+
+\begin{figure}[H]
+\centering
+\caption{Tablero Kanban al abrir la semana 17.}
+\label{fig:kanban}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  listo/.style={rectangle, rounded corners=1.2pt, draw=bcp!70, fill=white, text width=3.35cm, minimum height=1.15cm, align=center, inner sep=2pt, font=\scriptsize, text=tinta},
+  curso/.style={rectangle, rounded corners=1.2pt, draw=cobre, fill=suave, text width=3.35cm, minimum height=1.15cm, align=center, inner sep=2pt, font=\scriptsize, text=tinta}]
+  \draw[bcp!25, fill=bcp!4] (0,1.55) rectangle (3.9,6.55);
+  \draw[cobre!40, fill=cobre!7] (4.05,1.55) rectangle (7.95,6.55);
+  \draw[bcp!25, fill=bcp!4] (8.1,1.55) rectangle (12.0,6.55);
+  \draw[bcp!25, fill=bcp!4] (12.15,1.55) rectangle (16.05,6.55);
+  \fill[bcp] (0,6.55) rectangle (3.9,7.45);
+  \fill[cobre] (4.05,6.55) rectangle (7.95,7.45);
+  \fill[bcp] (8.1,6.55) rectangle (12.0,7.45);
+  \fill[bcp] (12.15,6.55) rectangle (16.05,7.45);
+  \node[text=white, align=center, font=\scriptsize] at (1.95,7.0) {\textbf{Listo}\\sin límite};
+  \node[text=white, align=center, font=\scriptsize] at (6.0,7.0) {\textbf{En curso}\\máximo 2};
+  \node[text=white, align=center, font=\scriptsize] at (10.05,7.0) {\textbf{En verificación}\\máximo 1};
+  \node[text=white, align=center, font=\scriptsize] at (14.1,7.0) {\textbf{Hecho}\\sin límite};
+  \node[listo] at (1.95,5.55) {{\bfseries HU-02}\\Conceder Consulta};
+  \node[listo] at (1.95,4.15) {{\bfseries HU-04}\\Dato no confirmado};
+  \node[listo] at (1.95,2.75) {{\bfseries HU-05}\\Herramienta vacía};
+  \node[curso] at (6.0,5.55) {{\bfseries\color{cobre} HU-01}\\Sesión en la app};
+  \node[curso] at (6.0,4.15) {{\bfseries\color{cobre} HU-03}\\Posición vigente};
+  \node[align=center, font=\scriptsize, text=tinta, text width=3.3cm] at (10.05,4.05) {Vacío. Cabe una historia cuando deja En curso.};
+  \node[align=center, font=\scriptsize, text=tinta, text width=3.3cm] at (14.1,4.05) {Vacío. Entra cuando el criterio se cumple.};
+\end{tikzpicture}
+\end{figure}
+
+\subsection{Lead time y cycle time}
+
+No hay histórico de este agente. Las fechas que siguen son un ejemplo para leer los dos plazos. No son una medición del banco ni una promesa de la línea base.
+
+El ejemplo es HU-02, que el lunes espera porque En curso ya tiene dos historias. El miércoles HU-01 pasa a En verificación, se abre un lugar y HU-02 entra a En curso. El viernes de la semana~18 llega a Hecho.
+
+\begin{table}[H]
+\centering
+\caption{Ejemplo ilustrativo de HU-02. Las fechas no salen de un histórico.}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Marca} & \textbf{Momento} \\
+\midrule
+Entra a Listo & Lunes de la semana 17. \\
+Entra a En curso & Miércoles de la semana 17. \\
+Entra a Hecho & Viernes de la semana 18. \\
+Lead time & 10 días hábiles, desde Listo hasta Hecho. \\
+Cycle time & 8 días hábiles, desde En curso hasta Hecho. \\
+Espera & 2 días hábiles, por el límite de dos historias en curso. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\caption{HU-02 en el ejemplo. En claro, la espera. En cobre, el cycle time. Las dos barras juntas son el lead time.}
+\label{fig:plazos}
+\begin{tikzpicture}[x=1.28cm,y=1cm]
+  \fill[bcp!12] (0,0) rectangle (2,0.72);
+  \fill[cobre] (2,0) rectangle (10,0.72);
+  \draw[bcp!60] (0,0) rectangle (10,0.72);
+  \node[font=\scriptsize,text=tinta] at (1,0.36) {2 días};
+  \node[font=\scriptsize,text=white] at (6,0.36) {Cycle time · 8 días hábiles};
+  \foreach \x/\lab in {0/Lunes 17,2/Miércoles 17,10/Viernes 18}
+    \draw[tinta] (\x,0) -- (\x,-0.18) node[below,font=\scriptsize,align=center] {\lab};
+  \draw[bcp,line width=0.7pt] (0,-1.35) -- (10,-1.35);
+  \node[font=\scriptsize,text=bcp] at (5,-1.62) {Lead time · 10 días hábiles};
+\end{tikzpicture}
+\end{figure}
+
+El lead time cuenta la espera. El cycle time cuenta solo el trabajo desde que alguien toma la historia. Los dos días de diferencia son el efecto del límite: HU-02 no se abre el lunes para no tener tres historias en curso.
+
+\subsection{Nota de enfoque}
+
+La incertidumbre no es la misma en todo el proyecto. Por eso no hay un solo modo de llevarlo.
+
+\begin{table}[H]
+\centering
+\caption{Qué se gestiona de cada forma, y por qué.}
+\small
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{Forma} & \textbf{Qué cubre} & \textbf{Por qué} \\
+\midrule
+Predictiva & La vista de posición, la pasarela, las tres firmas y el cierre en la semana~44. & La secuencia ya se conoce y depende del CIO, del CISO y de Conducta de mercado. El plan fija la semana y el monto. \\
+Ágil & Las historias de Consulta entre las semanas 17 y 24. & El texto que ve el cliente todavía se corrige con una prueba. El objetivo del primer sprint se comprueba con un cliente de prueba en la semana~20. \\
+Kanban & El paso de esas historias por Listo, En curso, En verificación y Hecho. & Las historias y los casos fallidos llegan de a una. El límite impide abrir la siguiente mientras la anterior no sale. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El conjunto es híbrido. El esqueleto de 44 semanas y de USD~1\,633\,000 sigue siendo predictivo. Dentro del piloto, el sprint elige las historias y el Kanban limita cuántas se abren a la vez. Una actividad no lleva los dos modos: la vista de posición es una actividad del plan, y HU-03 es una historia que no entra a En curso hasta que esa vista está en prueba.
+
+Planificación y Ofertas con confirmación no entran a este tablero. Siguen en los hitos H4 y H5. Yape sigue sin construirse.

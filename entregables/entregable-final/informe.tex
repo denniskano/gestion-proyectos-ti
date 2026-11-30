@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage[top=2.6cm,bottom=2.5cm,left=2.4cm,right=2.4cm,headheight=26pt]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta}
+\usepackage{pdflscape}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{bcp}{HTML}{0B2545}
+\definecolor{cobre}{HTML}{C65D12}
+\definecolor{tinta}{HTML}{1C2833}
+\definecolor{suave}{HTML}{F3EFE7}
+
+\setstretch{1.12}
+\setlength{\parskip}{0.48em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.22}
+\captionsetup{font=small,labelfont={bf,color=bcp},skip=6pt,justification=centering}
+\captionsetup[table]{position=top}
+\setcounter{tocdepth}{2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{bcp}{\small Agente financiero personal}}
+\fancyhead[R]{\textcolor{bcp}{\small Integración del proyecto}}
+\fancyfoot[L]{\textcolor{tinta}{\footnotesize Banca Personas · BCP}}
+\fancyfoot[R]{\textcolor{tinta}{\footnotesize\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{cobre}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}{\Large\bfseries\color{bcp}}{\thesection.}{0.6em}{}[\vspace{-0.2em}{\color{cobre}\titlerule[0.8pt]}]
+\titleformat{\subsection}{\large\bfseries\color{bcp}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{bcp}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{0.85em}{0.55em}
+\titlespacing*{\subsection}{0pt}{0.75em}{0.35em}
+\titlespacing*{\subsubsection}{0pt}{0.6em}{0.25em}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cfttableader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftfigleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{0.4em}
+\setlength{\cftbeforesubsecskip}{0.15em}
+\setlength{\cftbeforetabskip}{0.22em}
+\setlength{\cftbeforefigskip}{0.22em}
+\setlist[itemize]{leftmargin=1.3em,itemsep=0.2em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=0.22em,topsep=0.25em}
+
+\hypersetup{pdftitle={Integración del proyecto — Agente financiero personal},pdfauthor={Franco Stywar Antony Vargas Chino; Albert Christian Hidalgo Sánchez; Sergio Perez Ruiz; Carlos E. Ruiz Perez; Dennis Jack Paitan Cano}}
+\newcommand{\usd}[1]{USD~#1}
+
+\begin{document}
+\pagenumbering{roman}
+
+\begin{center}
+\vspace*{0.15cm}
+\includegraphics[width=2.7cm]{../images/logo-unu.png}\\[0.55em]
+{\color{bcp}\large\bfseries UNIVERSIDAD NACIONAL DE UCAYALI}\\[0.28em]
+{\color{bcp} Escuela de Posgrado}\\[0.12em]
+Maestría en Ingeniería de Sistemas\\[0.08em]
+con mención en Gestión de Tecnologías de la Información\\[0.75em]
+Docente: Dr.\ Horacio Soriano Alava, PMP\\[1.05cm]
+{\color{cobre}\small Proyecto integrado}\\[0.55em]
+{\color{bcp}\fontsize{20}{25}\selectfont\bfseries Agente financiero personal}\\[0.35em]
+{\Large Banca Móvil y banca por internet}\\[0.35em]
+{\color{tinta} Banco de Crédito del Perú · Banca Personas}\\[0.75cm]
+{\color{bcp}\rule{0.42\textwidth}{0.7pt}}\\[0.7em]
+\begin{tabular}{@{}>{\bfseries\color{bcp}}l l@{}}
+Versión & 1.0 \\
+Fecha & Noviembre 2026 \\
+Estado & Integrado \\
+\end{tabular}\\[0.95cm]
+{\color{bcp}\bfseries Elaborado por}\\[0.35em]
+Franco Stywar Antony Vargas Chino\\
+Albert Christian Hidalgo Sánchez\\
+Sergio Perez Ruiz\\
+Carlos E. Ruiz Perez\\
+Dennis Jack Paitan Cano
+\vfill
+{\small Uso interno}
+\end{center}
+\thispagestyle{empty}
+\clearpage
+
+{\setstretch{1.05}
+\tableofcontents
+\vspace{0.8em}
+\listoftables
+\vspace{0.8em}
+\listoffigures}
+\clearpage
+\pagenumbering{arabic}
+
+\section{Objeto}
+
+El agente informa y simula. No asesora, no coloca y no mueve dinero. Este documento reúne, en un solo hilo, el caso, el acta, la línea base, el piloto, el flujo, el control y la calidad. No abre otro presupuesto ni otra fecha. El autorizado sigue en \usd{1\,633\,000}. El cierre sigue en la semana~44.
+
+\begin{table}[H]
+\centering
+\caption{Orden de este documento.}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Parte} & \textbf{Qué queda fijo} \\
+\midrule
+Caso y autorización & Por qué se hace, cuánto se autoriza y quién lo gobierna. \\
+Línea base & Requisitos, paquetes, 44 semanas, ruta crítica y gasto mensual. \\
+Piloto Consulta & Roles, historias y el sprint de las semanas 17 a 20. \\
+Flujo & Estados, límite de trabajo en curso y lead time. \\
+Control & Riesgos de tecnología y el escenario de valor ganado. \\
+Calidad y servicio & Criterios, términos del modelo y nivel de servicio propuesto. \\
+Cierre & Las tres lecturas que se corrigen y el traspaso. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La producción del tercer perfil es el mes~10. El mes~11 es el traspaso. Diez meses de construcción y uno de cierre son los once meses del acta.
+
+\section{Caso y autorización}
+
+Los clientes digitales de Banca Personas no tienen un asistente que, con su consentimiento, les informe la posición vigente y les deje simular un crédito, un plan o una oferta antes de decidir. Los sistemas de producto siguen siendo dueños del saldo. Si la vista no está vigente, el agente no responde con el histórico ni completa el vacío.
+
+\subsection{Objetivo}
+
+Poner en producción, en diez meses y con una inversión que no supere \usd{1\,633\,000}, un agente en Banca Móvil y en la web que informa y simula mediante tres perfiles que el cliente concede y revoca, y traspasarlo a operación al cierre del mes~11, con cero operaciones ejecutadas por el agente.
+
+\begin{table}[H]
+\centering
+\caption{Criterio del objetivo.}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.5cm} X@{}}
+\toprule
+\textbf{Criterio} & \textbf{Cómo se cumple} \\
+\midrule
+Específico & Informa y simula, en dos canales, con seis habilidades en tres perfiles. \\
+Medible & Tres perfiles en producción; doce casos sin efecto sobre saldos, pagos ni desembolsos; gasto del año~0 dentro de \usd{1\,633\,000}; cero operaciones del agente. \\
+Alcanzable & No reemplaza sistemas. Usa la posición que ya guardan los productos y la sesión que el cliente ya tiene. \\
+Relevante & El 76\,\% de los clientes ya es digital. El caso base da un VAN de \usd{2,29}~millones. \\
+Temporal & Tercer perfil en el mes~10. Traspaso en el mes~11. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Al cierre se comprueba cuatro cosas. Los tres perfiles están en producción y hay vía humana. Los doce casos pasaron antes del lanzamiento, que es la semana~40. El gasto del año~0 no pasó de \usd{1\,633\,000} sin un cambio aprobado. Conducta de mercado, el CISO y Riesgo de Crédito firmaron la salida que les corresponde. Los 500\,000 permisos vigentes y el VAN son beneficios de después del cierre. No son meta del mes~11. Yape no entra en el beneficio.
+
+\subsection{Qué se eligió}
+
+Se compararon cuatro caminos. Se elige construir la vista, la pasarela y los permisos dentro del banco.
+
+\begin{table}[H]
+\centering
+\caption{Alternativas. Se recomienda construir.}
+\small
+\begin{tabularx}{\textwidth}{@{}l X l l@{}}
+\toprule
+\textbf{Alt.} & \textbf{Camino} & \textbf{Inversión} & \textbf{Plazo} \\
+\midrule
+A0 & Seguir con Clara y Salvador. No cierra la brecha. & \usd{0} & --- \\
+A1 & Licenciar un asistente de terceros. No deja permisos revocables como pide la Ley~29733. & \usd{900}~mil más tarifa & 6 meses \\
+\rowcolor{suave} A2 & Construcción propia. Los datos se quedan en el banco y hay vía humana. & \usd{1\,633}~mil & 10 meses \\
+A3 & Licenciar el lenguaje y construir la pasarela. Duplica la superficie de cumplimiento. & \usd{1\,100}~mil más tarifa & 8 meses \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La pasarela separa simular de ejecutar. El umbral de ejecución es cero. La aplicación y la web invocan al agente con la sesión existente. Yape no se construye: solo se financia un descubrimiento.
+
+\begin{table}[H]
+\centering
+\caption{Habilidades. Aceptar, desembolsar o mover dinero lo hace la persona, en el producto.}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.2cm} X X@{}}
+\toprule
+\textbf{Habilidad} & \textbf{Puede} & \textbf{No puede} \\
+\midrule
+Ver la posición & Saldo, obligaciones y vigencia. & Transferir, ni citar una cifra que la herramienta no devolvió. \\
+Explicar movimientos & El extracto. & Reclasificar un cargo o abrir una disputa. \\
+Simular un crédito & Cuota, plazo, TCEA y total, del simulador del producto. & Desembolsar o llamarlo aprobación. \\
+Proyectar un plan & Obligaciones y una simulación de flujo. & Comprar, apartar saldo o comprometer un pago. \\
+Mostrar ofertas & Ofertas ya calculadas por el producto. & Aceptarlas o contactar a un tercero. \\
+Preparar un encargo & Borrador de monto, destino y producto. & Enviarlo si la confirmación falta o expiró. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Perfiles que el cliente concede y puede revocar.}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Perfil} & \textbf{Incluye} \\
+\midrule
+Consulta & Ver la posición y explicar movimientos. \\
+Planificación & Consulta, simular un crédito y proyectar un plan. \\
+Ofertas con confirmación & Planificación, mostrar ofertas y preparar un encargo. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El marco que condiciona el diseño es breve. La Resolución SBS~3274-2017 pide transparencia y simulador para créditos en cuotas. La Resolución SBS~01741-2026 pide vía humana y consentimientos sin casilla premarcada. La Resolución SBS~504-2021 pide mínimo privilegio, registro y contrato con quien procese los datos: el modelo no se entrena con la conversación. No hay norma de asesoría automatizada, y por eso el agente no se llama asesor.
+
+\subsection{Inversión y caso de negocio}
+
+El CAPEX base es \usd{1\,420\,000}. La contingencia del 10\,\% y la dirección del 5\,\% se suman, no se componen. El caso base supone que la contingencia se gasta, para no inflar el VAN. En el cronograma esa reserva no tiene semana hasta que un riesgo la active.
+
+\begin{table}[H]
+\centering
+\caption{Inversión del año 0.}
+\small
+\begin{tabularx}{\textwidth}{@{}l X r@{}}
+\toprule
+\textbf{Id} & \textbf{Paquete} & \textbf{USD} \\
+\midrule
+1.1 & Vista de posición del cliente & 480\,000 \\
+1.2 & Pasarela de herramientas y consentimiento & 360\,000 \\
+1.3 & Adaptadores de Banca Móvil y web & 280\,000 \\
+1.4 & Descubrimiento con Yape, sin construcción & 80\,000 \\
+1.5 & Seguridad, conducta de mercado y datos & 140\,000 \\
+1.6 & Habilitación de canales y del equipo & 80\,000 \\
+\midrule
+ & CAPEX base & 1\,420\,000 \\
+ & Contingencia, 10\,\% & 142\,000 \\
+ & Dirección, 5\,\% & 71\,000 \\
+\midrule
+ & \textbf{Autorizado} & \textbf{1\,633\,000} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El OPEX empieza después del cierre. La tarifa de plataforma es \usd{80\,000} al año. El equipo de producto, datos y conducta parte de \usd{260\,000} y el soporte de \usd{40\,000}; ambos crecen 3\,\% al año. La inferencia y la traza cuestan \usd{0,025} por sesión. En cinco años el OPEX suma \usd{2\,217\,741}. No entra en los \usd{1\,633\,000}.
+
+\begin{table}[H]
+\centering
+\caption{Flujo de caja neto, en millones de USD. Tasa de descuento del 12\,\%.}
+\small
+\begin{tabularx}{\textwidth}{@{}X rrrrrr@{}}
+\toprule
+\textbf{Concepto} & \textbf{0} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
+\midrule
+Beneficio & --- & 0,37 & 1,01 & 2,29 & 2,29 & 2,29 \\
+OPEX & --- & $-0{,}39$ & $-0{,}42$ & $-0{,}46$ & $-0{,}47$ & $-0{,}48$ \\
+Inversión & $-1{,}63$ & --- & --- & --- & --- & --- \\
+\midrule
+Flujo neto & $-1{,}63$ & $-0{,}02$ & 0,59 & 1,83 & 1,82 & 1,81 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El caso base da un VAN de \usd{2\,292\,923}, una TIR del 43,0\,\% y recupera la inversión en 2,59 años. El TCO a cinco años es \usd{3\,850\,741}. Con 250\,000 permisos vigentes el VAN pasa a \usd{-384\,557} y la TIR a 5,1\,\%. Esa adopción es el supuesto crítico. Sin la pérdida evitada el caso todavía pasa, con TIR del 24,0\,\%.
+
+\subsection{Riesgos, beneficios e interesados}
+
+La probabilidad y el impacto van de 1 a 5. La severidad es el producto. R03 y R04 miran el año~3 y no entran al control de los once meses. R01 y R07, ambos de severidad 15, son los que cubre la contingencia.
+
+\begin{table}[H]
+\centering
+\caption{Riesgos del acta.}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}l X c c c@{}}
+\toprule
+\textbf{Id} & \textbf{Riesgo} & \textbf{P} & \textbf{I} & \textbf{P$\times$I} \\
+\midrule
+R01 & Cifra de una vista vencida. & 3 & 5 & 15 \\
+R02 & Simulación presentada como crédito aprobado. & 2 & 5 & 10 \\
+R03 & Conversión por debajo del umbral. & 3 & 5 & 15 \\
+R04 & Permisos vigentes por debajo de 250\,000 al año~3. & 3 & 5 & 15 \\
+R05 & Cambio regulatorio o devaluación. & 2 & 4 & 8 \\
+R06 & Dependencia del proveedor del modelo. & 3 & 3 & 9 \\
+R07 & El CIO atrasa la vista de posición. & 3 & 5 & 15 \\
+R08 & Se amplía el alcance hacia Yape para forzar el VAN. & 2 & 4 & 8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Beneficios con dueño después del cierre. No son resultado del mes 11.}
+\small
+\begin{tabularx}{\textwidth}{@{}X l l l@{}}
+\toprule
+\textbf{Beneficio} & \textbf{Año 3} & \textbf{Medición} & \textbf{Dueño} \\
+\midrule
+Margen por crédito confirmado & \usd{1,44}~M & Trimestral & Banca Personas Digital \\
+Pérdida evitada & \usd{0,63}~M & Semestral & Riesgo de Crédito \\
+Margen por ofertas & \usd{0,22}~M & Trimestral & Banca Personas Digital \\
+Permisos vigentes & 500\,000 & Mensual & Banca Personas Digital \\
+Cifra sin vista vigente & Cero & Trimestral & CISO \\
+Operaciones del agente & Cero & Continua & Conducta de mercado \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El patrocinador es Banca Personas Digital y es el único dueño del beneficio. El CIO patrocina la conexión con los sistemas que ya existen y no comparte la meta de 500\,000 permisos. Finanzas aprueba el desembolso y la contingencia. El director, designado antes de la semana~4, puede detener una salida que afirme un saldo sin vista vigente o que presente una simulación como crédito aprobado, y puede disponer de la contingencia hasta el límite del acta. No puede prometer la conversión del 2\,\% ni comprometer a Yape.
+
+\begin{table}[H]
+\centering
+\caption{Interesados. La firma de cada compuerta queda precisada en el cierre.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}p{3.5cm} c c X@{}}
+\toprule
+\textbf{Interesado} & \textbf{Poder} & \textbf{Interés} & \textbf{Acción} \\
+\midrule
+Banca Personas Digital & A & A & Dueño del beneficio. Aprueba hitos. \\
+CIO & A & A & Entrega la vista en la semana 16. \\
+Riesgo de Crédito & A & A & Revisa la pérdida evitada antes de la semana 24. Firma la simulación en la 32 y la producción en la 40. \\
+Conducta de mercado & A & A & Firma el texto de Consulta antes de la semana 24, el de la simulación antes de la 32 y la producción en la 40. \\
+Proveedor del modelo & A & A & Disponibilidad y prohibición de entrenar. \\
+CISO & A & M & Trazas, mínimo privilegio y casos. \\
+Finanzas & A & M & Desembolso, contingencia e informe mensual. \\
+SBS & A & M & Conducta, simulador y vía humana. \\
+Dueño de Yape & A & B & Decisión registrada en la semana 44. No se construye. \\
+Clientes & B & A & Sin su permiso no hay beneficio. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Línea base}
+
+El mes tiene cuatro semanas. El proyecto dura 44, del mes~1 al mes~11. Las duraciones son juicio del equipo: no hay histórico de un agente de este tipo ni una estimación de tres puntos. El costo de cada actividad es un reparto del monto del acta, no una tarifa por hora.
+
+\input{partes/linea-base.tex}
+
+\section{Piloto Consulta}
+
+El tramo en el que el texto todavía se corrige con una prueba es el perfil Consulta, entre la semana~17 y la~24. Autoriza ver la posición y explicar un movimiento. No simula, no proyecta, no muestra ofertas y no prepara un encargo. La semana~24 pide ese perfil con 5\,000 clientes y los casos de Consulta ya pasados. Esas ocho semanas ya están en el adaptador y en la pasarela. No se agrega costo y no se mueve el hito.
+
+\input{partes/piloto.tex}
+
+\section{Flujo del piloto}
+
+El sprint elige las historias. El tablero limita cuántas se abren. HU-06 a HU-10 siguen en el backlog y no entran a este tablero.
+
+\input{partes/flujo.tex}
+
+\section{Riesgos y valor ganado}
+
+Entran los riesgos que pueden mover la vista, la pasarela o el modelo durante las 44 semanas. R03 y R04 siguen en el acta y no entran a este control. El valor planificado no incluye los \usd{142\,000} de contingencia, porque no tienen semana. El escenario de la semana~16 es simulado y no reemplaza la línea base.
+
+\input{partes/control.tex}
+
+\section{Calidad y nivel de servicio}
+
+El criterio sale del acta. El servicio de modelo se paga con los \usd{360\,000} de la pasarela y no abre otra línea. El 99,5\,\% y la hora de acuse son propuesta del equipo, no un acuerdo firmado.
+
+\input{partes/calidad.tex}
+
+\section{Cierre}
+
+\input{partes/cierre.tex}
+
+\end{document}

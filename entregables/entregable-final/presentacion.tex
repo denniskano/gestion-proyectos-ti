@@ -1,0 +1,565 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{graphicx}
+% Celestia 2.4.1 (26 de octubre de 2026). Zafiro: fondo blanco y acento vivo.
+\usetheme[
+  style=lumiere,
+  palette=sapphire,
+  motif,
+  progressbar,
+  margin=1.1em,
+  frametitlesize=large,
+  emphasis=accent
+]{Celestia}
+\usetikzlibrary{arrows.meta}
+
+\colorlet{bcp}{main}
+\colorlet{cobre}{accent}
+\colorlet{crema}{background}
+\colorlet{tinta}{main}
+\colorlet{suave}{accent!12!background}
+\colorlet{linea}{main!18!background}
+\colorlet{no}{alertcolor}
+
+\title{Agente financiero personal}
+\subtitle{Banca Móvil y banca por internet}
+\author[Banca Personas]{Franco Stywar Antony Vargas Chino \and Albert Christian Hidalgo Sánchez \and Sergio Perez Ruiz \and Carlos E. Ruiz Perez \and Dennis Jack Paitan Cano}
+\institute[Escuela de Posgrado]{Universidad Nacional de Ucayali}
+\date{Noviembre 2026}
+
+\newcommand{\pie}[1]{\par\vspace{0.45em}{\raggedright\scriptsize\color{main!70}#1\par}}
+
+\begin{document}
+
+% ----- portada -----
+{
+\setbeamercolor{background canvas}{bg=background}
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[main] (current page.north west) rectangle ([xshift=5.7cm]current page.south west);
+  \node[anchor=center] at ([xshift=2.85cm]current page.west)
+    {\includegraphics[width=4.05cm]{../images/logo-unu.png}};
+  \node[anchor=north west, align=left, text width=8.7cm, inner sep=0pt]
+    at ([xshift=6.45cm, yshift=-0.85cm]current page.north west) {%
+      {\color{accent}\rule{1.5cm}{2.2pt}}\\[0.45em]
+      {\color{main}\fontsize{8}{10.5}\selectfont\bfseries Universidad Nacional de Ucayali}\\[0.12em]
+      {\color{main!75}\fontsize{8}{10.5}\selectfont Escuela de Posgrado}\\[0.08em]
+      {\color{main!75}\fontsize{7.5}{10}\selectfont Maestría en Ingeniería de Sistemas}\\[0.02em]
+      {\color{main!75}\fontsize{7.5}{10}\selectfont con mención en Gestión de Tecnologías de la Información}\\[0.18em]
+      {\color{main!70}\fontsize{8}{10.5}\selectfont Docente: Dr.\ Horacio Soriano Alava, PMP}\\[0.55em]
+      {\color{main}\fontsize{20}{24}\selectfont\bfseries Agente financiero personal.}\\[0.22em]
+      {\color{main}\fontsize{11}{14}\selectfont Banca Móvil y banca por internet}\\[0.08em]
+      {\color{accent}\fontsize{10}{13}\selectfont\bfseries Banca Personas}\\[0.5em]
+      {\color{main!80}\fontsize{8}{11.5}\selectfont
+        Franco Stywar Antony Vargas Chino\\
+        Albert Christian Hidalgo Sánchez\\
+        Sergio Perez Ruiz\\
+        Carlos E. Ruiz Perez\\
+        Dennis Jack Paitan Cano}\\[0.4em]
+      {\color{main!55}\fontsize{7.5}{10}\selectfont Noviembre 2026}\\
+    };
+\end{tikzpicture}
+\end{frame}
+}
+
+% ----- tesis -----
+\begin{frame}{Once meses. Un límite.}
+\framesubtitle{La decisión que este trabajo sostiene}
+\vspace{0.15em}
+{\color{accent}\rule{1.4cm}{2pt}}\\[0.35em]
+{\fontsize{22}{26}\selectfont\bfseries\color{main} Informa y simula.}\\[0.15em]
+{\large\color{no} No asesora. No coloca. No mueve dinero.}
+\vspace{0.7em}
+
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west, align=left] at (0,0.15) {%
+    {\fontsize{18}{20}\selectfont\bfseries\color{accent} 11}\\[0.05em]
+    {\scriptsize\color{main!70} meses hasta el traspaso}};
+  \node[anchor=west, align=left] at (4.15,0.15) {%
+    {\fontsize{18}{20}\selectfont\bfseries\color{main} 1\,633\,000}\\[0.05em]
+    {\scriptsize\color{main!70} USD autorizados}};
+  \node[anchor=west, align=left] at (8.7,0.15) {%
+    {\fontsize{18}{20}\selectfont\bfseries\color{no} Cero}\\[0.05em]
+    {\scriptsize\color{main!70} operaciones del agente}};
+\end{tikzpicture}
+\pie{Los 500\,000 permisos y el VAN vienen después del cierre. No son la meta del mes~11.}
+\end{frame}
+
+% ----- mapa -----
+\begin{frame}{Seis partes. Un solo hilo.}
+\framesubtitle{Lo que el informe deja fijo}
+\vspace{0.2em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  n/.style={font=\scriptsize\bfseries, text=accent},
+  t/.style={anchor=west, font=\small\bfseries, text=main},
+  d/.style={anchor=west, font=\scriptsize, text=main!70}]
+  \foreach \y/\num/\tit/\det in {
+    1.55/01/Caso/Por qué se hace y cuánto se autoriza.,
+    0.85/02/Línea base/Cuarenta y cuatro semanas y la ruta crítica.,
+    0.15/03/Piloto/Consulta entre las semanas 17 y 24.,
+    -0.55/04/Flujo/El tope de trabajo abierto.,
+    -1.25/05/Control/El valor ganado cuando la vista se atrasa.,
+    -1.95/06/Calidad/La compuerta antes de cada salida.}{
+    \node[n] at (0,\y) {\num};
+    \node[t] at (1.15,\y) {\tit};
+    \node[d] at (4.3,\y) {\det};
+  }
+\end{tikzpicture}
+\pie{El cierre es la semana~44. No abre otro presupuesto ni otra fecha.}
+\end{frame}
+
+% ----- caso: vacio -----
+\begin{frame}{El 76\,\% ya es digital.}
+\framesubtitle{Caso}
+\vspace{0.2em}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west, align=left] at (0,0.35) {%
+    {\fontsize{36}{38}\selectfont\bfseries\color{accent} 76\,\%}\\[0.15em]
+    {\large\color{main} de los clientes ya entra por un canal digital.}};
+\end{tikzpicture}
+\vspace{0.45em}
+
+{\small\color{main}
+Nadie les informa la posición vigente ni les deja simular antes de decidir.\\[0.25em]
+El saldo sigue en los sistemas de producto.\\[0.25em]
+Si la vista no está vigente, el agente no completa el vacío ni cita el histórico.}
+\pie{Sin el permiso del cliente no hay beneficio. El permiso se concede y se revoca.}
+\end{frame}
+
+% ----- objetivo -----
+\begin{frame}{El objetivo cabe en una frase.}
+\framesubtitle{Caso}
+\vspace{0.15em}
+{\small\color{main} En diez meses, y sin pasar de USD~1\,633\,000, un agente en Banca Móvil y en la web que informa y simula con tres perfiles. El traspaso es el mes~11.}
+\vspace{0.55em}
+
+\begin{tikzpicture}[x=1cm,y=1cm,
+  k/.style={anchor=west, font=\scriptsize\bfseries, text=accent},
+  v/.style={anchor=west, font=\scriptsize, text=main}]
+  \node[k] at (0,0.7) {Específico};
+  \node[v] at (2.5,0.7) {Seis habilidades. Dos canales. Tres perfiles.};
+  \node[k] at (0,0.15) {Medible};
+  \node[v] at (2.5,0.15) {Doce casos. Gasto dentro del autorizado. Cero operaciones.};
+  \node[k] at (0,-0.4) {Alcanzable};
+  \node[v] at (2.5,-0.4) {Usa la posición y la sesión que el banco ya tiene.};
+  \node[k] at (0,-0.95) {Relevante};
+  \node[v] at (2.5,-0.95) {El caso base da un VAN de USD~2,29 millones.};
+  \node[k] at (0,-1.5) {Temporal};
+  \node[v] at (2.5,-1.5) {Tercer perfil en el mes~10. Traspaso en el mes~11.};
+\end{tikzpicture}
+\end{frame}
+
+% ----- limite -----
+\begin{frame}{Informa y simula.}
+\framesubtitle{Caso. El límite del agente}
+\vspace{0.25em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  si/.style={rectangle, rounded corners=3pt, fill=accent, text=white, font=\scriptsize, align=center, text width=3.6cm, minimum height=1.7cm},
+  no/.style={rectangle, rounded corners=3pt, draw=alertcolor, line width=0.8pt, fill=alertcolor!8!background, text=main, font=\scriptsize, align=center, text width=2.45cm, minimum height=1.7cm}]
+  \node[si] at (0,0) {\textbf{\large Sí}\\[0.35em]Informa la posición vigente.\\Simula con el simulador del producto.};
+  \node[no] at (4.15,0) {\textbf{\color{no} No asesora}\\[0.3em]Ni recomienda valores.};
+  \node[no] at (7.0,0) {\textbf{\color{no} No coloca}\\[0.3em]Ni acepta una oferta.};
+  \node[no] at (9.85,0) {\textbf{\color{no} No mueve}\\[0.3em]Umbral de ejecución en cero.};
+\end{tikzpicture}
+\pie{La persona confirma. El producto ejecuta. El agente no se llama asesor: no hay norma de asesoría automatizada.}
+\end{frame}
+
+% ----- norma -----
+\begin{frame}{La norma cierra el diseño.}
+\framesubtitle{Caso}
+\vspace{0.35em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  r/.style={anchor=west, font=\scriptsize\bfseries, text=accent},
+  t/.style={anchor=west, font=\small, text=main, align=left}]
+  \node[r] at (0,0.85) {SBS 3274-2017};
+  \node[t] at (3.5,0.85) {Transparencia y simulador del crédito.};
+  \node[r] at (0,0.05) {SBS 01741-2026};
+  \node[t] at (3.5,0.05) {Vía humana. Consentimiento sin casilla premarcada.};
+  \node[r] at (0,-0.75) {SBS 504-2021};
+  \node[t] at (3.5,-0.75) {Mínimo privilegio, traza y contrato del modelo.};
+  \node[r] at (0,-1.55) {Ley 29733};
+  \node[t] at (3.5,-1.55) {El permiso se concede y se puede revocar.};
+\end{tikzpicture}
+\pie{El modelo no se entrena con la conversación.}
+\end{frame}
+
+% ----- habilidades y perfiles -----
+\begin{frame}{Seis habilidades. Tres perfiles.}
+\framesubtitle{Caso. El alcance}
+\vspace{0.1em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  h/.style={anchor=west, font=\scriptsize, text=main},
+  bad/.style={anchor=west, font=\scriptsize, text=no}]
+  \node[h] at (0,1.15) {Ver la posición};
+  \node[bad] at (3.3,1.15) {no transfiere};
+  \node[h] at (0,0.65) {Explicar movimientos};
+  \node[bad] at (3.3,0.65) {no abre disputa};
+  \node[h] at (0,0.15) {Simular un crédito};
+  \node[bad] at (3.3,0.15) {no desembolsa};
+  \node[h] at (6.5,1.15) {Proyectar un plan};
+  \node[bad] at (9.7,1.15) {no aparta saldo};
+  \node[h] at (6.5,0.65) {Mostrar ofertas};
+  \node[bad] at (9.7,0.65) {no las acepta};
+  \node[h] at (6.5,0.15) {Preparar un encargo};
+  \node[bad] at (9.7,0.15) {no lo envía};
+  \fill[main] (0,-0.55) rectangle (2.7,-0.42);
+  \fill[main!65] (2.7,-0.55) rectangle (6.6,-0.42);
+  \fill[accent] (6.6,-0.55) rectangle (11.6,-0.42);
+  \node[anchor=west, font=\scriptsize, text=main] at (0,-0.85) {Consulta};
+  \node[anchor=west, font=\scriptsize, text=main] at (2.85,-0.85) {Planificación};
+  \node[anchor=west, font=\scriptsize\bfseries, text=accent] at (6.75,-0.85) {Ofertas con confirmación};
+\end{tikzpicture}
+\pie{Cada perfil incluye al anterior. Yape no es un perfil: solo se financia un descubrimiento.}
+\end{frame}
+
+% ----- decision A2 -----
+\begin{frame}{Se construye dentro del banco.}
+\framesubtitle{Caso. La alternativa}
+\vspace{0.15em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  off/.style={rectangle, rounded corners=3pt, draw=linea, fill=background, text=main, font=\scriptsize, align=center, text width=2.55cm, minimum height=1.85cm},
+  on/.style={rectangle, rounded corners=3pt, fill=accent, text=white, font=\scriptsize, align=center, text width=2.7cm, minimum height=2.05cm}]
+  \node[off] at (0,0) {\textbf{A0}\\[0.25em]Seguir como está\\USD~0\\[0.2em]\color{main!60}No cierra la brecha.};
+  \node[off] at (3.15,0) {\textbf{A1}\\[0.25em]Licenciar\\USD~900 mil\\[0.2em]\color{main!60}Sin permiso revocable.};
+  \node[on] at (6.35,0) {\textbf{A2}\\[0.3em]\textbf{Construir}\\USD~1\,633 mil\\10 meses\\[0.15em]Datos en el banco.\\Vía humana.};
+  \node[off] at (9.55,0) {\textbf{A3}\\[0.25em]Híbrida\\USD~1\,100 mil\\[0.2em]\color{main!60}Duplica la norma.};
+\end{tikzpicture}
+\pie{A2 es la única que conserva los datos y la vía humana.}
+\end{frame}
+
+% ----- inversion -----
+\begin{frame}{USD~1\,633\,000, y de dónde sale.}
+\framesubtitle{Caso. La inversión del año 0}
+\vspace{0.1em}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west, align=left] at (0,0.55) {%
+    {\fontsize{28}{32}\selectfont\bfseries\color{accent} 1\,633\,000}\\[0.05em]
+    {\scriptsize\color{main!70} USD autorizados}};
+  \node[anchor=west, align=left, font=\small, text=main] at (6.3,0.85) {CAPEX base \textbf{1\,420\,000}};
+  \node[anchor=west, align=left, font=\small, text=main] at (6.3,0.25) {Contingencia 10\,\% \textbf{142\,000}};
+  \node[anchor=west, align=left, font=\small, text=main] at (6.3,-0.35) {Dirección 5\,\% \textbf{71\,000}};
+\end{tikzpicture}
+\vspace{0.35em}
+
+{\scriptsize\color{main!75}
+Vista 480\,000 \quad Pasarela 360\,000 \quad Adaptadores 280\,000\\[0.2em]
+Seguridad 140\,000 \quad Yape 80\,000 \quad Habilitación 80\,000}
+\pie{La contingencia se suma, no se compone, y no tiene semana hasta que un riesgo la active. El OPEX de cinco años, USD~2\,217\,741, queda fuera.}
+\end{frame}
+
+% ----- van -----
+\begin{frame}{El caso pasa. La adopción lo tumba.}
+\framesubtitle{Caso. Valor a cinco años. Tasa 12\,\%}
+\vspace{0.15em}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west, align=left] at (0,0.2) {%
+    {\fontsize{26}{28}\selectfont\bfseries\color{accent} 2,29}\\[0.02em]
+    {\scriptsize\color{main!70} VAN, millones de USD}};
+  \node[anchor=west, align=left] at (4.3,0.2) {%
+    {\fontsize{26}{28}\selectfont\bfseries\color{main} 43,0\,\%}\\[0.02em]
+    {\scriptsize\color{main!70} TIR}};
+  \node[anchor=west, align=left] at (8.2,0.2) {%
+    {\fontsize{26}{28}\selectfont\bfseries\color{main} 2,59}\\[0.02em]
+    {\scriptsize\color{main!70} años para recuperar}};
+\end{tikzpicture}
+\vspace{0.55em}
+
+{\small\color{main} Año~3: margen de crédito 1,44 \quad pérdida evitada 0,63 \quad ofertas 0,22.}
+\vspace{0.35em}
+
+{\small\color{no}\bfseries Con 250\,000 permisos el VAN pasa a $-384\,557$ y la TIR a 5,1\,\%.}
+\pie{Sin la pérdida evitada el caso todavía pasa, con TIR del 24,0\,\%. El TCO a cinco años es USD~3\,850\,741.}
+\end{frame}
+
+% ----- riesgos -----
+\begin{frame}{Ocho riesgos. Dos reservan la contingencia.}
+\framesubtitle{Caso. El acta}
+\vspace{0.05em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  rid/.style={anchor=west, font=\scriptsize\bfseries, text=accent},
+  tx/.style={anchor=west, font=\scriptsize, text=main},
+  sv/.style={anchor=east, font=\scriptsize\bfseries, text=main}]
+  \node[rid] at (0,1.05) {R01};
+  \node[tx] at (0.85,1.05) {Vista vencida};
+  \node[sv] at (5.3,1.05) {15};
+  \node[rid] at (6.1,1.05) {R02};
+  \node[tx] at (6.95,1.05) {Simulación como crédito};
+  \node[sv] at (11.5,1.05) {10};
+  \node[rid] at (0,0.4) {R07};
+  \node[tx] at (0.85,0.4) {El CIO atrasa la vista};
+  \node[sv] at (5.3,0.4) {15};
+  \node[rid] at (6.1,0.4) {R06};
+  \node[tx] at (6.95,0.4) {Proveedor del modelo};
+  \node[sv] at (11.5,0.4) {9};
+  \node[rid] at (0,-0.25) {R03};
+  \node[tx] at (0.85,-0.25) {Conversión, año 3};
+  \node[sv] at (5.3,-0.25) {15};
+  \node[rid] at (6.1,-0.25) {R04};
+  \node[tx] at (6.95,-0.25) {Adopción, año 3};
+  \node[sv] at (11.5,-0.25) {15};
+  \node[rid] at (0,-0.9) {R05};
+  \node[tx] at (0.85,-0.9) {Norma o devaluación};
+  \node[sv] at (5.3,-0.9) {8};
+  \node[rid] at (6.1,-0.9) {R08};
+  \node[tx] at (6.95,-0.9) {Empujar el alcance a Yape};
+  \node[sv] at (11.5,-0.9) {8};
+\end{tikzpicture}
+\pie{La contingencia cubre R01 y R07. R03 y R04 no cuestan en los once meses. R05 se acepta. R08 se evita.}
+\end{frame}
+
+% ----- hitos -----
+\begin{frame}{Cuarenta y cuatro semanas.}
+\framesubtitle{Línea base}
+\vspace{0.45em}
+\begin{tikzpicture}[x=1.72cm,y=1cm]
+  \draw[accent, line width=1.4pt] (0,0) -- (6,0);
+  \foreach \x/\h/\m/\d in {
+    0/H0/4/Plan,
+    1/H1/8/Diseño,
+    2/H2/16/Vista,
+    3/H3/24/Consulta,
+    4/H4/32/Plan,
+    5/H5/40/Producción,
+    6/H6/44/Traspaso}{
+    \fill[background] (\x,0) circle (3.2pt);
+    \fill[accent] (\x,0) circle (2.2pt);
+    \node[font=\scriptsize\bfseries, text=main, anchor=south] at (\x,0.22) {\h};
+    \node[font=\scriptsize, text=main!75, anchor=north, align=center] at (\x,-0.22) {sem.\ \m\\\d};
+  }
+\end{tikzpicture}
+\vspace{0.55em}
+
+{\scriptsize\color{accent}\bfseries Must}\hspace{0.3em}{\scriptsize vista, perfiles y casos}
+\hspace{0.7em}{\scriptsize\color{main}\bfseries Should}\hspace{0.3em}{\scriptsize Yape y habilitación}
+\hspace{0.7em}{\scriptsize\color{main!45}\bfseries Won't}\hspace{0.3em}{\scriptsize asesorar y rediseñar}
+\pie{El mes tiene cuatro semanas. H3 cierra con los casos de Consulta. Los doce casos cierran en H5.}
+\end{frame}
+
+% ----- ruta -----
+\begin{frame}{La ruta crítica no se negocia.}
+\framesubtitle{Línea base. Holgura cero}
+\vspace{0.2em}
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1cm,
+  c/.style={font=\scriptsize\bfseries, text=white, align=center, fill=accent, minimum width=1.05cm, minimum height=0.62cm, inner sep=1pt}]
+  \node[c] (a) at (0,0) {A01};
+  \node[c] (b) at (1,0) {A02};
+  \node[c] (c3) at (2,0) {A03};
+  \node[c] (d) at (3,0) {A07};
+  \node[c] (e) at (4,0) {A09};
+  \node[c] (f) at (5,0) {A10};
+  \node[c] (g) at (6,0) {A11};
+  \node[c] (k) at (7,0) {A15};
+  \node[c] (z) at (8,0) {A16};
+  \draw[accent!75, line width=0.6pt, -{Latex[length=1.6mm]}] (a) -- (b);
+  \draw[accent!75, line width=0.6pt, -{Latex[length=1.6mm]}] (b) -- (c3);
+  \draw[accent!75, line width=0.6pt, -{Latex[length=1.6mm]}] (c3) -- (d);
+  \draw[accent!75, line width=0.6pt, -{Latex[length=1.6mm]}] (d) -- (e);
+  \draw[accent!75, line width=0.6pt, -{Latex[length=1.6mm]}] (e) -- (f);
+  \draw[accent!75, line width=0.6pt, -{Latex[length=1.6mm]}] (f) -- (g);
+  \draw[accent!75, line width=0.6pt, -{Latex[length=1.6mm]}] (g) -- (k);
+  \draw[accent!75, line width=0.6pt, -{Latex[length=1.6mm]}] (k) -- (z);
+\end{tikzpicture}
+\end{center}
+{\scriptsize\color{main!75} A04 entra con A03. A12, A13 y A14 entran antes de A15. A05 y A08 tienen holgura 4. Yape, A06, tiene holgura 24.}
+\pie{En acento, holgura cero. Lo demás puede demorarse sin mover la semana~44.}
+\end{frame}
+
+% ----- piloto -----
+\begin{frame}{El piloto no es el proyecto.}
+\framesubtitle{Piloto de Consulta. Semanas 17 a 24}
+\vspace{0.2em}
+{\small\color{main} Las 44 semanas son el plan. El sprint y el tablero viven solo dentro del piloto.}
+\vspace{0.4em}
+
+\begin{tikzpicture}[x=1cm,y=1cm,
+  nom/.style={anchor=west, font=\small\bfseries, text=main},
+  rol/.style={anchor=west, font=\scriptsize, text=main!70}]
+  \node[nom] at (0,0.55) {Franco};
+  \node[rol] at (0,0.18) {Producto};
+  \node[nom] at (2.4,0.55) {Albert};
+  \node[rol] at (2.4,0.18) {Sprint};
+  \node[nom] at (4.7,0.55) {Sergio};
+  \node[rol] at (4.7,0.18) {HU-01 y HU-03};
+  \node[nom] at (7.3,0.55) {Carlos};
+  \node[rol] at (7.3,0.18) {HU-02 y HU-04};
+  \node[nom] at (10.0,0.55) {Dennis};
+  \node[rol] at (10.0,0.18) {HU-05};
+  \draw[linea] (0,-0.25) -- (11.6,-0.25);
+  \node[anchor=west, font=\small\bfseries, text=accent] at (0,-0.75) {17--20};
+  \node[anchor=west, font=\scriptsize, text=main] at (1.7,-0.75) {un cliente de prueba};
+  \node[anchor=west, font=\small\bfseries, text=main] at (6.2,-0.75) {24};
+  \node[anchor=west, font=\scriptsize, text=main] at (7.15,-0.75) {5\,000 clientes};
+\end{tikzpicture}
+\pie{HU-06 a HU-10 siguen sin asignar. Franco y Albert no toman una historia del backlog. Si la semana~16 no cerró, HU-03, HU-04 y HU-05 no entran.}
+\end{frame}
+
+% ----- lunes 17 -----
+\begin{frame}{El lunes 17 hay dos tableros.}
+\framesubtitle{Piloto y flujo}
+\vspace{0.15em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  h/.style={anchor=west, font=\scriptsize\bfseries},
+  b/.style={anchor=west, font=\scriptsize, text=main, align=left}]
+  \node[h, text=main] at (0,1.15) {Compromiso};
+  \node[font=\scriptsize, text=main!60] at (1.85,1.15) {Scrum};
+  \node[b] at (0,0.35) {Backlog: HU-06 a HU-10, sin nombre.\\Por hacer: HU-01 a HU-05.\\En curso y Hecho: vacíos.};
+  \node[h, text=accent] at (6.4,1.15) {Pull};
+  \node[font=\scriptsize, text=main!60] at (7.35,1.15) {Kanban};
+  \node[b] at (6.4,0.35) {Solo si la vista ya cerró.\\En curso: como máximo dos.\\No las dos de la misma persona.};
+\end{tikzpicture}
+\vspace{0.2em}
+{\scriptsize\color{main!75} En el dibujo del pull, HU-01 y HU-03 están en curso y las dos son de Sergio. Un pull real da el segundo lugar a Carlos, con HU-02.}
+\pie{El tope de dos es de la columna. Planificación y Ofertas no entran a ese tablero.}
+\end{frame}
+
+% ----- lead time -----
+\begin{frame}{Diez días. Solo un ejemplo.}
+\framesubtitle{Flujo}
+\vspace{0.4em}
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+  \fill[main!12!background] (0,0) rectangle (2,0.9);
+  \fill[accent] (2,0) rectangle (10,0.9);
+  \node[font=\small\bfseries, text=main] at (1,0.45) {2};
+  \node[font=\small\bfseries, text=white] at (6,0.45) {8 días de trabajo};
+  \node[font=\scriptsize, text=main!70, anchor=north] at (0,-0.15) {Lunes 17};
+  \node[font=\scriptsize, text=main!70, anchor=north] at (2,-0.15) {Miércoles};
+  \node[font=\scriptsize, text=main!70, anchor=north] at (10,-0.15) {Viernes 18};
+\end{tikzpicture}
+\vspace{0.45em}
+
+{\small\color{main} Espera 2 \quad ciclo 8 \quad lead time 10.}
+\pie{No hay histórico del banco. En curso admite dos historias. En verificación admite una. La vista de posición sigue siendo una actividad del plan.}
+\end{frame}
+
+% ----- valor ganado -----
+\begin{frame}{No se pagó lo que no se entregó.}
+\framesubtitle{Control. Viernes de la semana 16}
+\vspace{0.15em}
+\begin{tikzpicture}[x=0.0000115cm,y=1cm]
+  \fill[main] (0,1.05) rectangle (875808,1.42);
+  \fill[accent] (0,0.4) rectangle (635808,0.77);
+  \fill[accent!45] (0,-0.25) rectangle (635808,0.12);
+  \node[font=\scriptsize, text=white, anchor=west] at (16000,1.23) {PV \quad 875\,808};
+  \node[font=\scriptsize, text=white, anchor=west] at (16000,0.58) {EV \quad 635\,808};
+  \node[font=\scriptsize, text=main, anchor=west] at (16000,-0.06) {AC \quad 635\,808};
+\end{tikzpicture}
+\vspace{0.4em}
+
+{\fontsize{20}{22}\selectfont\bfseries\color{accent} 1,00}
+\hspace{0.15em}{\scriptsize\color{main!60} CPI}
+\hspace{0.9em}
+{\fontsize{20}{22}\selectfont\bfseries\color{main} 0,726}
+\hspace{0.15em}{\scriptsize\color{main!60} SPI}
+\hspace{0.9em}
+{\fontsize{15}{18}\selectfont\bfseries\color{main} 1\,491\,000}
+\hspace{0.15em}{\scriptsize\color{main!60} EAC}
+\hspace{0.9em}
+{\fontsize{15}{18}\selectfont\bfseries\color{no} 48}
+\hspace{0.15em}{\scriptsize\color{main!60} semana leída}
+\pie{Los 142\,000 no tienen semana, así que no entran al valor planificado. No se pagó la mitad no entregada, USD~240\,000. La semana~48 no es la línea base.}
+\end{frame}
+
+% ----- calidad -----
+\begin{frame}{Un caso fallido bloquea la salida.}
+\framesubtitle{Calidad}
+\vspace{0.3em}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \x/\t in {0/Pasarela, 2.7/Modelo, 5.4/Casos, 8.1/CISO}{
+    \node[font=\small\bfseries, text=main] at (\x,0.35) {\t};
+  }
+  \draw[accent, line width=1pt, -{Latex}] (0.95,0.35) -- (1.9,0.35);
+  \draw[accent, line width=1pt, -{Latex}] (3.55,0.35) -- (4.55,0.35);
+  \draw[accent, line width=1pt, -{Latex}] (6.15,0.35) -- (7.25,0.35);
+  \node[font=\small\bfseries, text=accent, align=center] at (10.5,0.55) {Firma};
+  \node[font=\scriptsize, text=no, align=center] at (10.5,0.05) {o sin salida};
+\end{tikzpicture}
+\vspace{0.55em}
+
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west, align=left, font=\scriptsize] at (0,0) {{\color{accent}\bfseries 99,5\,\%}\\[0.12em]propuesta};
+  \node[anchor=west, align=left, font=\scriptsize] at (3.0,0) {{\color{main}\bfseries Cero}\\[0.12em]entrenamiento};
+  \node[anchor=west, align=left, font=\scriptsize] at (6.1,0) {{\color{main}\bfseries Cero}\\[0.12em]casos fallidos};
+  \node[anchor=west, align=left, font=\scriptsize] at (9.1,0) {{\color{accent}\bfseries 1 hora}\\[0.12em]propuesta};
+\end{tikzpicture}
+\pie{Se paga con los USD~360\,000 de la pasarela. Un caso fallido bloquea la salida aunque la disponibilidad del mes se cumpla.}
+\end{frame}
+
+% ----- firmas -----
+\begin{frame}{Tres firmas. Tres semanas distintas.}
+\framesubtitle{Cierre}
+\vspace{0.15em}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \node[anchor=west, font=\fontsize{22}{24}\selectfont\bfseries, text=main] at (0,0.7) {24};
+  \node[anchor=west, font=\scriptsize, text=accent] at (1.25,1.05) {H3};
+  \node[anchor=west, font=\scriptsize, text=main, align=left] at (1.25,0.15) {Conducta, el texto de Consulta.\\CISO, los casos y la traza.\\Riesgo revisa la pérdida evitada.};
+  \node[anchor=west, font=\fontsize{22}{24}\selectfont\bfseries, text=main] at (5.15,0.7) {32};
+  \node[anchor=west, font=\scriptsize, text=accent] at (6.4,1.05) {H4};
+  \node[anchor=west, font=\scriptsize, text=main, align=left] at (6.4,0.2) {Conducta firma cuota,\\plazo, TCEA y total.};
+  \node[anchor=west, font=\fontsize{22}{24}\selectfont\bfseries, text=accent] at (9.15,0.7) {40};
+  \node[anchor=west, font=\scriptsize, text=accent] at (10.55,1.05) {H5};
+  \node[anchor=west, font=\scriptsize, text=main, align=left] at (10.55,0.15) {Las tres firmas.\\Los doce casos.\\Vía humana.};
+\end{tikzpicture}
+\pie{El director puede frenar una salida y usar la contingencia. No promete el 2\,\% ni compromete a Yape.}
+\end{frame}
+
+% ----- traspaso -----
+\begin{frame}{La semana 44 no abre otro presupuesto.}
+\framesubtitle{Cierre. El traspaso}
+\vspace{0.1em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  nom/.style={anchor=west, font=\small\bfseries, text=main},
+  det/.style={anchor=west, font=\scriptsize, text=main!75}]
+  \node[nom] at (0,0.85) {Banca Personas Digital};
+  \node[det] at (0,0.5) {El beneficio. No un presupuesto nuevo.};
+  \node[nom] at (0,-0.05) {CIO};
+  \node[det] at (0,-0.4) {La vista de solo lectura.};
+  \node[nom] at (0,-0.95) {CISO};
+  \node[det] at (0,-1.3) {La traza y el corte de la herramienta.};
+  \node[nom] at (6.3,0.85) {Conducta de mercado};
+  \node[det] at (6.3,0.5) {Cero operaciones del agente.};
+  \node[nom] at (6.3,-0.05) {Riesgo de Crédito};
+  \node[det] at (6.3,-0.4) {La pérdida evitada, después del cierre.};
+  \node[nom] at (6.3,-0.95) {Canales};
+  \node[det] at (6.3,-1.3) {La vía humana y el límite.};
+\end{tikzpicture}
+\pie{El soporte sale del OPEX. Yape queda en una decisión. La contingencia no usada sigue sin asignar. El equipo se libera.}
+\end{frame}
+
+% ----- correcciones -----
+\begin{frame}{Tres lecturas que este informe cierra.}
+\framesubtitle{Cierre}
+\vspace{0.25em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  n/.style={anchor=west, font=\small\bfseries, text=accent},
+  t/.style={anchor=west, font=\scriptsize, text=main, align=left, text width=9.6cm}]
+  \node[n] at (0,0.85) {01};
+  \node[t] at (1.0,0.85) {La semana~24 pide los casos de Consulta y 5\,000 clientes. Los doce casos cierran en la semana~40.};
+  \node[n] at (0,-0.15) {02};
+  \node[t] at (1.0,-0.15) {El compromiso del sprint y el pull del lunes~17 no son el mismo tablero. El tope de dos no es de una persona.};
+  \node[n] at (0,-1.15) {03};
+  \node[t] at (1.0,-1.15) {Conducta firma Consulta en la semana~24 y el texto de la simulación en la~32. Las tres firmas cierran en la~40.};
+\end{tikzpicture}
+\pie{Las cifras y las semanas no se tocan. La semana~48 es la lectura del escenario, no la línea base.}
+\end{frame}
+
+% ----- gracias -----
+{
+\setbeamercolor{background canvas}{bg=background}
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\vspace{0.55cm}
+\includegraphics[width=2.5cm]{../images/logo-unu.png}\\[0.4cm]
+{\color{accent}\rule{1.5cm}{2.2pt}}\\[0.35em]
+{\color{main}\fontsize{28}{32}\selectfont\bfseries ¡Gracias!}\\[0.4em]
+{\color{main!75}\small Universidad Nacional de Ucayali \textperiodcentered\ Escuela de Posgrado}\\[0.12em]
+{\color{main!75}\small Docente: Dr.\ Horacio Soriano Alava, PMP}\\[0.55em]
+{\color{main!80}\footnotesize
+Franco Stywar Antony Vargas Chino \textperiodcentered\ Albert Christian Hidalgo Sánchez\\[0.16em]
+Sergio Perez Ruiz \textperiodcentered\ Carlos E. Ruiz Perez \textperiodcentered\ Dennis Jack Paitan Cano}
+\end{frame}
+}
+
+\end{document}

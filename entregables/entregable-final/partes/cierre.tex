@@ -1,0 +1,84 @@
+\subsection{Correcciones}
+
+Tres lecturas quedaban abiertas. Esta sección las cierra. Las cifras y las semanas de arriba no se tocan.
+
+\subsubsection{Los doce casos no cierran la semana 24}
+
+La línea base decía que en la semana~24 ya habían pasado los doce casos. El acta los pide antes del lanzamiento, y la calidad separa las dos corridas: los casos de Consulta antes de la semana~24 y los doce antes de la semana~40. Un caso de simulación, de plan o de ofertas no puede aprobar un piloto que todavía no tiene ese perfil.
+
+La frase del hito queda así: el piloto de Consulta está en marcha con 5\,000 clientes y pasaron los casos de ese perfil. Los doce, sin efecto sobre saldos, pagos ni desembolsos, cierran en la semana~40. El paquete de seguridad sigue en \usd{140\,000}: 60\,000 para diseñarlos, 20\,000 en el piloto y 60\,000 en la salida.
+
+\subsubsection{El lunes de la semana 17}
+
+El tablero de Scrum es el compromiso del sprint: las cinco historias están en Por hacer y En curso está vacío. El tablero Kanban es un pull de esa mañana, y solo si la vista ya fue aceptada en la semana~16. En ese dibujo, HU-01 y HU-03 ocupan los dos lugares y HU-02 espera dos días. Las dos tarjetas en curso son de Sergio Perez. El límite de dos es de la columna, no de una persona.
+
+En un pull de esa mañana el segundo lugar lo toma Carlos E. Ruiz, con HU-02, que no necesita la vista. HU-03 espera un lugar aunque la vista ya esté en prueba. El ejemplo de diez días hábiles sigue siendo ilustrativo: no hay histórico del banco y no promete una fecha de la línea base.
+
+Si la semana~16 no se cumplió, HU-03, HU-04 y HU-05 no entran a En curso. HU-01 y HU-02 pueden seguir, porque no leen la posición. Ese es el escenario de control, no el plan.
+
+\subsubsection{Quién firma, y en qué semana}
+
+El acta pide a Riesgo de Crédito antes de la semana~24 y junta a Conducta de mercado, al CISO y a Riesgo de Crédito antes de cada salida a producción. La línea base reúne las tres firmas en la semana~40. La calidad pide a Conducta el texto de Consulta antes de la semana~24 y el texto de la simulación antes de la semana~32.
+
+La lectura que sostiene las tres frases:
+
+\begin{itemize}
+  \item Semana~24. Conducta firma el consentimiento de Consulta. El CISO firma los casos de ese perfil y la traza. Riesgo de Crédito revisa el supuesto de pérdida evitada, que no depende de este perfil, y no firma una simulación que no sale.
+  \item Semana~32. Conducta firma el texto de la simulación: cuota, plazo, TCEA y total, sin llamarlo crédito aprobado.
+  \item Semana~40. Las tres firmas cierran la producción. Sin las tres no hay salida. Un caso fallido bloquea la liberación aunque la disponibilidad del mes esté dentro del umbral.
+\end{itemize}
+
+\subsection{Entrega}
+
+El esqueleto es predictivo: 44 semanas, siete hitos y los montos del acta. Dentro del piloto, entre la semana~17 y la~24, el sprint elige historias y el Kanban limita el trabajo abierto: dos en curso y una en verificación. Planificación y Ofertas no entran a ese tablero.
+
+La pasarela llama al modelo. El modelo no abre otro canal con el cliente y no se entrena con la conversación. El servicio se paga con los \usd{360\,000} de la pasarela. El 99,5\,\% de disponibilidad y la hora de acuse son propuesta del equipo para el contrato, no un acuerdo ya firmado por el banco. El cero de exportaciones a entrenamiento y el cero de casos fallidos salen del acta.
+
+\subsection{Traspaso a operación}
+
+El traspaso es la semana~44. El equipo del proyecto entrega y se libera. No se queda a operar el agente. El OPEX de cinco años, \usd{2\,217\,741}, empieza después y ya incluye plataforma, equipo, soporte e inferencia. Este cierre no le agrega una línea al autorizado.
+
+\begin{table}[H]
+\centering
+\caption{Qué recibe cada dueño en la semana 44. Ningún monto es nuevo.}
+\small
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Dueño} & \textbf{Recibe} \\
+\midrule
+Banca Personas Digital & El registro de beneficios y la meta de permisos vigentes. Es el único dueño del beneficio. Confirma que el cliente acepta en el canal. \\
+CIO & La vista de solo lectura. Los sistemas de producto no se modificaron. \\
+CISO & Trazas, prohibición de entrenar y el corte de la herramienta en la llamada siguiente si hay efecto sobre saldo, pago o desembolso. \\
+Conducta de mercado & El límite: cero operaciones ejecutadas por el agente, y el texto que no llama aprobación a una simulación. \\
+Riesgo de Crédito & La medición semestral de la pérdida evitada. No es un resultado del mes~11. \\
+Canales & La vía humana en la aplicación y en la banca por internet, y el personal que conoce el límite. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Yape queda en una decisión registrada. El descubrimiento de \usd{80\,000} ya está en el paquete 1.4. No se construye y no se usa para hacer cuadrar el VAN.
+
+La contingencia que no haya activado un riesgo se devuelve sin asignar. El director puede usarla hasta el límite del acta mientras el proyecto está abierto. En este cierre simulado no se usa: R01 no entregó una cifra sin marca de vigencia y R07 no atrasó la vista. El autorizado no baja de \usd{1\,633\,000}. El gasto del trabajo con semana cierra en \usd{1\,491\,000}. Si la contingencia no se gasta, el caso de negocio queda mejor de lo previsto, no peor. No se recalcula el VAN aquí.
+
+\subsection{Cierre simulado}
+
+El cierre que se firma es el de la línea base, no el del escenario de la semana~16. Ese escenario sirvió para leer un atraso. No reemplazó el plan.
+
+\begin{enumerate}
+  \item Semana~40. Los tres perfiles están en producción. Pasaron los doce casos. Firmaron Conducta de mercado, el CISO y Riesgo de Crédito. Hay vía humana.
+  \item Semana~44. Hay acta de traspaso, dueños del beneficio, soporte a cargo del OPEX y decisión registrada sobre Yape. El equipo se libera.
+  \item El agente no ejecutó operaciones. El gasto del año~0 no pasó de \usd{1\,633\,000}.
+\end{enumerate}
+
+Si R07 hubiera quedado a medias en la semana~16, la lectura ya hecha sigue en pie: el valor planificado era \usd{875\,808}, el valor ganado y el costo real quedaban en \usd{635\,808}, el CPI en 1,00 y el SPI en 0,726. H2 se leía en la semana~20 y el cierre en la semana~48. Esa fecha no se adopta. La mitad no gastada de la vista, \usd{240\,000}, sigue siendo el presupuesto de esa mitad. La contingencia no se usa para repetirla.
+
+\subsection{Lecciones}
+
+\begin{enumerate}
+  \item Parar el gasto de lo que no se entregó mantiene el CPI en 1,00. Pagar la mitad de la vista como si estuviera completa habría sacado el estimado del trabajo con semana.
+  \item Un caso de un perfil que todavía no sale no puede ser criterio del hito anterior. Por eso los doce casos cierran en la semana~40.
+  \item El límite de dos historias es de la columna. Llenarlo con dos tarjetas de la misma persona deja al resto del equipo en espera. El pull de la mañana usa a quien ya puede tomar la historia.
+  \item Decir en la misma frase el autorizado de \usd{1\,633\,000} y el trabajo con semana de \usd{1\,491\,000} evita la pregunta de si el presupuesto cambió.
+  \item La meta del primer sprint es un cliente de prueba en la semana~20. Los 5\,000 clientes no se adelantan.
+\end{enumerate}
+

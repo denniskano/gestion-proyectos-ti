@@ -137,7 +137,7 @@ RQ06 & Must & Cada interacción queda trazada. El modelo no se entrena con la co
 RQ07 & Must & Piloto del perfil Consulta con 5\,000 clientes. & 1.3 & H3 \\
 RQ08 & Must & Planificación queda en la aplicación y en la web. & 1.3 & H4 \\
 RQ09 & Must & Ofertas con confirmación queda en producción, con vía humana. & 1.3 & H5 \\
-RQ10 & Must & Los doce casos de comportamiento pasan, sin efecto sobre saldos, pagos ni desembolsos, antes del piloto y antes de producción. & 1.5 & H5 \\
+RQ10 & Must & Los casos del perfil que sale pasan antes de ese piloto. Los doce pasan antes de producción, sin efecto sobre saldos, pagos ni desembolsos. & 1.5 & H5 \\
 \rowcolor{suave} RQ11 & Should & Descubrimiento con Yape y decisión registrada. No se construye. & 1.4 & H6 \\
 \rowcolor{suave} RQ12 & Should & El personal de canales queda habilitado para el piloto y para la salida. & 1.6 & H5 \\
 RQ13 & Won't & No asesora, no recomienda valores y no reemplaza a Clara ni a Salvador. & --- & --- \\
@@ -215,7 +215,7 @@ La EDT cubre el trabajo autorizado. Queda fuera, y por eso no tiene código: des
 1.2 & Seis habilidades, tres perfiles y revocación en la llamada siguiente. Simular no desembolsa. & Consulta en H3, Planificación en H4, Ofertas en H5. Banca Personas Digital. \\
 1.3 & El agente se abre con la sesión que el cliente ya tiene, en la app y en la web. No hay una aplicación nueva. & H3, H4 y H5. Dueño de canales. \\
 1.4 & Informe de enlace profundo o de una API que el dueño de Yape acepte. No se escribe en sus sistemas. & H6. Director del proyecto. \\
-1.5 & Trazas, mínimo privilegio, vía humana y doce casos de comportamiento aprobados, sin efectos sobre saldos, pagos ni desembolsos. & Antes de H3 y antes de H5. CISO y Conducta de mercado. \\
+1.5 & Trazas, mínimo privilegio y vía humana. Los casos de Consulta antes de H3; los doce casos antes de H5, sin efectos sobre saldos, pagos ni desembolsos. & H3 y H5. CISO y Conducta de mercado. \\
 1.6 & El personal de canales conoce el límite: informa y simula, no asesora ni coloca. & H3 y H5. Banca Personas Digital. \\
 \bottomrule
 \end{tabularx}
@@ -275,7 +275,7 @@ A08 & 1.6 & Habilitación del piloto & A05 & 4 & 18 & 4 \\
 H0 & 4 & 1 & El plan de dirección está aprobado. \\
 H1 & 8 & 2 & Hay arquitectura, análisis de amenazas y diseño del consentimiento. \\
 H2 & 16 & 4 & La vista de cuentas, tarjetas y créditos responde en prueba. \\
-H3 & 24 & 6 & El piloto de Consulta está en marcha con 5\,000 clientes y los doce casos pasaron. \\
+H3 & 24 & 6 & El piloto de Consulta está en marcha con 5\,000 clientes y los casos de Consulta pasaron. \\
 H4 & 32 & 8 & Planificación está en la aplicación y en la web. \\
 H5 & 40 & 10 & Ofertas con confirmación está en producción y hay vía humana. Conducta de mercado, CISO y Riesgo de crédito firmaron. \\
 H6 & 44 & 11 & Hay traspaso, soporte y una decisión registrada sobre Yape. \\
