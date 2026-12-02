@@ -56,6 +56,8 @@
 \setlength{\cftbeforetabskip}{0.35em}
 \setlength{\cftbeforefigskip}{0.35em}
 \setlist[itemize]{leftmargin=1.3em,itemsep=0.25em,topsep=0.3em}
+\newcommand{\usd}[1]{USD~#1}
+\newcommand{\clave}[1]{\par\smallskip\noindent\colorbox{suave}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{\setstretch{1.1}\small #1}}\par\smallskip}
 
 \hypersetup{pdftitle={Flujo del piloto — Agente financiero personal},pdfauthor={Franco Stywar Antony Vargas Chino; Albert Christian Hidalgo Sánchez; Sergio Perez Ruiz; Carlos E. Ruiz Perez; Dennis Jack Paitan Cano}}
 
@@ -102,39 +104,104 @@ Dennis Jack Paitan Cano
 \clearpage
 \pagenumbering{arabic}
 
-\section{Objeto}
+\section{Objeto y criterio de decisión}
 
-El acta autoriza un agente que informa y simula. La línea base ordena ese trabajo en 44 semanas y en un presupuesto de USD~1\,633\,000. Este documento no mueve esas cifras. Describe cómo fluyen las historias del piloto Consulta, y qué parte del proyecto sigue el plan, cuál se ajusta por iteración y cuál usa un límite de trabajo en curso.
+El proyecto conserva una dirección previsible: 44 semanas y \usd{1\,633\,000}. La parte incierta no es ese marco; es la forma en que el cliente percibe y acepta el agente. Este documento no cambia la línea base ni la decisión del Entregable~E03. Explica el flujo que debe seguirse para no confundir las actividades contractuales del proyecto con las historias que se pueden descubrir durante el piloto.
 
-El piloto va de la semana~17 a la semana~24. Consulta autoriza dos habilidades: ver la posición y explicar un movimiento. Las historias HU-06 a HU-10 siguen en el backlog hasta que un sprint las tome. No están en este tablero.
+La selección sigue un embudo. Primero se identifica la incertidumbre del proyecto completo. Después se separan las actividades que pueden planificarse con fechas y firmas de las que deben ajustarse por iteración. Luego se materializa esa zona de iteración en un tablero Kanban con estados y límites de trabajo en curso. Finalmente, el ejemplo de plazos muestra cómo medir el paso de las historias sin afirmar que ya exista un histórico real.
 
-\section{Tablero}
+\clave{\textbf{Conclusión anticipada.} El enfoque general es híbrido. La arquitectura, la vista de posición, las aprobaciones, la salida y el cierre se gestionan de forma predictiva porque sus secuencias y dependencias son conocidas. El piloto Consulta se gestiona de forma ágil en iteraciones de una semana. Kanban se usa como el mecanismo visual y de control para limitar el trabajo en curso, no como una tercera metodología aplicada a todo el proyecto.}
 
-El tablero tiene cuatro estados. Una historia entra a Listo cuando ya se puede tomar. En curso significa que alguien la está construyendo. En verificación espera la revisión del texto o de la traza. Hecho exige el criterio de aceptación, la traza coincidente con lo que vio el cliente, y ningún efecto sobre saldos, pagos ni desembolsos.
+\section{Nivel 1: el proyecto completo}
+
+La incertidumbre del proyecto tiene dos naturalezas distintas. Una parte es contractual: la vista debe estar vigente antes de informar una cifra, el consentimiento debe ser separado y revocable, las simulaciones y ofertas no pueden producir efecto patrimonial y el agente necesita tres firmas antes de producción. Otras partes son de experiencia: el orden en que el cliente descubre una respuesta, el texto que entiende, el momento en que una herramienta no devuelve dato y el caso que revela un comportamiento no previsto.
 
 \begin{table}[H]
 \centering
-\caption{Estados y límite de trabajo en curso.}
-\small
-\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\caption{Primer filtro del embudo: qué define el nivel de gestión.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.0cm} X >{\raggedright\arraybackslash}p{3.2cm}@{}}
 \toprule
-\textbf{Estado} & \textbf{Límite} & \textbf{Regla} \\
+\textbf{Señal observada} & \textbf{Consecuencia para la gestión} & \textbf{Nivel del embudo} \\
 \midrule
-Listo & Ninguno & Solo historias de Consulta que el sprint ya eligió. El orden es el del cliente. \\
-En curso & 2 & No se abre una tercera mientras dos sigan abiertas. \\
-En verificación & 1 & Conducta de mercado o el CISO revisan un texto a la vez. \\
-Hecho & Ninguno & El criterio se cumplió. La historia no vuelve a Listo. \\
+Secuencia, dependencia, responsable y fecha conocidos & Se planifica y se controla con hitos y holgura. & Proyecto completo \\
+El resultado debe demostrarse al cliente y puede corregirse antes de producción & Se entrega por iteraciones con objetivo verificable. & Piloto Consulta \\
+Las historias o casos de prueba tienen distinta prioridad y tiempo de finalización & Se controla el flujo con estados y límite WIP. & Tablero del piloto \\
+Hay fechas de ingreso y salida por historia & Se separan espera y trabajo para medir lead time y cycle time. & Métrica del tablero \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-El límite de dos en curso cabe en el equipo del sprint: un desarrollador de canales y dos de herramientas y consentimiento. Abrir más historias no adelanta la semana~24. Si la vista de posición no está en prueba, HU-03, HU-04 y HU-05 salen de Listo y vuelven al backlog. El equipo no fabrica un saldo para llenar el tablero.
+El primer nivel evita el error de tratar el proyecto como una sola bolsa de incertidumbre. La vista del CIO puede retrasar H2 y, por tanto, todo el cronograma. Eso exige previsibilidad y escalamiento. En cambio, que la explicación de un movimiento sea clara no puede resolverse por anticipado con una estimación: se corrige en una iteración y se valida con la traza y con el cliente de prueba.
 
-La figura muestra el lunes de la semana~17, con la vista ya aceptada en H2, que es lo que el plan supone. HU-01 y HU-03 ocupan los dos lugares de En curso. HU-02 espera, aunque no necesite la vista.
+\section{Nivel 2: actividades y decisiones del proyecto}
+
+El segundo nivel es el más importante para el criterio de revisión: no se aplican Scrum y Kanban a las 16 actividades de la línea base. Cada actividad conserva la forma de gestión que corresponde a su incertidumbre.
+
+\begin{table}[H]
+\centering
+\caption{Clasificación predictiva, ágil o híbrida de las decisiones principales.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Decisión o actividad} & \textbf{Base de la decisión} & \textbf{Forma} \\
+\midrule
+Inicio, arquitectura, amenazas y consentimiento & Secuencia A01--A02; depende de revisión técnica y de seguridad. & Predictiva \\
+Vista de posición en prueba & A03 termina en la semana 16 y es condición de entrada del piloto; depende del CIO. & Predictiva \\
+Pasarela y adaptadores de los perfiles & Entregables de paquetes conocidos; sus interfaces se verifican antes de producción. & Predictiva \\
+Casos de comportamiento y firmas de salida & A15 exige las tres firmas y la repetición controlada de pruebas. & Predictiva \\
+Cierre, traspaso y decisión sobre Yape & H6 cierra el proyecto y registra una decisión que no se ejecuta en el desarrollo. & Predictiva \\
+Historias HU-01 a HU-10 del perfil Consulta & Representan valor para el cliente y pueden entrar a iteraciones según su aceptación. & Ágil \\
+Paso de cada historia por construcción y revisión & El flujo es continuo y las historias tienen distinto tiempo de resolución. & Kanban \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La relación entre los tres niveles no es una competencia. El proyecto define el marco y la dependencia de la vista. El sprint selecciona un conjunto mínimo de historias que permite comprobar el primer valor. Kanban limita cuántas de esas historias se ejecutan simultáneamente. Así, la agilidad no ignora la fecha H3 ni la firma del CISO; solo cambia el detalle de las historias que aún pueden corregirse.
+
+\section{Nivel 3: tablero Kanban del piloto}
+
+El tablero pertenece únicamente al piloto Consulta, entre las semanas 17 y 24. No contiene el proyecto completo ni las actividades de la ruta crítica. Una tarjeta representa una historia de usuario; no representa una tarea suelta, una firma ni una actividad contractual. Las HU-06 a HU-10 permanecen fuera hasta que una iteración las seleccione.
+
+\subsection{Estados y criterio de salida}
+
+El flujo tiene cuatro estados. No se agrega una columna de ``bloqueado'' porque un impedimento no es un estado de trabajo: se registra en la tarjeta y se escala si pone en riesgo H3. La historia avanza solo cuando se cumple la condición de salida del estado anterior.
+
+\begin{table}[H]
+\centering
+\caption{Estados, condición de entrada y límite WIP del tablero.}
+\small
+\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\toprule
+\textbf{Estado} & \textbf{Límite WIP} & \textbf{Condición de entrada y salida} \\
+\midrule
+Backlog del piloto & No aplica & Las historias HU-06 a HU-10 esperan su selección; no cuentan como trabajo listo. \\
+Listo & Sin WIP formal & Entra solo una historia elegida por la iteración y con la dependencia disponible. Sale cuando se asigna a una persona. \\
+En curso & 2 & Pueden trabajar simultáneamente como máximo dos historias. Sale solo al terminar el desarrollo y pasar la comprobación técnica. \\
+En verificación & 1 & Entra una historia a la vez para revisión de conducta, traza o cliente de prueba. Sale a Hecho o regresa a En curso si falla un criterio. \\
+Hecho & Sin límite & Se cumple el criterio de aceptación, la traza coincide con lo visto y no hay efecto sobre saldos, pagos ni desembolsos. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El límite de dos en curso coincide con la capacidad útil del equipo: dos desarrolladores pueden trabajar en historias independientes mientras el tercero atiende impedimentos o una revisión. No se fija un WIP numérico para Listo porque el control real ocurre al seleccionar el trabajo de la iteración. Fijar un límite alto en verificación sería contraproducente: el cuello de botella está en la revisión humana y debe hacerse visible.
+
+\subsection{Reglas del flujo}
+
+\begin{enumerate}
+  \item La vista de posición es una dependencia de entrada. Si H2 no la dejó en prueba, HU-03, HU-04 y HU-05 no entran a Listo.
+  \item Una historia no se toma si el equipo no puede terminarla dentro de la iteración actual.
+  \item Al llegar a dos historias en En curso, no se abre otra aunque haya capacidad aparente de tablero.
+  \item En verificación solo hay una historia; Conducta de mercado, el CISO o el cliente de prueba resuelven el caso antes de admitir otra.
+  \item Un fallo de criterio devuelve la historia a En curso con la evidencia del fallo; no se marca como hecha para mantener el flujo.
+  \item Las historias HU-06 a HU-10 conservan el orden de necesidad del cliente, pero no se adelantan por tener espacio en el tablero.
+\end{enumerate}
 
 \begin{figure}[H]
 \centering
-\caption{Tablero Kanban al abrir la semana 17.}
+\caption{Tablero Kanban al abrir la iteración de la semana 17.}
 \label{fig:kanban}
 \begin{tikzpicture}[x=1cm,y=1cm,
   listo/.style={rectangle, rounded corners=1.2pt, draw=bcp!70, fill=white, text width=3.35cm, minimum height=1.15cm, align=center, inner sep=2pt, font=\scriptsize, text=tinta},
@@ -147,7 +214,7 @@ La figura muestra el lunes de la semana~17, con la vista ya aceptada en H2, que 
   \fill[cobre] (4.05,6.55) rectangle (7.95,7.45);
   \fill[bcp] (8.1,6.55) rectangle (12.0,7.45);
   \fill[bcp] (12.15,6.55) rectangle (16.05,7.45);
-  \node[text=white, align=center, font=\scriptsize] at (1.95,7.0) {\textbf{Listo}\\sin límite};
+  \node[text=white, align=center, font=\scriptsize] at (1.95,7.0) {\textbf{Listo}\\sin WIP formal};
   \node[text=white, align=center, font=\scriptsize] at (6.0,7.0) {\textbf{En curso}\\máximo 2};
   \node[text=white, align=center, font=\scriptsize] at (10.05,7.0) {\textbf{En verificación}\\máximo 1};
   \node[text=white, align=center, font=\scriptsize] at (14.1,7.0) {\textbf{Hecho}\\sin límite};
@@ -156,20 +223,22 @@ La figura muestra el lunes de la semana~17, con la vista ya aceptada en H2, que 
   \node[listo] at (1.95,2.75) {{\bfseries HU-05}\\Herramienta vacía};
   \node[curso] at (6.0,5.55) {{\bfseries\color{cobre} HU-01}\\Sesión en la app};
   \node[curso] at (6.0,4.15) {{\bfseries\color{cobre} HU-03}\\Posición vigente};
-  \node[align=center, font=\scriptsize, text=tinta, text width=3.3cm] at (10.05,4.05) {Vacío. Cabe una historia cuando deja En curso.};
-  \node[align=center, font=\scriptsize, text=tinta, text width=3.3cm] at (14.1,4.05) {Vacío. Entra cuando el criterio se cumple.};
+  \node[align=center, font=\scriptsize, text=tinta, text width=3.3cm] at (10.05,4.05) {Vacío. Entra una historia cuando deja En curso.};
+  \node[align=center, font=\scriptsize, text=tinta, text width=3.3cm] at (14.1,4.05) {Vacío. Entra cuando se cumple el criterio de aceptación.};
 \end{tikzpicture}
 \end{figure}
 
-\section{Lead time y cycle time}
+La figura es una fotografía de inicio, no un plan de ocupación. Muestra por qué el límite WIP es relevante: HU-02 está lista, pero no se abre mientras haya dos historias en curso. La espera no se esconde en una estimación; queda visible en el tablero.
 
-No hay histórico de este agente. Las fechas que siguen son un ejemplo para leer los dos plazos. No son una medición del banco ni una promesa de la línea base.
+\section{Nivel 4: lead time y cycle time}
 
-El ejemplo es HU-02, que el lunes espera porque En curso ya tiene dos historias. El miércoles HU-01 pasa a En verificación, se abre un lugar y HU-02 entra a En curso. El viernes de la semana~18 llega a Hecho.
+El proyecto no tiene histórico de este agente ni un tiempo de entrega medido. El siguiente ejemplo es ilustrativo y no debe confundirse con una línea base ni con una promesa al cliente. Sirve para distinguir dos magnitudes que suelen mezclarse.
+
+El ejemplo toma HU-02. El lunes de la semana 17 ya está en Listo, pero En curso está lleno con HU-01 y HU-03. El miércoles HU-01 pasa a En verificación, se libera un lugar y HU-02 entra a En curso. El viernes de la semana 18 cumple su criterio y pasa a Hecho.
 
 \begin{table}[H]
 \centering
-\caption{Ejemplo ilustrativo de HU-02. Las fechas no salen de un histórico.}
+\caption{Ejemplo ilustrativo de medición para HU-02. Las fechas son supuestas.}
 \small
 \begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule
@@ -178,16 +247,16 @@ El ejemplo es HU-02, que el lunes espera porque En curso ya tiene dos historias.
 Entra a Listo & Lunes de la semana 17. \\
 Entra a En curso & Miércoles de la semana 17. \\
 Entra a Hecho & Viernes de la semana 18. \\
-Lead time & 10 días hábiles, desde Listo hasta Hecho. \\
-Cycle time & 8 días hábiles, desde En curso hasta Hecho. \\
-Espera & 2 días hábiles, por el límite de dos historias en curso. \\
+Lead time & 10 días hábiles, desde que la historia está lista hasta que está hecha. \\
+Cycle time & 8 días hábiles, desde que alguien la toma hasta que está hecha. \\
+Espera por WIP & 2 días hábiles; es la diferencia entre lead time y cycle time. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{figure}[H]
 \centering
-\caption{HU-02 en el ejemplo. En claro, la espera. En cobre, el cycle time. Las dos barras juntas son el lead time.}
+\caption{Lectura visual del ejemplo: espera, trabajo y plazos.}
 \label{fig:plazos}
 \begin{tikzpicture}[x=1.28cm,y=1cm]
   \fill[bcp!12] (0,0) rectangle (2,0.72);
@@ -202,29 +271,36 @@ Espera & 2 días hábiles, por el límite de dos historias en curso. \\
 \end{tikzpicture}
 \end{figure}
 
-El lead time cuenta la espera. El cycle time cuenta solo el trabajo desde que alguien toma la historia. Los dos días de diferencia son el efecto del límite: HU-02 no se abre el lunes para no tener tres historias en curso.
+El cycle time inicia cuando la historia sale de Listo y alguien comienza el trabajo. El lead time inicia antes, cuando la historia queda disponible. En este ejemplo, la diferencia de dos días no es tiempo improductivo del desarrollador: es la espera causada por el límite de dos historias en curso. Si esa espera se repite, el tablero muestra que el cuello de botella no está en la construcción sino en la capacidad de iniciar y revisar trabajo.
 
-\section{Nota de enfoque}
+Cuando existan datos reales, se registrarán cuatro marcas por historia: entrada a Listo, entrada a En curso, entrada a En verificación y entrada a Hecho. Solo entonces se calculará un promedio y se compararán iteraciones. Hasta entonces, cualquier cifra de velocidad sería inventada.
 
-La incertidumbre no es la misma en todo el proyecto. Por eso no hay un solo modo de llevarlo.
+\section{Decisión sobre el enfoque de gestión}
+
+La decisión no es elegir un método para todo el proyecto. Es asignar el método que responde a la incertidumbre de cada parte. El marco de 44 semanas y \usd{1\,633\,000} permanece predictivo porque la secuencia de paquetes, la dependencia de la vista y las aprobaciones ya están definidas. El detalle del piloto es ágil porque el valor aparece cuando el cliente prueba una respuesta y porque el texto puede corregirse antes de producción. Kanban es el mecanismo de flujo que hace visible ese trabajo ágil sin convertirlo en un plan de fechas artificiales.
 
 \begin{table}[H]
 \centering
-\caption{Qué se gestiona de cada forma, y por qué.}
+\caption{Resumen ejecutivo de la decisión.}
 \small
-\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule
-\textbf{Forma} & \textbf{Qué cubre} & \textbf{Por qué} \\
+\textbf{Nivel} & \textbf{Enfoque y razón} \\
 \midrule
-Predictiva & La vista de posición, la pasarela, las tres firmas y el cierre en la semana~44. & La secuencia ya se conoce y depende del CIO, del CISO y de Conducta de mercado. El plan fija la semana y el monto. \\
-Ágil & Las historias de Consulta entre las semanas 17 y 24. & El texto que ve el cliente todavía se corrige con una prueba. El objetivo del primer sprint se comprueba con un cliente de prueba en la semana~20. \\
-Kanban & El paso de esas historias por Listo, En curso, En verificación y Hecho. & Las historias y los casos fallidos llegan de a una. El límite impide abrir la siguiente mientras la anterior no sale. \\
+Proyecto completo & Predictivo: conserva hitos, EDT, ruta crítica, firmas, presupuesto y control de cambios. \\
+Piloto Consulta & Ágil por iteraciones: permite seleccionar historias según valor, dependencia y capacidad. \\
+Ejecución de historias & Kanban: limita En curso a dos y En verificación a uno para exponer bloqueos y cuellos de botella. \\
+Medición & Lead time y cycle time: separan espera de trabajo; actualmente se usa solo un ejemplo ilustrativo. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-El conjunto es híbrido. El esqueleto de 44 semanas y de USD~1\,633\,000 sigue siendo predictivo. Dentro del piloto, el sprint elige las historias y el Kanban limita cuántas se abren a la vez. Una actividad no lleva los dos modos: la vista de posición es una actividad del plan, y HU-03 es una historia que no entra a En curso hasta que esa vista está en prueba.
+El resultado es híbrido, pero no porque se apliquen metodologías por moda. Es híbrido porque el proyecto contiene dos clases de incertidumbre. La vista del CIO y las firmas no se vuelven ágiles por usar un tablero; siguen siendo condiciones de entrada y salida. Las respuestas del agente sí pueden iterarse porque su riesgo es corregible y verificable antes de afectar dinero real.
 
-Planificación y Ofertas con confirmación no entran a este tablero. Siguen en los hitos H4 y H5. Yape sigue sin construirse.
+\subsection{Qué no cambia}
+
+Este documento no autoriza un sprint distinto, no amplía el presupuesto, no mueve H3 y no incorpora las historias de Planificación u Ofertas al tablero de Consulta. Tampoco convierte Yape en una actividad construible. La decisión mantiene el piloto acotado a las historias que el Entregable~E03 ya seleccionó y que el acta permite probar.
+
+La condición de revisión queda satisfecha por la correspondencia entre incertidumbre y modelo: lo contractual se predice, lo experiencial se itera y el flujo se controla con WIP. El embudo completo va de la pregunta de gestión del proyecto al dato de una historia, sin mezclar sus niveles.
 
 \end{document}
