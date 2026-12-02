@@ -1,0 +1,14 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{Qué cierra este entregable}{1}{Doc-Start}%
+\contentsline {section}{\numberline {1}Requisitos priorizados}{1}{section.1}%
+\contentsline {section}{\numberline {2}EDT y diccionario}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Diccionario breve}{3}{subsection.2.1}%
+\contentsline {section}{\numberline {3}Cronograma}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Hitos}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Ruta crítica}{4}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Presupuesto, recursos y supuestos}{6}{section.4}%
+\contentsline {subsection}{\numberline {4.1}De la actividad al presupuesto}{6}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Gasto por mes}{8}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Recursos}{9}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Supuestos de esta línea base}{9}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Trazabilidad}{10}{section.5}%
