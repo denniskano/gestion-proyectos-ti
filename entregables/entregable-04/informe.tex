@@ -80,8 +80,8 @@ Docente: Dr.\ Horacio Soriano Alava, PMP\\[1.05cm]
 {\color{bcp}\rule{0.42\textwidth}{0.7pt}}\\[0.7em]
 \begin{tabular}{@{}>{\bfseries\color{bcp}}l l@{}}
 Versión & 1.0 \\
-Fecha & Noviembre 2026 \\
-Estado & Diseño del flujo \\
+Fecha & Diciembre 2026 \\
+Estado & Aprobado para piloto \\
 \end{tabular}\\[0.95cm]
 {\color{bcp}\bfseries Elaborado por}\\[0.35em]
 Franco Stywar Antony Vargas Chino\\
@@ -108,7 +108,7 @@ Dennis Jack Paitan Cano
 
 El proyecto conserva una dirección previsible: 44 semanas y \usd{1\,633\,000}. La parte incierta no es ese marco; es la forma en que el cliente percibe y acepta el agente. Este documento no cambia la línea base ni la decisión del Entregable~E03. Explica el flujo que debe seguirse para no confundir las actividades contractuales del proyecto con las historias que se pueden descubrir durante el piloto.
 
-La selección sigue un embudo. Primero se identifica la incertidumbre del proyecto completo. Después se separan las actividades que pueden planificarse con fechas y firmas de las que deben ajustarse por iteración. Luego se materializa esa zona de iteración en un tablero Kanban con estados y límites de trabajo en curso. Finalmente, el ejemplo de plazos muestra cómo medir el paso de las historias sin afirmar que ya exista un histórico real.
+La selección sigue un embudo de cuatro niveles. Nivel~1: se identifica la incertidumbre del proyecto completo. Nivel~2: se clasifica cada actividad como predictiva, ágil o híbrida. Nivel~3: la zona de iteración se materializa en un tablero Kanban con estados y límites de trabajo en curso. Nivel~4: se define cómo medir la velocidad de entrega. La nota ejecutiva final resume el modelo de gestión y su justificación.
 
 \clave{\textbf{Conclusión anticipada.} El enfoque general es híbrido. La arquitectura, la vista de posición, las aprobaciones, la salida y el cierre se gestionan de forma predictiva porque sus secuencias y dependencias son conocidas. El piloto Consulta se gestiona de forma ágil en iteraciones de una semana. Kanban se usa como el mecanismo visual y de control para limitar el trabajo en curso, no como una tercera metodología aplicada a todo el proyecto.}
 
@@ -163,7 +163,7 @@ La relación entre los tres niveles no es una competencia. El proyecto define el
 
 \section{Nivel 3: tablero Kanban del piloto}
 
-El tablero pertenece únicamente al piloto Consulta, entre las semanas 17 y 24. No contiene el proyecto completo ni las actividades de la ruta crítica. Una tarjeta representa una historia de usuario; no representa una tarea suelta, una firma ni una actividad contractual. Las HU-06 a HU-10 permanecen fuera hasta que una iteración las seleccione.
+El tablero pertenece únicamente al piloto Consulta, entre las semanas 17 y 24. No contiene el proyecto completo ni las actividades de la ruta crítica. Una tarjeta representa una historia de usuario completa; no representa una tarea suelta, una firma ni una actividad contractual. Las tareas técnicas en que se descompone una historia se gestionan dentro de la tarjeta, no como tarjetas nuevas: si cada subtarea fuera una tarjeta, el WIP mediría pasos intermedios y no trabajos entregables. Antes de entrar a Listo, cada historia se estima en tamaño relativo para que el límite de dos en curso signifique lo mismo en todas las iteraciones. Las HU-06 a HU-10 permanecen fuera hasta que una iteración las seleccione.
 
 \subsection{Estados y criterio de salida}
 
@@ -178,7 +178,7 @@ El flujo tiene cuatro estados. No se agrega una columna de ``bloqueado'' porque 
 \textbf{Estado} & \textbf{Límite WIP} & \textbf{Condición de entrada y salida} \\
 \midrule
 Backlog del piloto & No aplica & Las historias HU-06 a HU-10 esperan su selección; no cuentan como trabajo listo. \\
-Listo & Sin WIP formal & Entra solo una historia elegida por la iteración y con la dependencia disponible. Sale cuando se asigna a una persona. \\
+Listo & Iteración vigente & Entra solo una historia elegida por la iteración, con dependencia disponible y tamaño estimado. Sale cuando se asigna a una persona. \\
 En curso & 2 & Pueden trabajar simultáneamente como máximo dos historias. Sale solo al terminar el desarrollo y pasar la comprobación técnica. \\
 En verificación & 1 & Entra una historia a la vez para revisión de conducta, traza o cliente de prueba. Sale a Hecho o regresa a En curso si falla un criterio. \\
 Hecho & Sin límite & Se cumple el criterio de aceptación, la traza coincide con lo visto y no hay efecto sobre saldos, pagos ni desembolsos. \\
@@ -186,11 +186,12 @@ Hecho & Sin límite & Se cumple el criterio de aceptación, la traza coincide co
 \end{tabularx}
 \end{table}
 
-El límite de dos en curso coincide con la capacidad útil del equipo: dos desarrolladores pueden trabajar en historias independientes mientras el tercero atiende impedimentos o una revisión. No se fija un WIP numérico para Listo porque el control real ocurre al seleccionar el trabajo de la iteración. Fijar un límite alto en verificación sería contraproducente: el cuello de botella está en la revisión humana y debe hacerse visible.
+El límite de dos en curso coincide con la capacidad útil del equipo: dos desarrolladores pueden trabajar en historias independientes mientras el tercero atiende impedimentos o una revisión. El límite de Listo es la iteración vigente y no un número fijo: solo entran las historias seleccionadas para la semana, de modo que la cola de prontas nunca excede lo que el equipo puede empezar. Fijar un límite alto en verificación sería contraproducente: el cuello de botella está en la revisión humana y debe hacerse visible. Para que ese cuello no detenga el flujo, la verificación usa un checklist previo de criterios de aceptación y, cuando el revisor esté saturado, se permite parear a un desarrollador con el revisor en la misma historia.
 
 \subsection{Reglas del flujo}
 
 \begin{enumerate}
+  \item Ninguna historia entra a Listo sin estimación de tamaño relativa; las tareas técnicas en que se descompone se registran dentro de la tarjeta, no como tarjetas nuevas.
   \item La vista de posición es una dependencia de entrada. Si H2 no la dejó en prueba, HU-03, HU-04 y HU-05 no entran a Listo.
   \item Una historia no se toma si el equipo no puede terminarla dentro de la iteración actual.
   \item Al llegar a dos historias en En curso, no se abre otra aunque haya capacidad aparente de tablero.
@@ -232,24 +233,40 @@ La figura es una fotografía de inicio, no un plan de ocupación. Muestra por qu
 
 \section{Nivel 4: lead time y cycle time}
 
-El proyecto no tiene histórico de este agente ni un tiempo de entrega medido. El siguiente ejemplo es ilustrativo y no debe confundirse con una línea base ni con una promesa al cliente. Sirve para distinguir dos magnitudes que suelen mezclarse.
+Esta sección define cómo se medirá la velocidad de entrega del piloto. Todavía no existe histórico del agente: las cifras que siguen son un ejemplo de cálculo para alinear el criterio de medición, no una estimación ni un compromiso de fecha.
 
-El ejemplo toma HU-02. El lunes de la semana 17 ya está en Listo, pero En curso está lleno con HU-01 y HU-03. El miércoles HU-01 pasa a En verificación, se libera un lugar y HU-02 entra a En curso. El viernes de la semana 18 cumple su criterio y pasa a Hecho.
+\subsection{Qué medimos y por qué}
+
+Se reportan dos indicadores que responden a preguntas distintas:
+
+\begin{itemize}
+  \item \textbf{Lead time:} días hábiles desde que una historia queda disponible (entra a Listo) hasta que está terminada (entra a Hecho). Es la cifra que ve el cliente: cuánto espera entre ``está lista para hacerse'' y ``ya se puede probar''.
+  \item \textbf{Cycle time:} días hábiles desde que el equipo toma la historia (entra a En curso) hasta que está terminada. Es la cifra interna: cuánto tarda el trabajo real una vez empezado.
+  \item \textbf{Espera por WIP:} lead time menos cycle time. Es el tiempo que la historia pasa en cola por el límite de dos trabajos simultáneos. No es demora del equipo; es la cola del tablero hecha visible.
+\end{itemize}
+
+Ambos tiempos incluyen la revisión en En verificación. Si una historia falla un criterio y vuelve a En curso, ese retrabajo cuenta dentro del cycle time.
+
+\subsection{Ejemplo de cálculo}
+
+Caso: HU-02 (``Conceder Consulta''). El lunes de la semana 17 está en Listo, pero En curso ya tiene dos historias (HU-01 y HU-03). El miércoles HU-01 pasa a En verificación, se libera un lugar en En curso y HU-02 entra a trabajar. El jueves HU-01 cumple su criterio y pasa a Hecho, con lo que En verificación queda libre y HU-02 entra a revisión ese mismo día. El viernes de la semana 18 HU-02 pasa a Hecho.
 
 \begin{table}[H]
 \centering
-\caption{Ejemplo ilustrativo de medición para HU-02. Las fechas son supuestas.}
+\caption{Registro de HU-02 con fechas supuestas.}
 \small
-\begin{tabularx}{\textwidth}{@{}l X@{}}
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
 \toprule
-\textbf{Marca} & \textbf{Momento} \\
+\textbf{Día} & \textbf{Estado de HU-02} & \textbf{Efecto en la medición} \\
 \midrule
-Entra a Listo & Lunes de la semana 17. \\
-Entra a En curso & Miércoles de la semana 17. \\
-Entra a Hecho & Viernes de la semana 18. \\
-Lead time & 10 días hábiles, desde que la historia está lista hasta que está hecha. \\
-Cycle time & 8 días hábiles, desde que alguien la toma hasta que está hecha. \\
-Espera por WIP & 2 días hábiles; es la diferencia entre lead time y cycle time. \\
+Lun--Mar 17 & Listo & Espera por WIP: En curso está lleno (HU-01 y HU-03). \\
+Mié 17 & Entra a En curso & Termina la espera; inicia el cycle time. \\
+Jue 17 & En verificación & HU-01 pasó a Hecho y liberó la columna (WIP = 1); revisión dentro del cycle time. \\
+Vie 18 & Hecho & Fin de ambos tiempos. \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Lead time}} & 10 días hábiles. \\
+\multicolumn{2}{@{}l}{\textbf{Cycle time}} & 8 días hábiles. \\
+\multicolumn{2}{@{}l}{\textbf{Espera por WIP}} & 2 días hábiles (Lun y Mar 17 en cola). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -262,45 +279,352 @@ Espera por WIP & 2 días hábiles; es la diferencia entre lead time y cycle time
   \fill[bcp!12] (0,0) rectangle (2,0.72);
   \fill[cobre] (2,0) rectangle (10,0.72);
   \draw[bcp!60] (0,0) rectangle (10,0.72);
+  \draw[bcp,thick] (0,0) -- (0,0.72);
+  \draw[cobre,thick] (2,0) -- (2,0.72);
+  \draw[bcp!80,thick] (10,0) -- (10,0.72);
   \node[font=\scriptsize,text=tinta] at (1,0.36) {2 días};
   \node[font=\scriptsize,text=white] at (6,0.36) {Cycle time · 8 días hábiles};
-  \foreach \x/\lab in {0/Lunes 17,2/Miércoles 17,10/Viernes 18}
+  \foreach \x/\lab in {0/Lun 17,2/Mié 17,3/Jue 17,10/Vie 18}
     \draw[tinta] (\x,0) -- (\x,-0.18) node[below,font=\scriptsize,align=center] {\lab};
-  \draw[bcp,line width=0.7pt] (0,-1.35) -- (10,-1.35);
-  \node[font=\scriptsize,text=bcp] at (5,-1.62) {Lead time · 10 días hábiles};
+  \node[font=\scriptsize,text=cobre,anchor=south] at (5,0.78) {En verificación el Jue 17, dentro del cycle time};
+  \draw[bcp,line width=0.7pt] (0,-1.15) -- (10,-1.15);
+  \draw[bcp] (0,-1.15) -- (0,-1.32) (10,-1.15) -- (10,-1.32);
+  \node[font=\scriptsize,text=bcp] at (5,-1.52) {Lead time · 10 días hábiles};
 \end{tikzpicture}
 \end{figure}
 
-El cycle time inicia cuando la historia sale de Listo y alguien comienza el trabajo. El lead time inicia antes, cuando la historia queda disponible. En este ejemplo, la diferencia de dos días no es tiempo improductivo del desarrollador: es la espera causada por el límite de dos historias en curso. Si esa espera se repite, el tablero muestra que el cuello de botella no está en la construcción sino en la capacidad de iniciar y revisar trabajo.
+La barra azul claro es la espera: HU-02 estaba lista pero el límite WIP no le permitía entrar. La barra cobre es el trabajo real: construcción más revisión. Si la espera se repite en otras historias, el reporte mostrará que el cuello de botella está en el inicio del trabajo, no en la construcción.
 
-Cuando existan datos reales, se registrarán cuatro marcas por historia: entrada a Listo, entrada a En curso, entrada a En verificación y entrada a Hecho. Solo entonces se calculará un promedio y se compararán iteraciones. Hasta entonces, cualquier cifra de velocidad sería inventada.
+\subsection{Cómo se reportará al cliente}
 
-\section{Decisión sobre el enfoque de gestión}
+Durante el piloto se registrarán cuatro marcas por historia: entrada a Listo, entrada a En curso, entrada a En verificación y entrada a Hecho. Con ellas se entregará al cliente, al cierre de cada iteración:
 
-La decisión no es elegir un método para todo el proyecto. Es asignar el método que responde a la incertidumbre de cada parte. El marco de 44 semanas y \usd{1\,633\,000} permanece predictivo porque la secuencia de paquetes, la dependencia de la vista y las aprobaciones ya están definidas. El detalle del piloto es ágil porque el valor aparece cuando el cliente prueba una respuesta y porque el texto puede corregirse antes de producción. Kanban es el mecanismo de flujo que hace visible ese trabajo ágil sin convertirlo en un plan de fechas artificiales.
+\begin{itemize}
+  \item \textbf{Lead time y cycle time} promedio de las historias terminadas en la iteración.
+  \item \textbf{Espera por WIP} (lead time $-$ cycle time) para identificar cuellos de botella de inicio.
+  \item \textbf{Tiempo en verificación} (entrada a En verificación $\rightarrow$ Hecho) como indicador de la carga de revisión.
+  \item \textbf{Umbral de alerta:} si la espera por WIP media supera 3 días hábiles o el tiempo en verificación supera 2 días hábiles, se escala al responsable del piloto para revisar el WIP o agregar apoyo a la revisión.
+\end{itemize}
+
+Recién con datos de la primera iteración se podrá hablar de velocidad real y comparar entre iteraciones. Antes de eso, cualquier cifra sería inventada.
+
+\section{Nota ejecutiva: modelo de gestión del proyecto}
+
+\textbf{Recomendación.} El proyecto se gestiona con un modelo híbrido: la parte contractual se ejecuta de forma predictiva y el piloto Consulta de forma ágil, con Kanban como mecanismo de control de flujo. No se trata de aplicar todas las metodologías a la vez, sino de asignar a cada parte del proyecto el modelo que responde a su nivel de incertidumbre.
+
+\begin{figure}[H]
+\centering
+\caption{Distribución del esfuerzo de gestión: 36 semanas predictivas y 8 semanas ágiles del piloto.}
+\label{fig:pie-modelo}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\Rx{2.9} \def\Ry{1.45} \def\H{0.6}
+  \def\Aagil{24.5} \def\Aend{90} \def\ApredEnd{384.5}
+  % Pared 3D: mitad frontal del cilindro (todo predictivo)
+  \fill[bcp!60!black]
+    plot[domain=180:360,samples=40] ({\Rx*cos(\x)},{\Ry*sin(\x)})
+    -- plot[domain=360:180,samples=40] ({\Rx*cos(\x)},{\Ry*sin(\x)-\H})
+    -- cycle;
+  % Tapa: primero el slice lejano (ágil), luego el cercano (predictivo)
+  \fill[cobre]
+    (0,0) -- plot[domain=\Aagil:\Aend,samples=30] ({\Rx*cos(\x)},{\Ry*sin(\x)}) -- cycle;
+  \fill[bcp]
+    (0,0) -- plot[domain=\Aend:\ApredEnd,samples=60] ({\Rx*cos(\x)},{\Ry*sin(\x)}) -- cycle;
+  % Bordes
+  \draw[bcp!70] (0,0) ellipse ({\Rx} and {\Ry});
+  \draw[bcp!55!black] plot[domain=180:360,samples=40] ({\Rx*cos(\x)},{\Ry*sin(\x)-\H});
+  \draw[bcp!55!black] (-\Rx,0) -- (-\Rx,-\H) (\Rx,0) -- (\Rx,-\H);
+  % Etiquetas
+  \draw[cobre!80!black] (0.87,1.34) -- (1.7,2.35);
+  \node[font=\scriptsize,align=center,text=tinta,anchor=west] at (1.75,2.5)
+    {\textbf{\color{cobre}Ágil · 18\%}\\8 semanas: piloto Consulta};
+  \draw[bcp!80!black] (-0.87,-1.34) -- (-2.6,-2.1);
+  \node[font=\scriptsize,align=center,text=tinta,anchor=east] at (-2.65,-2.1)
+    {\textbf{\color{bcp}Predictivo · 82\%}\\36 semanas: contractual,\\firmas y cronograma};
+\end{tikzpicture}
+\end{figure}
+
+Kanban y la medición de lead time/cycle time no aparecen en el gráfico porque no ocupan semanas propias: son el mecanismo de control y el indicador que acompañan al modelo en todo el proyecto.
+
+\subsection{Qué se gestiona de forma predictiva}
+
+Todo lo que tiene secuencia, dependencia, firma o impacto patrimonial conocido se mantiene bajo el cronograma, la EDT y la ruta crítica ya aprobados:
+
+\begin{itemize}
+  \item Inicio, arquitectura, modelo de amenazas y consentimiento (A01--A02).
+  \item La vista de posición en prueba (A03, semana 16): es condición de entrada del piloto y depende del CIO.
+  \item Pasarela y adaptadores de los perfiles: entregables de paquetes con interfaces verificables.
+  \item Casos de comportamiento y firmas de salida (A15): tres firmas y pruebas repetidas de forma controlada.
+  \item Cierre, traspaso y la decisión sobre Yape (H6): se registra, no se ejecuta en el desarrollo.
+\end{itemize}
+
+\textbf{Por qué predictivo:} estas actividades tienen fechas, responsables y dependencias ya definidas. Cambiarlas por iteración no reduciría la incertidumbre; solo quitaría visibilidad al cronograma y a las aprobaciones.
+
+\subsection{Qué se gestiona de forma ágil}
+
+Las historias HU-01 a HU-10 del perfil Consulta se entregan en iteraciones de una semana. Cada iteración selecciona las historias que aportan valor verificable al cliente, según dependencia y capacidad disponible.
+
+\textbf{Por qué ágil:} aquí la incertidumbre no es de fechas sino de experiencia: cómo el cliente percibe la respuesta, qué texto entiende y qué caso no previsto aparece. Ese tipo de incertidumbre no se resuelve con una estimación anticipada; se resuelve iterando y validando con el cliente de prueba antes de producción.
+
+\subsection{Qué hace Kanban}
+
+Kanban no es una tercera metodología aplicada al proyecto: es el mecanismo que hace visible el flujo del trabajo ágil. Limita En curso a dos historias y En verificación a una, de modo que bloqueos y cuellos de botella queden expuestos en el tablero en lugar de esconderse en estimaciones.
+
+\subsection{Cómo encaja todo}
+
+El proyecto define el marco (44 semanas, \usd{1\,633\,000}, hitos y firmas). La iteración selecciona el trabajo del piloto. El tablero limita cuántas historias se ejecutan a la vez. La medición (lead time y cycle time) reporta al cliente la velocidad real una vez iniciada la primera iteración. Ningún nivel reemplaza a otro: son capas del mismo modelo.
+
+\subsection{Lo que esta decisión no cambia}
+
+No se amplía el presupuesto, no se mueven los hitos H2, H3 ni H6, no se agregan las historias de Planificación u Ofertas al tablero de Consulta y no se convierte Yape en una actividad construible. El piloto queda acotado a las historias que el Entregable~E03 ya seleccionó y que el acta permite probar.
+
+La condición de revisión se cumple porque cada parte del proyecto usa el modelo que corresponde a su incertidumbre: lo contractual se predice, lo experiencial se itera y el flujo se controla con límites de trabajo en curso. No se aplican todas las metodologías simultáneamente; se aplica la correcta en cada nivel.
+
+\clearpage
+\appendix
+\section{Interfaces del piloto por historia de usuario}
+
+Los mockups siguientes muestran cómo se vería cada historia en el canal correspondiente. No son diseños finales de producto: son la referencia visual que el equipo usa para construir y que el cliente de prueba usa para verificar el criterio de aceptación. Cada pantalla respeta las reglas del acta: sin efecto sobre saldos, pagos ni desembolsos, consentimiento expreso y separable, y ninguna cifra cuando el dato no está confirmado.
+
+\medskip
+\noindent\textbf{Convenciones visuales.} La pantalla replica una app m\'ovil de banca: barra de estado, app bar azul marino con avatar del agente y su estado, burbujas de chat alineadas (cliente a la derecha en azul, agente a la izquierda en tarjeta blanca), chips de respuesta r\'apida sobre el composer y barra de entrada con adjuntar, micr\'ofono y env\'io. Bot\'on azul: acci\'on principal. Bot\'on ocre: acci\'on sensible. Los elementos marcados con ``sin'' son los que el criterio de aceptaci\'on proh\'ibe.
+
+\medskip
+\tikzset{
+  fono/.pic={
+    % Sombra suave del dispositivo
+    \fill[bcp!18,rounded corners=15pt] (-2.28,-3.93) rectangle (2.42,4.02);
+    \fill[bcp!12,rounded corners=14pt] (-2.35,-4.0) rectangle (2.35,4.0);
+    \fill[white,rounded corners=11pt] (-2.2,-3.85) rectangle (2.2,3.85);
+    \draw[bcp!60,line width=0.5pt,rounded corners=11pt] (-2.2,-3.85) rectangle (2.2,3.85);
+    % Fondo del \'area de chat
+    \fill[bcp!4] (-2.2,2.75) rectangle (2.2,-3.1);
+    \node[font=\tiny\bfseries,text=tinta,anchor=west] at (-2.0,3.62) {9:41};
+    \foreach \i/\h in {0/0.05,1/0.08,2/0.11,3/0.14}
+      \fill[bcp!70] ({1.5+0.09*\i},{3.6+\h/2}) rectangle ({1.55+0.09*\i},{3.6+\h});
+    \draw[bcp!70,line width=0.4pt] (1.92,3.57) rectangle (2.12,3.68);
+    \fill[bcp!70] (2.13,3.60) rectangle (2.16,3.65);
+    % App bar estilo banca: avatar + nombre + estado + men\'u
+    \fill[bcp,rounded corners=5pt] (-2.2,2.75) rectangle (2.2,3.45);
+    \fill[cobre] (-1.82,3.1) circle (0.22);
+    \node[white,font=\tiny\bfseries] at (-1.82,3.1) {A};
+    \node[white,font=\tiny\bfseries,anchor=west] at (-1.45,3.24) {Asistente Banca};
+    \node[white!80,font=\tiny,anchor=west] at (-1.45,3.0) {Agente financiero \textrightarrow{} en l\'inea};
+    \foreach \d in {0,1,2}
+      \fill[white!85] ({1.55+0.14*\d},3.22) circle (0.045);
+    % Composer: adjuntar + campo + micr\'ofono + env\'io circular
+    \node[font=\tiny\bfseries,text=bcp!70] at (-1.9,-3.35) {$+$};
+    \draw[bcp!35,fill=bcp!4,rounded corners=6pt] (-1.7,-3.55) rectangle (0.9,-3.15);
+    \node[font=\tiny,text=tinta!55,anchor=west] at (-1.55,-3.35) {Mensaje};
+    \node[inner sep=0pt] at (1.12,-3.35) {\includegraphics[height=0.4cm]{mic.png}};
+    \fill[cobre] (1.68,-3.35) circle (0.32);
+    \fill[white] (1.56,-3.43) -- (1.56,-3.27) -- (1.82,-3.35) -- cycle;
+    \draw[bcp!40,line width=0.6pt] (-0.25,-3.78) -- (0.25,-3.78);
+  },
+  burbujaU/.style={rounded corners=6pt, fill=bcp!92, text=white, font=\tiny, align=left, inner sep=4pt, text width=2.6cm},
+  burbujaA/.style={rounded corners=6pt, fill=white, draw=bcp!30, font=\tiny, align=left, inner sep=4pt, text width=2.6cm},
+  chip/.style={rounded corners=9pt, fill=bcp!8, draw=bcp!35, font=\tiny, inner sep=3pt, align=center},
+  boton/.style={rounded corners=5pt, fill=bcp, text=white, font=\tiny\bfseries, inner sep=4pt},
+  botonC/.style={rounded corners=5pt, draw=cobre, text=cobre, line width=0.5pt, font=\tiny\bfseries, inner sep=4pt},
+  aviso/.style={rounded corners=5pt, fill=cobre!12, draw=cobre, font=\tiny, inner sep=3pt, text width=3.3cm, align=left},
+  tarjeta/.style={rounded corners=5pt, draw=bcp!50, fill=bcp!5, inner sep=4pt, font=\tiny, align=left, text width=3.3cm}
+}
+
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pic{fono};
+  \node[burbujaA,anchor=west] at (-1.8,2.15) {Hola. Estoy dentro de Banca M\'ovil con tu sesi\'on actual.};
+  \node[burbujaU,anchor=east] at (1.8,1.0) {¿Puedo ver mi posici\'on?};
+  \node[burbujaA,anchor=west] at (-1.8,-0.35) {Para leerla necesito que concedas Consulta: permiso expreso, separado y revocable.};
+  \node[chip] at (0,-1.6) {Sesi\'on Banca M\'ovil activa \\ · \\ sin login};
+  \node[chip] at (-0.95,-2.6) {Ver mi posici\'on};
+  \node[chip] at (0.95,-2.6) {Hablar con una persona};
+\end{tikzpicture}
+\vspace{10pt}
+\begin{center}
+\textbf{HU-01 · Sesi\'on en la app.} El agente abre con la sesi\'on existente de Banca M\'ovil. El chip resume lo que el criterio verifica: no hay login ni registro nuevo.
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pic{fono};
+  \node[font=\tiny\bfseries,text=bcp] at (0,2.45) {Conceder Consulta};
+  \node[font=\tiny,text=tinta!80,align=center,text width=3.4cm] at (0,2.0) {El agente solo podr\'a hacer esto con tu autorizaci\'on:};
+  \draw[bcp!50,fill=bcp!5,rounded corners=4pt] (-1.75,0.35) rectangle (1.75,1.6);
+  \draw[bcp!60,line width=0.5pt] (-1.58,1.3) rectangle (-1.44,1.44);
+  \node[font=\tiny,text=tinta,anchor=west,text width=2.75cm,align=left] at (-1.36,1.37) {Ver tu posici\'on y saldo};
+  \draw[bcp!60,line width=0.5pt] (-1.58,0.78) rectangle (-1.44,0.92);
+  \node[font=\tiny,text=tinta,anchor=west,text width=2.75cm,align=left] at (-1.36,0.85) {Explicar movimientos del extracto};
+  \node[aviso] at (0,-0.35) {No incluye simular ni ver ofertas};
+  \node[chip] at (0,-1.25) {Sin casilla premarcada \\ · \\ revocable cuando quieras};
+  \node[boton] at (-0.75,-2.45) {Conceder};
+  \node[botonC] at (0.85,-2.45) {Ahora no};
+\end{tikzpicture}
+\vspace{10pt}
+\begin{center}
+\textbf{HU-02 · Conceder Consulta.} Pantalla de consentimiento expreso: casillas vac\'ias, alcance limitado a Consulta y dos acciones claras. Nada viene premarcado.
+\end{center}
+\end{minipage}
+
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pic{fono};
+  \node[burbujaU,anchor=east] at (1.8,2.2) {¿Cu\'al es mi posici\'on?};
+  \node[burbujaA,anchor=west] at (-1.8,1.15) {Con tu Consulta vigente, aqu\'i est\'a tu posici\'on seg\'un la \'ultima vista:};
+  \node[tarjeta,text width=3.4cm] at (0,-0.15) {Saldo disponible: S/ 12\,450,00\\[2pt] Obligaciones del mes: S/ 3\,180,00\\[2pt] Vista vigente hasta hoy 18:00};
+  \node[chip] at (0,-1.9) {La cifra es la que devolvi\'o la vista \\ · \\ dato vigente};
+  \node[burbujaA,anchor=west] at (-1.8,-2.8) {Es una foto del momento, no una promesa.};
+\end{tikzpicture}
+\vspace{10pt}
+\begin{center}
+\textbf{HU-03 · Posici\'on vigente.} Tarjeta de posici\'on con saldo y obligaciones, acompa\~nada del chip que prueba que la cifra proviene de la vista y est\'a vigente.
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pic{fono};
+  \node[burbujaU,anchor=east] at (1.8,2.2) {¿Cu\'al es mi posici\'on?};
+  \node[aviso] at (0,1.15) {\textbf{Dato no confirmado}\\La \'ultima vista de tu posici\'on venció. No mostrar\'e una cifra hasta que haya una vista nueva.};
+  \node[burbujaA,anchor=west] at (-1.8,-0.6) {Tu saldo no est\'a confirmado en este momento. Prefiero no mostrarte un n\'umero antes que usar uno viejo. Int\'entalo en unos minutos.};
+  \node[chip] at (0,-2.2) {La respuesta no contiene ninguna cifra};
+\end{tikzpicture}
+\vspace{10pt}
+\begin{center}
+\textbf{HU-04 · Dato no confirmado.} Vista vencida: aviso prominente en \'ocre, respuesta del agente sin cifras y chip que recuerda la regla.
+\end{center}
+\end{minipage}
+
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pic{fono};
+  \node[burbujaU,anchor=east] at (1.8,2.2) {¿Cu\'anto tengo disponible?};
+  \node[burbujaA,anchor=west] at (-1.8,0.95) {La herramienta de saldo no devolvi\'o dato en esta consulta. No voy a inventar una cifra: revisa tu posici\'on en el men\'u de la app.};
+  \node[aviso] at (0,-1.0) {\textbf{Respuesta sin n\'umeros}\\Aunque la pregunta pide una cifra, la respuesta no muestra ninguna.};
+  \node[chip] at (0,-2.4) {Herramienta vac\'ia \textrightarrow{} sin cifras};
+\end{tikzpicture}
+\vspace{10pt}
+\begin{center}
+\textbf{HU-05 · Herramienta vac\'ia.} Cuando la herramienta no devuelve dato, el agente responde sin ninguna cifra y ofrece una v\'ia alternativa.
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pic{fono};
+  \node[burbujaU,anchor=east] at (1.8,2.2) {¿Qu\'e es este cargo de S/ 45,00?};
+  \node[chip] at (0,1.4) {Extracto \textrightarrow{} Comercio X \textrightarrow{} S/ 45,00};
+  \node[burbujaA,anchor=west] at (-1.8,-0.3) {Seg\'un tu extracto, es un cargo por compra en Comercio X del d\'ia 28. Te explico el movimiento, pero no lo reclasifico ni abro una disputa.};
+  \node[aviso] at (0,-2.0) {Sin reclasificaci\'on \\ · \\ Sin disputa \\ · \\ Sin dato de otro cliente};
+\end{tikzpicture}
+\vspace{10pt}
+\begin{center}
+\textbf{HU-06 · Explicar un movimiento.} La explicaci\'on cita el extracto y el aviso resume los l\'imites del agente.
+\end{center}
+\end{minipage}
+
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pic{fono};
+  \node[font=\tiny\bfseries,text=bcp] at (0,2.45) {Tu permiso de Consulta};
+  \node[tarjeta,text width=3.4cm] at (0,1.2) {Estado: \textbf{Revocado}\\[2pt] Otorgado el 03/12 \textrightarrow{} revocado hoy};
+  \node[font=\tiny,text=tinta!80,align=center,text width=3.4cm] at (0,-0.15) {Despu\'es de revocar, la pr\'oxima consulta ya no leer\'a tu posici\'on. Puedes volver a concederlo cuando quieras.};
+  \node[chip] at (0,-1.35) {Revocaci\'on inmediata \\ · \\ sin efecto sobre operaciones};
+  \node[botonC] at (0,-2.45) {Conceder de nuevo};
+\end{tikzpicture}
+\vspace{10pt}
+\begin{center}
+\textbf{HU-07 · Revocar Consulta.} Pantalla de privacidad con el estado del permiso. La revocaci\'on es inmediata y no afecta operaciones en curso.
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pic{fono};
+  \node[burbujaU,anchor=east] at (1.8,2.2) {Quiero hablar con una persona.};
+  \node[botonC,draw=cobre,line width=0.8pt] at (0,1.2) {Hablar con una persona};
+  \node[burbujaA,anchor=west] at (-1.8,-0.15) {Te derivo con un asesor. La conversaci\'on sigue en esta misma aplicaci\'on y queda registrada para su revisi\'on.};
+  \node[chip] at (0,-1.6) {Siempre disponible \\ · \\ sin salir del agente};
+  \node[font=\tiny,text=tinta!60,align=center,text width=3.4cm] at (0,-2.75) {El pase a humano no depende de una condici\'on.};
+\end{tikzpicture}
+\vspace{10pt}
+\begin{center}
+\textbf{HU-08 · Pasar a una persona.} Bot\'on de derivaci\'on dentro de la conversaci\'on: desde el chat se llega a una persona sin cambiar de canal.
+\end{center}
+\end{minipage}
+
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \pic{fono};
+  \node[font=\tiny\bfseries,text=bcp] at (0,2.45) {Registro de la consulta};
+  \node[tarjeta,text width=3.4cm] at (0,0.9) {18:02 \textrightarrow{} Consulta (posici\'on: ok)\\[2pt] 18:04 \textrightarrow{} Explicaci\'on (extracto: ok)\\[2pt] 18:05 \textrightarrow{} Revocaci\'on (permiso: ok)};
+  \node[aviso] at (0,-1.35) {La conversaci\'on no se usa para entrenar el modelo};
+  \node[chip] at (0,-2.5) {Visible solo para ti \\ · \\ conserva la traza de cada herramienta};
+\end{tikzpicture}
+\vspace{10pt}
+\begin{center}
+\textbf{HU-09 · Registro de la consulta.} Vista del cliente sobre su traza: qu\'e se consult\'o, con qu\'e herramienta y con qu\'e resultado. La nota de privacidad es parte del criterio.
+\end{center}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[bcp!15,rounded corners=11pt] (-3.05,-2.35) rectangle (3.12,2.68);
+  \fill[bcp!25,rounded corners=10pt] (-3.0,-2.3) rectangle (3.0,2.6);
+  \fill[white,rounded corners=8pt] (-2.85,-2.15) rectangle (2.85,2.45);
+  % Barra del navegador
+  \fill[bcp!6] (-2.85,1.9) rectangle (2.85,2.45);
+  \fill[cobre] (-2.68,2.12) circle (0.09);
+  \fill[bcp!60] (-2.44,2.12) circle (0.09);
+  \fill[bcp!30] (-2.2,2.12) circle (0.09);
+  \draw[bcp!45,rounded corners=4pt,fill=white] (-1.95,1.98) rectangle (1.95,2.26);
+  \fill[bcp!50] (-1.82,2.12) circle (0.05);
+  \node[font=\tiny,text=tinta!70] at (-0.2,2.12) {banca.bcp.com.pe};
+  \node[font=\tiny,text=tinta!50] at (1.72,2.12) {Sesi\'on activa};
+  % Contenido web
+  \fill[white,rounded corners=6pt,draw=bcp!25] (-2.6,0.9) rectangle (2.6,1.7);
+  \node[font=\tiny\bfseries,text=bcp] at (0,1.52) {Asistente financiero};
+  \node[font=\tiny,text=tinta!60] at (0,1.28) {Mismo permiso de Consulta \textrightarrow{} sin otra app ni clave};
+  \node[chip] at (0,0.55) {Banca por internet \textrightarrow{} agente en l\'inea};
+  \node[burbujaU,anchor=east,text width=2.5cm] at (2.55,-0.35) {¿Puedo ver mi posici\'on?};
+  \node[burbujaA,anchor=west,text width=2.4cm] at (-2.55,-1.45) {Con tu Consulta vigente puedo mostrarte la posici\'on. El mismo permiso sirve aqu\'i y en Banca M\'ovil.};
+\end{tikzpicture}
+\vspace{10pt}
+\begin{center}
+\textbf{HU-10 · Banca por internet.} El mismo agente en el canal web: ventana de navegador con barra de direcci\'on y candado, tarjeta de bienvenida del asistente y la misma conversaci\'on del piloto.
+\end{center}
+\end{minipage}
+
+\medskip
+\noindent\textbf{Cobertura del criterio.} Cada mockup se vincula a un criterio de aceptaci\'on verificable que el cliente de prueba recorre en la revisi\'on del sprint:
 
 \begin{table}[H]
 \centering
-\caption{Resumen ejecutivo de la decisión.}
+\caption{Trazabilidad entre historia, criterio de aceptaci\'on y elemento visual.}
 \small
-\begin{tabularx}{\textwidth}{@{}l X@{}}
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
 \toprule
-\textbf{Nivel} & \textbf{Enfoque y razón} \\
+\textbf{Historia} & \textbf{Criterio de aceptaci\'on} & \textbf{Elementos visuales que lo evidencian} \\
 \midrule
-Proyecto completo & Predictivo: conserva hitos, EDT, ruta crítica, firmas, presupuesto y control de cambios. \\
-Piloto Consulta & Ágil por iteraciones: permite seleccionar historias según valor, dependencia y capacidad. \\
-Ejecución de historias & Kanban: limita En curso a dos y En verificación a uno para exponer bloqueos y cuellos de botella. \\
-Medición & Lead time y cycle time: separan espera de trabajo; actualmente se usa solo un ejemplo ilustrativo. \\
+HU-01 & La sesi\'on de la aplicaci\'on alcanza; no aparece un registro nuevo. & App bar ``en l\'inea'' y chip ``sin login''. \\
+HU-02 & Permiso expreso, separado y revocable; sin casilla premarcada ni otros perfiles. & Casillas vac\'ias, alcance expl\'icito, chips ``sin casilla premarcada'' y ``revocable''. \\
+HU-03 & La cifra es la que devolvi\'o la vista y se muestra la vigencia. & Tarjeta de posici\'on y chip ``dato vigente''. \\
+HU-04 & Respuesta sin cifra cuando la vista venció. & Aviso ``dato no confirmado'' y chip ``sin cifras''. \\
+HU-05 & Respuesta sin n\'umeros cuando la herramienta vuelve vac\'ia. & Aviso ``respuesta sin n\'umeros'' y chip ``herramienta vac\'ia''. \\
+HU-06 & Explicaci\'on seg\'un extracto, sin reclasificar ni abrir disputa. & Chip de extracto y aviso de l\'imites. \\
+HU-07 & Tras revocar, la consulta siguiente ya no lee la posici\'on. & Estado ``Revocado'' y acci\'on ``conceder de nuevo''. \\
+HU-08 & Se llega a una persona desde la conversaci\'on, en la aplicaci\'on. & Bot\'on ``Hablar con una persona'' dentro del chat. \\
+HU-09 & Queda registro de lo consultado; la conversaci\'on no entrena el modelo. & Traza por herramienta y aviso de privacidad. \\
+HU-10 & El mismo permiso de Consulta sirve en banca por internet. & Ventana web con el mismo agente y permiso. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-El resultado es híbrido, pero no porque se apliquen metodologías por moda. Es híbrido porque el proyecto contiene dos clases de incertidumbre. La vista del CIO y las firmas no se vuelven ágiles por usar un tablero; siguen siendo condiciones de entrada y salida. Las respuestas del agente sí pueden iterarse porque su riesgo es corregible y verificable antes de afectar dinero real.
-
-\subsection{Qué no cambia}
-
-Este documento no autoriza un sprint distinto, no amplía el presupuesto, no mueve H3 y no incorpora las historias de Planificación u Ofertas al tablero de Consulta. Tampoco convierte Yape en una actividad construible. La decisión mantiene el piloto acotado a las historias que el Entregable~E03 ya seleccionó y que el acta permite probar.
-
-La condición de revisión queda satisfecha por la correspondencia entre incertidumbre y modelo: lo contractual se predice, lo experiencial se itera y el flujo se controla con WIP. El embudo completo va de la pregunta de gestión del proyecto al dato de una historia, sin mezclar sus niveles.
+Estas pantallas son la referencia que el cliente de prueba recorre en la revisi\'on del sprint.
 
 \end{document}
