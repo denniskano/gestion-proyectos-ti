@@ -113,35 +113,93 @@ Los riesgos de conversión y de permisos vigentes miran el año~3, después del 
 
 \section{Registro}
 
+El acta registró ocho riesgos. Cuatro son de tecnología y tocan los once meses del proyecto: R01, R02, R06 y R07. Los otros cuatro quedan fuera de este control: R03 y R04 miden la conversión y los permisos vigentes al año~3, después del cierre; R05 es un cambio regulatorio externo que vigila Oficialía Normativa; R08 es una regla de gobernanza del alcance, no un evento ejecutable en la EDT.
+
 \begin{table}[H]
 \centering
-\caption{Riesgos de tecnología. Probabilidad e impacto son los del acta.}
+\caption{Riesgos de tecnología. Probabilidad, impacto y severidad son los del acta. La categoría ordena el seguimiento. El disparador es el síntoma que abre la respuesta.}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c c c >{\raggedright\arraybackslash}p{2.55cm}@{}}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.1cm} c c c l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm}@{}}
 \toprule
-\textbf{Id} & \textbf{Riesgo} & \textbf{P} & \textbf{I} & \textbf{P$\times$I} & \textbf{Responsable} \\
+\textbf{Id} & \textbf{Riesgo} & \textbf{P} & \textbf{I} & \textbf{Sev} & \textbf{Categoría} & \textbf{Disparador} & \textbf{Responsable} \\
 \midrule
-R01 & El agente responde con una cifra de una vista vencida. & 3 & 5 & 15 & CISO \\
-R02 & Una simulación se presenta como crédito aprobado. & 2 & 5 & 10 & Conducta de mercado \\
-R06 & El proveedor del modelo depende de un entrenamiento con conversaciones del cliente. & 3 & 3 & 9 & CISO \\
-\rowcolor{suave} R07 & El CIO no entrega la vista de posición en H2. & 3 & 5 & 15 & CIO. Escala el director del proyecto. \\
+R01 & Vista vencida contestada con una cifra. & 3 & 5 & 15 & Técnico & Una vista sin campo \texttt{vigencia\_hasta} llega al modelo en prueba. & CISO \\
+R02 & Simulación presentada como crédito aprobado. & 2 & 5 & 10 & Conducta & Una plantilla usa la palabra \emph{aprobado} fuera del simulador. & Conducta de mercado \\
+R06 & El proveedor del modelo entrena con conversaciones del cliente. & 3 & 3 & 9 & Proveedor & El contrato no fija prohibición explícita o el proveedor cambia los términos. & CISO \\
+\rowcolor{suave} R07 & El CIO no entrega la vista de posición en H2. & 3 & 5 & 15 & Organizacional & Dos semanas de atraso respecto de la semana~16, o una rama de A03 sin equipo asignado. & CIO. Escala el director del proyecto. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\begin{figure}[H]
+\centering
+\caption{Matriz probabilidad por impacto. Los riesgos del acta están ubicados en la grilla 5 por 5. La banda roja marca severidad mayor o igual a 12.}
+\label{fig:matriz}
+\definecolor{sevBaja}{HTML}{DCEEDC}
+\definecolor{sevMedia}{HTML}{FFF2CC}
+\definecolor{sevAlta}{HTML}{F7CFCA}
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+  % fondo por severidad (P*I): verde <6, ámbar 6-11, rojo >=12
+  % Fila P=1 (severidad 1..5): todas verdes
+  \foreach \i in {1,...,5} \fill[sevBaja] (\i-0.5,0.5) rectangle (\i+0.5,1.5);
+  % Fila P=2 (sev 2,4,6,8,10)
+  \foreach \i in {1,2} \fill[sevBaja] (\i-0.5,1.5) rectangle (\i+0.5,2.5);
+  \foreach \i in {3,4,5} \fill[sevMedia] (\i-0.5,1.5) rectangle (\i+0.5,2.5);
+  % Fila P=3 (sev 3,6,9,12,15)
+  \fill[sevBaja] (0.5,2.5) rectangle (1.5,3.5);
+  \foreach \i in {2,3} \fill[sevMedia] (\i-0.5,2.5) rectangle (\i+0.5,3.5);
+  \foreach \i in {4,5} \fill[sevAlta] (\i-0.5,2.5) rectangle (\i+0.5,3.5);
+  % Fila P=4 (sev 4,8,12,16,20)
+  \fill[sevBaja] (0.5,3.5) rectangle (1.5,4.5);
+  \fill[sevMedia] (1.5,3.5) rectangle (2.5,4.5);
+  \foreach \i in {3,4,5} \fill[sevAlta] (\i-0.5,3.5) rectangle (\i+0.5,4.5);
+  % Fila P=5 (sev 5,10,15,20,25)
+  \fill[sevBaja] (0.5,4.5) rectangle (1.5,5.5);
+  \fill[sevMedia] (1.5,4.5) rectangle (2.5,5.5);
+  \foreach \i in {3,4,5} \fill[sevAlta] (\i-0.5,4.5) rectangle (\i+0.5,5.5);
+  % grilla blanca y números de severidad
+  \foreach \p in {1,...,5} {
+    \foreach \i in {1,...,5} {
+      \pgfmathtruncatemacro{\sev}{\p*\i}
+      \draw[white,line width=1pt] (\i-0.5,\p-0.5) rectangle (\i+0.5,\p+0.5);
+      \node[font=\scriptsize,text=tinta!55] at (\i+0.36,\p-0.36) {\sev};
+    }
+  }
+  % ejes
+  \foreach \i in {1,...,5} \node[font=\scriptsize,text=bcp] at (\i,-0.1) {\i};
+  \foreach \p in {1,...,5} \node[font=\scriptsize,text=bcp] at (0.1,\p) {\p};
+  \node[font=\scriptsize\bfseries,text=bcp] at (3,-0.55) {Impacto};
+  \node[font=\scriptsize\bfseries,text=bcp,rotate=90] at (-0.55,3) {Probabilidad};
+  % ubicación riesgos: (impacto, probabilidad)
+  \node[circle,fill=bcp,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (5,3) {R01};
+  \node[circle,fill=bcp,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (5,2) {R02};
+  \node[circle,fill=bcp,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (3,3) {R06};
+  \node[circle,fill=cobre,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (4.65,3.35) {R07};
+  % leyenda
+  \fill[sevBaja] (0.6,-1.15) rectangle (0.9,-0.9);
+  \node[anchor=west,font=\scriptsize,text=tinta] at (0.95,-1.025) {Baja (1--5)};
+  \fill[sevMedia] (2.3,-1.15) rectangle (2.6,-0.9);
+  \node[anchor=west,font=\scriptsize,text=tinta] at (2.65,-1.025) {Media (6--11)};
+  \fill[sevAlta] (4.1,-1.15) rectangle (4.4,-0.9);
+  \node[anchor=west,font=\scriptsize,text=tinta] at (4.45,-1.025) {Alta (12--25)};
+\end{tikzpicture}
+\end{figure}
+
+R01, R07 y R06 son técnicos o cercanos al equipo del proyecto. R02 es una regla de redacción que firma Conducta de mercado. R07 está resaltado en cobre porque es el que activa el escenario de la sección siguiente.
+
 \begin{table}[H]
 \centering
-\caption{Respuesta que se puede ejecutar, sin abrir un monto nuevo.}
+\caption{Respuesta que se puede ejecutar, sin abrir un monto nuevo. La estrategia sigue las categorías del acta.}
 \small
-\begin{tabularx}{\textwidth}{@{}l X@{}}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
 \toprule
-\textbf{Id} & \textbf{Respuesta} \\
+\textbf{Id} & \textbf{Estrategia} & \textbf{Respuesta} \\
 \midrule
-R01 & Si la vista no trae marca de vigencia, la pasarela no entrega la cifra. Los casos de vista vencida y de herramienta vacía se corren antes del piloto. \\
-R02 & Conducta de mercado rechaza el texto que llame aprobación a una simulación. Ese caso bloquea la salida. \\
-R06 & El contrato prohíbe entrenar con conversaciones del cliente y permite cambiar de modelo sin rehacer la pasarela. \\
-R07 & A las dos semanas de atraso, el director escala al patrocinador. Las historias que leen la posición no entran a En curso. \\
+R01 & Mitigar & Si la vista no trae marca de vigencia, la pasarela no entrega la cifra. Los casos de vista vencida y de herramienta vacía se corren antes del piloto. \\
+R02 & Mitigar & Conducta de mercado rechaza el texto que llame aprobación a una simulación. Ese caso bloquea la salida. \\
+R06 & Mitigar & El contrato prohíbe entrenar con conversaciones del cliente y permite cambiar de modelo sin rehacer la pasarela. Riesgo residual: portabilidad real a un segundo proveedor exige prueba anual. \\
+R07 & Mitigar & A las dos semanas de atraso, el director escala al patrocinador. Las historias que leen la posición no entran a En curso. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -176,57 +234,189 @@ El paquete 1.3 todavía no empieza en el plan, y en el escenario tampoco. Su val
 
 \section{CPI y SPI}
 
-El costo presupuestado del trabajo con semana es \usd{1\,491\,000}. A esta fecha:
+El costo presupuestado del trabajo con semana es \usd{1\,491\,000}. La fecha de estado es el viernes de la semana~16. El método para acreditar el valor ganado es el de hito completado por paquete: el paquete acredita el 100\,\% de su valor cuando su entregable está aceptado; mientras no lo esté, no acredita. R07 dejó a la vista con una rama aceptada y otra pendiente, y por eso el paquete~1.1 acredita la mitad.
 
 \[
 \mathrm{CPI}=\frac{\mathrm{EV}}{\mathrm{AC}}=\frac{635\,808}{635\,808}=1{,}00
 \]
 
 \[
-\mathrm{SPI}=\frac{\mathrm{EV}}{\mathrm{PV}}=\frac{635\,808}{875\,808}=0{,}726
+\mathrm{SPI}=\frac{\mathrm{EV}}{\mathrm{PV}}=\frac{635\,808}{875\,808}=0{,}7259
+\]
+
+Las variaciones absolutas describen el mismo corte sin pasar por la razón:
+
+\[
+\mathrm{CV}=\mathrm{EV}-\mathrm{AC}=0, \qquad \mathrm{SV}=\mathrm{EV}-\mathrm{PV}=-240\,000
 \]
 
 \begin{figure}[H]
 \centering
-\caption{Valor a la semana 16, en USD. EV y AC son el escenario simulado.}
+\caption{Valor acumulado a la semana~16, en miles de USD, sobre la escala del BAC, \usd{1\,491\,000}. Las barras de EV y AC están marcadas como simulación.}
 \label{fig:eva}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \fill[bcp] (0,1.7) rectangle (12.2,2.25);
-  \fill[cobre] (0,0.85) rectangle (8.86,1.4);
-  \fill[cobre!55] (0,0) rectangle (8.86,0.55);
-  \node[anchor=west,font=\scriptsize,text=white] at (0.18,1.97) {PV};
-  \node[anchor=east,font=\scriptsize,text=white] at (12.02,1.97) {875\,808};
-  \node[anchor=west,font=\scriptsize,text=white] at (0.18,1.12) {EV};
-  \node[anchor=west,font=\scriptsize,text=tinta] at (9.05,1.12) {635\,808};
-  \node[anchor=west,font=\scriptsize,text=tinta] at (0.18,0.27) {AC};
-  \node[anchor=west,font=\scriptsize,text=tinta] at (9.05,0.27) {635\,808};
+\begin{tikzpicture}[x=0.0088cm,y=0.9cm]
+  % escala: 1 unidad = 1 USD; BAC 1491000 -> 13.12 cm. Coordenadas en miles para evitar overflow.
+  % eje, valores en miles
+  \foreach \v in {0,200,400,600,800,1000,1200}
+    \draw[black!15] (\v,-0.2) -- (\v,3.4);
+  \draw[black!15] (1491,-0.2) -- (1491,3.4);
+  \foreach \v in {0,200,400,600,800,1000,1200}
+    \node[font=\scriptsize,text=bcp,below] at (\v,-0.25) {\v};
+  \node[font=\scriptsize,text=cobre,below] at (1491,-0.25) {1\,491};
+  \node[font=\scriptsize,text=bcp,below] at (600,-0.95) {Miles de USD};
+  % marca BAC
+  \draw[cobre,dashed,line width=0.7pt] (1491,-0.2) -- (1491,3.4);
+  \node[font=\scriptsize\bfseries,text=cobre,anchor=south] at (1491,3.42) {BAC};
+  % marca PV semana 16 (en miles: 875.808)
+  \draw[bcp!55,dashed,line width=0.5pt] (876,-0.2) -- (876,3.4);
+  % barras: PV, EV, AC (en miles)
+  \fill[bcp] (0,2.72) rectangle (876,3.28);
+  \fill[cobre] (0,1.72) rectangle (636,2.28);
+  \fill[cobre!55] (0,0.72) rectangle (636,1.28);
+  % etiquetas
+  \node[anchor=east,font=\scriptsize,text=bcp] at (-20,3) {PV};
+  \node[anchor=west,font=\scriptsize,text=white] at (15,3) {Plan sem 16};
+  \node[anchor=west,font=\scriptsize] at (885,3) {875\,808};
+  \node[anchor=east,font=\scriptsize,text=bcp] at (-20,2) {EV};
+  \node[anchor=west,font=\scriptsize,text=white] at (15,2) {Simulado};
+  \node[anchor=west,font=\scriptsize] at (645,2) {635\,808};
+  \node[anchor=east,font=\scriptsize,text=bcp] at (-20,1) {AC};
+  \node[anchor=west,font=\scriptsize,text=tinta] at (15,1) {Simulado};
+  \node[anchor=west,font=\scriptsize] at (645,1) {635\,808};
 \end{tikzpicture}
 \end{figure}
 
-El CPI en 1,00 dice que lo gastado compró el trabajo que se acreditó. No hay sobrecosto en lo ya hecho: la segunda mitad de la vista no se pagó. El SPI en 0,726 dice que se acreditó el 72,6\,\% del trabajo que el plan daba por hecho al viernes de la semana~16. Falta la mitad de la vista, \usd{240\,000} de valor, y por eso H2 no se puede declarar.
+\begin{figure}[H]
+\centering
+\caption{Curva S acumulada por semana, en miles de USD. PV es la línea base. EV y AC son el escenario simulado y solo se dibujan hasta la fecha de estado.}
+\label{fig:curvas}
+\begin{tikzpicture}[x=0.26cm,y=0.0045cm]
+  % ejes
+  \foreach \w in {0,4,8,12,16,20,24,28,32,36,40,44}
+    \draw[black!12] (\w,0) -- (\w,1500);
+  \foreach \v in {0,200,400,600,800,1000,1200,1491}
+    \draw[black!12] (0,\v) -- (44,\v);
+  \foreach \w in {0,4,8,12,16,20,24,28,32,36,40,44}
+    \node[font=\tiny,text=bcp,below] at (\w,-10) {\w};
+  \foreach \v in {0,400,800,1200}
+    \node[font=\tiny,text=bcp,anchor=east] at (-0.4,\v) {\v};
+  \node[font=\tiny,text=cobre,anchor=east] at (-0.4,1491) {1\,491};
+  \node[font=\scriptsize,text=bcp,below] at (22,-110) {Semana};
+  \node[font=\scriptsize,text=bcp,rotate=90,anchor=south] at (-4.6,750) {Miles de USD};
+  % fecha de estado
+  \draw[cobre,dashed,line width=0.6pt] (16,0) -- (16,1491);
+  \node[font=\tiny\bfseries,text=cobre,anchor=south east] at (16,1500) {Fecha de estado};
+  % BAC
+  \draw[cobre,dashed,line width=0.6pt] (0,1491) -- (44,1491);
+  % PV acumulado por mes (meses 1..11 cierran en semanas 4,8,...,44)
+  % 16452, 37904, 459356, 875808, 965596, 1023720, 1105176, 1196632, 1408088, 1469544, 1491000
+  \draw[bcp,line width=1pt]
+    (0,0) -- (4,16) -- (8,38) -- (12,459) -- (16,876)
+    -- (20,966) -- (24,1024) -- (28,1105) -- (32,1197)
+    -- (36,1408) -- (40,1470) -- (44,1491);
+  \node[font=\tiny,text=bcp,anchor=west] at (44.3,1491) {PV};
+  % EV simulado (acumulado por mes 1..4): 16452, 37904, 459356-120000=339356?, ...
+  % Mejor: EV = PV salvo que paquete 1.1 (vista) acredite solo la mitad
+  % Mes3 gasto 1.1: 240000 -> acredita 240000 (primera mitad). Mes4: 240000 PV pero EV=0
+  % Acumulado EV: m1=16452, m2=37904, m3=459356, m4=635808
+  \draw[cobre,line width=1pt]
+    (0,0) -- (4,16) -- (8,38) -- (12,459) -- (16,636);
+  \node[font=\tiny,text=cobre,anchor=west] at (16.3,636) {EV};
+  % AC simulado igual a EV en este escenario
+  \draw[cobre!55,line width=1pt,dashed]
+    (0,0) -- (4,16) -- (8,38) -- (12,459) -- (16,636);
+  \node[font=\tiny,text=cobre!75!black,anchor=west] at (16.3,580) {AC};
+\end{tikzpicture}
+\end{figure}
 
-Si el trabajo que falta cuesta lo que ya estaba previsto, el estimado al cierre del trabajo con semana es el costo real más esa diferencia:
+El CPI en 1,00 dice que lo gastado compró el trabajo que se acreditó. No hay sobrecosto en lo ya hecho: la segunda mitad de la vista no se pagó. El SPI en 0,7259 dice que se acreditó el 72,6\,\% del trabajo que el plan daba por hecho al viernes de la semana~16. Falta la mitad de la vista, \usd{240\,000} de valor, y por eso H2 no se puede declarar.
+
+\subsection{Proyecciones}
+
+Si el trabajo que falta cuesta lo que ya estaba previsto, el estimado al cierre, el trabajo que falta y el índice de rendimiento requerido son los siguientes:
 
 \[
 \mathrm{EAC}=\mathrm{AC}+(\mathrm{BAC}-\mathrm{EV})=635\,808+(1\,491\,000-635\,808)=1\,491\,000
 \]
 
+\[
+\mathrm{ETC}=\mathrm{EAC}-\mathrm{AC}=1\,491\,000-635\,808=855\,192
+\]
+
+\[
+\mathrm{VAC}=\mathrm{BAC}-\mathrm{EAC}=1\,491\,000-1\,491\,000=0
+\]
+
+\[
+\mathrm{TCPI}=\frac{\mathrm{BAC}-\mathrm{EV}}{\mathrm{BAC}-\mathrm{AC}}=\frac{855\,192}{855\,192}=1{,}00
+\]
+
+\begin{table}[H]
+\centering
+\caption{Indicadores de valor ganado al viernes de la semana~16. Filas sombreadas: variables simuladas del escenario.}
+\small
+\begin{tabularx}{\textwidth}{@{}l l X r@{}}
+\toprule
+\textbf{Sigla} & \textbf{Nombre} & \textbf{Qué significa aquí} & \textbf{Valor} \\
+\midrule
+BAC & Presupuesto al cierre & Suma del trabajo con semana. & 1\,491\,000 \\
+PV & Valor planificado & Lo previsto al fin de la semana~16. & 875\,808 \\
+\rowcolor{suave} EV & Valor ganado & Trabajo acreditado con el método de hito. & 635\,808 \\
+\rowcolor{suave} AC & Costo real & Lo efectivamente pagado. & 635\,808 \\
+CV & Variación de costo & EV\,$-$\,AC. & 0 \\
+SV & Variación de cronograma & EV\,$-$\,PV. & $-240\,000$ \\
+CPI & Índice de costo & EV\,/\,AC. & 1,00 \\
+SPI & Índice de cronograma & EV\,/\,PV. & 0,7259 \\
+EAC & Estimado al cierre & AC\,$+$\,(BAC\,$-$\,EV). & 1\,491\,000 \\
+ETC & Estimado hasta el cierre & EAC\,$-$\,AC. & 855\,192 \\
+VAC & Variación al cierre & BAC\,$-$\,EAC. & 0 \\
+TCPI & Índice requerido & (BAC\,$-$\,EV)\,/\,(BAC\,$-$\,AC). & 1,00 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El TCPI en 1,00 dice que, para cerrar dentro del BAC, el trabajo que falta tiene que rendir exactamente como estaba previsto. No hay margen para gastar de más en lo que queda.
+
+\subsection{Umbrales de control}
+
+El director aplica una regla simple para decidir cuándo escalar:
+
+\begin{itemize}
+  \item CPI inferior a 0,95 o SPI inferior a 0,90 en dos semanas consecutivas: se informa al patrocinador en el comité siguiente.
+  \item CPI inferior a 0,90 o SPI inferior a 0,80 en una semana: se escala el mismo día.
+  \item Severidad mayor o igual a 12 que se materialice: se escala en el mismo día, se marque o no un umbral.
+\end{itemize}
+
+El SPI de este escenario, 0,7259, cruza el segundo umbral. R07 tiene severidad~15 y disparó. Se cumple la condición de escalar el mismo día.
+
 \begin{figure}[H]
 \centering
-\caption{Lectura del plazo en el escenario. No reemplaza la línea base.}
+\caption{Lectura del plazo en el escenario. Los hitos del plan están arriba; los del escenario, debajo, con el corrimiento de cuatro semanas. No reemplaza la línea base.}
 \label{fig:plazo}
-\begin{tikzpicture}[x=0.38cm,y=1cm]
-  \draw[bcp!30] (16,0) -- (48,0);
-  \draw[bcp!30] (16,1.35) -- (48,1.35);
-  \fill[bcp] (16,1.15) rectangle (44,1.55);
-  \fill[cobre] (20,-0.2) rectangle (48,0.2);
-  \node[font=\scriptsize,text=white] at (30,1.35) {Plan};
-  \node[font=\scriptsize,text=white] at (32,0) {Escenario};
-  \foreach \w/\name in {16/H2,44/H6}
-    \node[circle,fill=white,draw=bcp,inner sep=1.4pt,font=\scriptsize] at (\w,1.35) {\name};
-  \foreach \w/\name in {20/H2,48/H6}
-    \node[circle,fill=white,draw=cobre,inner sep=1.4pt,font=\scriptsize] at (\w,0) {\name};
-  \node[anchor=east,font=\scriptsize,text=bcp] at (15.4,1.35) {Semana};
+\begin{tikzpicture}[x=0.26cm,y=0.95cm]
+  % ejes
+  \foreach \w in {0,4,8,12,16,20,24,28,32,36,40,44,48}
+    \draw[black!12] (\w,-1.1) -- (\w,1.55);
+  \foreach \w in {0,4,8,12,16,20,24,28,32,36,40,44,48}
+    \node[font=\tiny,text=bcp] at (\w,-1.3) {\w};
+  \node[font=\scriptsize,text=bcp] at (24,-1.7) {Semana};
+  % barra plan
+  \fill[bcp] (0,0.9) rectangle (44,1.3);
+  \node[font=\scriptsize,text=white] at (22,1.1) {Plan 44 semanas};
+  % barra escenario
+  \fill[cobre] (0,0.1) rectangle (16,0.5);
+  \fill[cobre!55] (16,0.1) rectangle (48,0.5);
+  \node[font=\scriptsize,text=white] at (8,0.3) {Hecho};
+  \node[font=\scriptsize,text=tinta] at (32,0.3) {Resto del escenario};
+  % hitos plan
+  \foreach \w/\name in {4/H0,8/H1,16/H2,24/H3,32/H4,40/H5,44/H6}
+    \node[circle,fill=white,draw=bcp,inner sep=0.7pt,font=\tiny\bfseries] at (\w,1.6) {\name};
+  % hitos escenario: H2 se corre a 20, H3 a 28, H4 a 36, H5 a 44, H6 a 48
+  \foreach \w/\name in {4/H0,8/H1,20/H2,28/H3,36/H4,44/H5,48/H6}
+    \node[circle,fill=white,draw=cobre,inner sep=0.7pt,font=\tiny\bfseries] at (\w,-0.1) {\name};
+  % fecha de estado
+  \draw[tinta,dashed,line width=0.4pt] (16,-0.6) -- (16,1.75);
+  \node[font=\tiny,text=tinta,anchor=south] at (16,1.8) {Fecha de estado};
 \end{tikzpicture}
 \end{figure}
 
@@ -234,12 +424,35 @@ El monto con semana se sostiene. El plazo no. La mitad que falta de la vista ten
 
 \section{Medidas}
 
+\begin{table}[H]
+\centering
+\caption{Medidas correctivas del escenario, con responsable y plazo. Ninguna abre un monto nuevo.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l X l l@{}}
+\toprule
+\textbf{Nº} & \textbf{Medida} & \textbf{Responsable} & \textbf{Plazo} \\
+\midrule
+1 & Escalar R07 al patrocinador. El acta fijó el disparador en dos semanas de atraso y H2 no se cumplió. & Director del proyecto & Semana~16, mismo día \\
+2 & Terminar tarjetas y créditos con el mismo equipo. El tramo de \usd{240\,000} no gastado es el presupuesto de esa mitad; no se pide otro monto. & CIO & Semanas~17 a 20 \\
+3 & HU-03, HU-04 y HU-05 no entran a En curso hasta que la vista completa esté en prueba. HU-01 y HU-02 pueden seguir, no leen la posición. & Dueño de canales & Semana~17 \\
+4 & La contingencia de \usd{142\,000} no se usa para repetir el gasto de la vista. Sigue sin asignar. & Director del proyecto & Permanente \\
+5 & Informar al comité que, si la mitad restante toma sus cuatro semanas, el cierre se mueve a la semana~48. Recuperar esas semanas no se da por hecho. & Director del proyecto & Comité del mes~4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Supuestos del escenario}
+
 \begin{enumerate}
-  \item El director escala R07 al patrocinador en esta semana. El acta ya fijó el disparador en dos semanas de atraso, y H2 no se cumplió.
-  \item El CIO termina tarjetas y créditos con el mismo equipo. El tramo de \usd{240\,000} que no se gastó sigue siendo el presupuesto de esa mitad. No se pide otro monto.
-  \item Cuentas aceptadas no equivalen a H2. HU-03, HU-04 y HU-05 no entran a En curso hasta que la vista completa esté en prueba. HU-01 y HU-02 pueden seguir: no leen la posición.
-  \item La contingencia de \usd{142\,000} no se usa para repetir el gasto de la vista. Sigue sin asignar.
-  \item El director informa que, si la mitad restante toma sus cuatro semanas, el cierre se mueve a la semana~48. Recuperar esas cuatro semanas no se da por hecho.
+  \item La fecha de estado es el viernes de la semana~16. Los indicadores de esta sección valen solo a esa fecha.
+  \item La línea base del acta y de la línea base de alcance, cronograma y costo no se reemplaza. El BAC del trabajo con semana sigue en \usd{1\,491\,000} y el presupuesto autorizado en \usd{1\,633\,000}.
+  \item El método de valor ganado es el de hito completado por paquete. El paquete~1.1, vista de posición, acredita a nivel de rama: cuentas aceptadas acredita \usd{240\,000}, la rama de tarjetas y créditos acredita cero.
+  \item La contingencia de \usd{142\,000} no entra al PV. Solo entra al costo si un riesgo la activa y el director la libera.
+  \item PV, en la columna de la tabla y en la curva S, sale directamente de la línea base del entregable~02 (secciones de gasto por mes).
+  \item EV y AC son datos simulados del escenario. Están sombreados en las tablas y marcados en las figuras. No reemplazan el seguimiento real del proyecto.
+  \item El supuesto que activa el escenario es que R07 ocurrió a medias: una rama de la vista se aceptó y la otra quedó pendiente, sin pagar.
+  \item La proyección supone rendimiento típico del trabajo que falta (ETC\,=\,BAC\,$-$\,EV). Si la curva de rendimiento cambia, el EAC se recalcula.
 \end{enumerate}
 
 \end{document}
