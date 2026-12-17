@@ -89,242 +89,311 @@
 % ----- problematica y problema -----
 \begin{frame}{Problema.}
 \framesubtitle{Lo que ya existe, y lo que falta}
-\vspace{0.15em}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  k/.style={font=\scriptsize\bfseries, text=accent},
-  t/.style={anchor=west, font=\scriptsize, text=main, align=left, text width=10.3cm}]
-  \node[k] at (0,1.05) {01};
-  \node[t] at (0.75,1.05) {Ya tiene la aplicación, la banca por internet y Yape.};
-  \node[k] at (0,0.4) {02};
-  \node[t] at (0.75,0.4) {No tiene un agente propio, a cualquier hora, sobre su posición real y solo con lo que él autorizó.};
-  \node[k] at (0,-0.25) {03};
-  \node[t] at (0.75,-0.25) {Clara informa y no simula. Salvador orienta, y el banco declara que no opera, no vende y no aprueba.};
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.north)]
+  \fill[main] (0,-0.05) rectangle (5.15,-3.85);
+  \node[anchor=north west, font=\small\bfseries, text=white] at (0.3,-0.25) {Ya tiene};
+  \foreach \y/\t in {-1.15/Aplicación, -1.7/Banca por internet, -2.25/Yape, -2.8/Clara informa, -3.35/Salvador orienta}{
+    \node[anchor=west, font=\scriptsize, text=white] at (0.4,\y) {\t};
+  }
+  \fill[accent] (5.45,-0.05) rectangle (10.7,-3.85);
+  \node[anchor=north west, font=\small\bfseries, text=white] at (5.75,-0.25) {Falta};
+  \node[anchor=north west, font=\scriptsize, text=white, align=left, text width=4.5cm] at (5.75,-1.15) {La posición vigente.};
+  \node[anchor=north west, font=\scriptsize, text=white, align=left, text width=4.5cm] at (5.75,-1.9) {Simular un crédito, un plan o una oferta antes de decidir.};
+  \node[anchor=north west, font=\scriptsize, text=white, align=left, text width=4.5cm] at (5.75,-2.9) {El permiso que el cliente concede y revoca.};
 \end{tikzpicture}\par
-\vspace{0.55em}
-{\small\color{main} Los clientes digitales no tienen un asistente que, con su consentimiento, informe la posición vigente y deje simular un crédito, un plan o una oferta antes de decidir.\par}
-\pie{Si la vista no está vigente, no hay cifra. El 76\,\% es la escala del banco, no los usuarios del agente.}
+\pie{El 76\,\% es la escala del banco. Si la vista no está vigente, no hay cifra.}
 \end{frame}
 
 % ----- objetivo -----
 \begin{frame}{Objetivo.}
-\framesubtitle{Diez meses de producción. Traspaso en el mes 11}
-\vspace{0.05em}
-{\scriptsize\color{main} Poner en producción, sin pasar de USD~1\,633\,000, un agente en Banca Móvil y en la web que informa y simula sobre la posición vigente, con tres perfiles que el cliente concede y revoca, y traspasarlo con cero operaciones del agente.\par}
-\vspace{0.45em}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  k/.style={anchor=west, font=\scriptsize\bfseries, text=accent},
-  v/.style={anchor=west, font=\scriptsize, text=main}]
-  \node[k] at (0,0.55) {Específico};
-  \node[v] at (2.6,0.55) {Seis habilidades. Dos canales. Tres perfiles.};
-  \node[k] at (0,0.05) {Medible};
-  \node[v] at (2.6,0.05) {Doce casos. Gasto dentro del autorizado. Cero operaciones.};
-  \node[k] at (0,-0.45) {Alcanzable};
-  \node[v] at (2.6,-0.45) {Usa la posición y la sesión que el banco ya tiene.};
-  \node[k] at (0,-0.95) {Relevante};
-  \node[v] at (2.6,-0.95) {El 76\,\% ya es digital. VAN de USD~2,29 millones.};
-  \node[k] at (0,-1.45) {Temporal};
-  \node[v] at (2.6,-1.45) {Tercer perfil en el mes~10. Traspaso en el mes~11.};
+\framesubtitle{Mes 10 en producción. Mes 11, el traspaso. Cero operaciones}
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.north)]
+  \foreach \i/\k/\a/\b in {
+    0/Específico/6 habilidades/2 canales,
+    1/Medible/12 casos/0 operaciones,
+    2/Alcanzable/Posición y sesión/que ya tiene el banco,
+    3/Relevante/76\,\% digital/VAN 2{,}29,
+    4/Temporal/Mes 10/Mes 11}{
+    \pgfmathsetmacro{\x}{\i*2.18}
+    \fill[white, rounded corners=2pt] (\x,0) rectangle (\x+2.05,-3.55);
+    \draw[main!18, rounded corners=2pt] (\x,0) rectangle (\x+2.05,-3.55);
+    \fill[accent] (\x,0) rectangle (\x+2.05,-0.07);
+    \node[anchor=north, font=\scriptsize\bfseries, text=accent] at (\x+1.02,-0.28) {\k};
+    \node[anchor=north, font=\scriptsize\bfseries, text=main, align=center] at (\x+1.02,-1.2) {\a};
+    \node[anchor=north, font=\scriptsize, text=main!70, align=center, text width=1.9cm] at (\x+1.02,-2.15) {\hyphenpenalty10000 \exhyphenpenalty10000 \b};
+  }
 \end{tikzpicture}
 \end{frame}
 
 % ----- limite -----
 \begin{frame}{Informa y simula.}
 \framesubtitle{El límite del agente}
-\vspace{0.2em}
-{\small\color{accent}\bfseries Sí.\quad{\color{main}\mdseries Informa la posición vigente. Simula con el simulador del producto.}\par}
-\vspace{0.45em}
-{\small\color{no}\bfseries No asesora.\quad{\color{main}\mdseries Ni recomienda valores.}\par}
-\vspace{0.28em}
-{\small\color{no}\bfseries No coloca.\quad{\color{main}\mdseries Ni acepta una oferta.}\par}
-\vspace{0.28em}
-{\small\color{no}\bfseries No mueve.\quad{\color{main}\mdseries El umbral de ejecución queda en cero.}\par}
-\vspace{0.7em}
-\pie{La persona confirma. El producto ejecuta. El agente no se llama asesor: no hay norma de asesoría automatizada.}
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.north)]
+  \fill[main] (0,0) rectangle (10.7,-1.25);
+  \node[font=\large\bfseries, text=white] at (5.35,-0.62) {Sí. Informa la posición. Simula con el producto.};
+  \foreach \i/\t/\s in {0/No asesora/ni recomienda, 1/No coloca/ni acepta, 2/No mueve/umbral en cero}{
+    \pgfmathsetmacro{\x}{\i*3.65}
+    \fill[white, rounded corners=2pt] (\x,-1.6) rectangle (\x+3.4,-3.45);
+    \draw[no, rounded corners=2pt] (\x,-1.6) rectangle (\x+3.4,-3.45);
+    \node[font=\small\bfseries, text=no] at (\x+1.7,-2.2) {\t};
+    \node[font=\scriptsize, text=main!70] at (\x+1.7,-2.85) {\s};
+  }
+\end{tikzpicture}\par
+\pie{La persona confirma. El producto ejecuta.}
 \end{frame}
 
 % ----- habilidades -----
 \begin{frame}{Seis habilidades. Tres perfiles.}
 \framesubtitle{Cada una trae lo que no hace}
-\vspace{0.15em}
-{\scriptsize\color{main} Ver la posición, sin transferir. Explicar movimientos, sin abrir una disputa. Simular un crédito, sin desembolsar.\par}
-\vspace{0.2em}
-{\scriptsize\color{main} Proyectar un plan, sin apartar saldo. Mostrar ofertas, sin aceptarlas. Preparar un encargo, sin enviarlo.\par}
-\vspace{0.45em}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \fill[main] (0,0) rectangle (2.6,-0.42);
-  \fill[main!70] (2.6,0) rectangle (6.4,-0.42);
-  \fill[accent] (6.4,0) rectangle (10.6,-0.42);
-  \node[font=\scriptsize\bfseries, text=white] at (1.3,-0.21) {Consulta};
-  \node[font=\scriptsize\bfseries, text=white] at (4.5,-0.21) {Planificación};
-  \node[font=\scriptsize\bfseries, text=white] at (8.5,-0.21) {Ofertas con confirmación};
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.north)]
+  \foreach \i/\t/\n in {0/Ver la posición/no transfiere, 1/Explicar movimientos/no abre disputa, 2/Simular un crédito/no desembolsa}{
+    \pgfmathsetmacro{\x}{\i*3.65}
+    \fill[white, rounded corners=2pt] (\x,0) rectangle (\x+3.4,-1.25);
+    \draw[main!18, rounded corners=2pt] (\x,0) rectangle (\x+3.4,-1.25);
+    \node[font=\scriptsize\bfseries, text=main] at (\x+1.7,-0.42) {\t};
+    \node[font=\scriptsize, text=no] at (\x+1.7,-0.88) {\n};
+  }
+  \foreach \i/\t/\n in {0/Proyectar un plan/no aparta saldo, 1/Mostrar ofertas/no las acepta, 2/Preparar un encargo/no lo envía}{
+    \pgfmathsetmacro{\x}{\i*3.65}
+    \fill[white, rounded corners=2pt] (\x,-1.45) rectangle (\x+3.4,-2.7);
+    \draw[main!18, rounded corners=2pt] (\x,-1.45) rectangle (\x+3.4,-2.7);
+    \node[font=\scriptsize\bfseries, text=main] at (\x+1.7,-1.87) {\t};
+    \node[font=\scriptsize, text=no] at (\x+1.7,-2.33) {\n};
+  }
+  \fill[main] (0,-3.05) rectangle (2.7,-3.52);
+  \fill[main!70] (2.7,-3.05) rectangle (6.5,-3.52);
+  \fill[accent] (6.5,-3.05) rectangle (10.7,-3.52);
+  \node[font=\scriptsize\bfseries, text=white] at (1.35,-3.28) {Consulta};
+  \node[font=\scriptsize\bfseries, text=white] at (4.6,-3.28) {Planificación};
+  \node[font=\scriptsize\bfseries, text=white] at (8.6,-3.28) {Ofertas};
 \end{tikzpicture}\par
-\pie{Cada perfil incluye al anterior. Yape no es un perfil: solo se financia un descubrimiento.}
+\pie{Cada perfil incluye al anterior. Yape no es un perfil.}
 \end{frame}
 
 % ----- viabilidad -----
 \begin{frame}{La inversión se justifica.}
-\framesubtitle{Se construye dentro del banco}
-\vspace{0.2em}
+\framesubtitle{Flujo neto, en millones de USD. Tasa 12\,\%}
+\vspace{0.05em}
 \begin{tikzpicture}[x=1cm,y=1cm]
-  \node[anchor=west, align=left] at (0,0.2) {%
-    {\fontsize{18}{20}\selectfont\bfseries\color{accent} 2,29}\\[0.04em]
-    {\scriptsize\color{main!70} VAN, millones de USD}};
-  \node[anchor=west, align=left] at (4.1,0.2) {%
-    {\fontsize{18}{20}\selectfont\bfseries\color{main} 43,0\,\%}\\[0.04em]
-    {\scriptsize\color{main!70} TIR, tasa 12\,\%}};
-  \node[anchor=west, align=left] at (8.2,0.2) {%
-    {\fontsize{18}{20}\selectfont\bfseries\color{main} 2,59}\\[0.04em]
+  \node[anchor=west, align=left] at (0,0) {%
+    {\fontsize{16}{18}\selectfont\bfseries\color{accent} 2,29}\\[0.02em]
+    {\scriptsize\color{main!70} VAN}};
+  \node[anchor=west, align=left] at (3.5,0) {%
+    {\fontsize{16}{18}\selectfont\bfseries\color{main} 43,0\,\%}\\[0.02em]
+    {\scriptsize\color{main!70} TIR}};
+  \node[anchor=west, align=left] at (7.2,0) {%
+    {\fontsize{16}{18}\selectfont\bfseries\color{main} 2,59}\\[0.02em]
     {\scriptsize\color{main!70} años para recuperar}};
 \end{tikzpicture}\par
-\vspace{0.7em}
-{\small\color{main} A2 es construir: USD~1\,633\,000, diez meses, datos en el banco y vía humana. A0 no cierra la brecha. A1 no deja el permiso revocable. A3 duplica la norma.\par}
-\pie{Con 250\,000 permisos el VAN pasa a $-384\,557$ y la TIR a 5,1\,\%. Sin la pérdida evitada la TIR sigue en 24,0\,\%.}
+\vspace{0.15em}
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.south)]
+  \draw[main!25] (-0.15,0) -- (10.5,0);
+  \foreach \x/\v/\c in {0.15/-1.63/main!55, 1.85/-0.02/main!25, 3.55/0.59/main, 5.25/1.83/accent, 6.95/1.82/main, 8.65/1.81/main}{
+    \pgfmathsetmacro{\h}{abs(\v)*0.72}
+    \ifdim\v pt<0pt
+      \fill[\c] (\x,0) rectangle (\x+0.85,-\h);
+    \else
+      \fill[\c] (\x,0) rectangle (\x+0.85,\h);
+    \fi
+  }
+  \node[font=\scriptsize\bfseries, text=main, anchor=west] at (1.08,-0.55) {$-1{,}63$};
+  \node[font=\scriptsize, text=main!70, anchor=south] at (2.28,0.08) {$-0{,}02$};
+  \node[font=\scriptsize\bfseries, text=main, anchor=south] at (3.98,0.48) {$0{,}59$};
+  \node[font=\scriptsize\bfseries, text=accent, anchor=south] at (5.68,1.38) {$1{,}83$};
+  \node[font=\scriptsize\bfseries, text=main, anchor=south] at (7.38,1.37) {$1{,}82$};
+  \node[font=\scriptsize\bfseries, text=main, anchor=south] at (9.08,1.36) {$1{,}81$};
+  \foreach \x/\n in {0.58/0, 2.28/1, 3.98/2, 5.68/3, 7.38/4, 9.08/5}
+    \node[font=\scriptsize, text=main!70, anchor=north] at (\x,-1.28) {\n};
+\end{tikzpicture}\par
+\pie{A2 es construir: USD~1\,633\,000 y datos en el banco. Con 250\,000 permisos el VAN pasa a $-384\,557$. Sin la pérdida evitada la TIR sigue en 24,0\,\%.}
 \end{frame}
 
 % ----- acta -----
 \begin{frame}{Acta e interesados.}
 \framesubtitle{Un patrocinador. Un director con límite}
-\vspace{0.15em}
-{\small\color{main} El patrocinador es Banca Personas Digital, único dueño del beneficio. El director puede frenar una salida y usar la contingencia. No promete el 2\,\% ni compromete a Yape.\par}
-\vspace{0.55em}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  k/.style={anchor=west, font=\scriptsize\bfseries, text=accent},
-  v/.style={anchor=west, font=\scriptsize, text=main}]
-  \node[k] at (0,0) {CIO};
-  \node[v] at (2.3,0) {Entrega la vista en la semana 16.};
-  \node[k] at (0,-0.6) {Conducta};
-  \node[v] at (2.3,-0.6) {Firma el texto. Cero operaciones del agente.};
-  \node[k] at (0,-1.2) {CISO};
-  \node[v] at (2.3,-1.2) {Traza, corte de la herramienta y casos.};
-  \node[k] at (0,-1.8) {Riesgo};
-  \node[v] at (2.3,-1.8) {Revisa la pérdida evitada. No firma lo que no sale.};
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.north)]
+  \fill[main] (0,0) rectangle (6.35,-0.95);
+  \node[anchor=west, align=left, text=white] at (0.25,-0.48) {%
+    {\scriptsize\bfseries Patrocinador}\\[0.12em]
+    {\scriptsize Banca Personas Digital}};
+  \fill[accent] (6.55,0) rectangle (10.7,-0.95);
+  \node[anchor=west, align=left, text=white] at (6.8,-0.48) {%
+    {\scriptsize\bfseries Director}\\[0.12em]
+    {\scriptsize Frena la salida}};
+  \foreach \i/\k/\a in {0/CIO/Vista en la semana 16, 1/Conducta/Cero operaciones, 2/CISO/Traza y casos, 3/Riesgo/No firma lo que no sale}{
+    \pgfmathsetmacro{\x}{\i*2.72}
+    \fill[white, rounded corners=2pt] (\x,-1.2) rectangle (\x+2.55,-2.55);
+    \draw[main!18, rounded corners=2pt] (\x,-1.2) rectangle (\x+2.55,-2.55);
+    \node[font=\scriptsize\bfseries, text=accent] at (\x+1.27,-1.65) {\k};
+    \node[font=\scriptsize, text=main, align=center, text width=2.3cm] at (\x+1.27,-2.15) {\a};
+  }
+  \node[anchor=east, font=\scriptsize\bfseries, text=main] at (1.7,-3.05) {R01};
+  \node[anchor=east, font=\scriptsize\bfseries, text=main] at (1.7,-3.55) {R07};
+  \fill[accent] (1.9,-2.88) rectangle (9.3,-3.22);
+  \fill[accent] (1.9,-3.38) rectangle (9.3,-3.72);
+  \node[anchor=west, font=\scriptsize\bfseries, text=accent] at (9.45,-3.05) {15};
+  \node[anchor=west, font=\scriptsize\bfseries, text=accent] at (9.45,-3.55) {15};
 \end{tikzpicture}\par
-\pie{R01 y R07, severidad 15, reservan los USD~142\,000. R03 y R04 son del año 3 y no entran a los once meses.}
+\pie{Esas dos reservan los USD~142\,000. R03 y R04 son del año 3.}
 \end{frame}
 
 % ----- alcance plazo costo -----
 \begin{frame}{Alcance, plazo y costo.}
 \framesubtitle{Cuarenta y cuatro semanas. Holgura cero en la ruta}
-\vspace{0.15em}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \draw[accent, line width=0.8pt] (0.2,0.35) -- (10.6,0.35);
-  \foreach \x/\h/\s in {0.2/H0/4, 1.9/H2/16, 3.7/H3/24, 5.5/H4/32, 7.3/H5/40, 9.2/H6/44}{
-    \fill[accent] (\x,0.35) circle (1.6pt);
-    \node[font=\scriptsize\bfseries, text=main, anchor=south] at (\x,0.5) {\h};
-    \node[font=\scriptsize, text=main!70, anchor=north] at (\x,0.15) {\s};
+\vspace{0.05em}
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.south)]
+  \draw[accent, line width=0.8pt] (0.15,0) -- (10.7,0);
+  \foreach \x/\h/\s in {0.15/H0/4, 2.25/H2/16, 4.35/H3/24, 6.45/H4/32, 8.55/H5/40, 10.7/H6/44}{
+    \fill[accent] (\x,0) circle (1.5pt);
+    \node[font=\scriptsize\bfseries, text=main, anchor=south] at (\x,0.12) {\h};
+    \node[font=\scriptsize, text=main!70, anchor=north] at (\x,-0.14) {\s};
   }
-\end{tikzpicture}\par
-\vspace{0.55em}
-{\scriptsize\color{main} La ruta crítica es A01--A02--A03--A07--A09--A10--A11--A15--A16, con A04 unida a A03. A05 y A08 pueden demorarse 4 semanas. Yape, 24. El mes tiene cuatro semanas.\par}
-\vspace{0.25em}
-{\scriptsize\color{main} CAPEX USD~1\,420\,000, contingencia USD~142\,000, dirección USD~71\,000. Autorizado USD~1\,633\,000. El trabajo con semana es USD~1\,491\,000: la contingencia no tiene semana.\par}
+  \draw[main, line width=0.7pt] (0.15,-1.85) -- (10.55,-1.85);
+  \foreach \x/\a in {0.15/01, 1.45/02, 2.75/03, 4.05/07, 5.35/09, 6.65/10, 7.95/11, 9.25/15, 10.55/16}{
+    \fill[main] (\x,-1.85) circle (0.24);
+    \node[font=\tiny\bfseries, text=white] at (\x,-1.85) {\a};
+  }
+  \fill[main] (2.75,-2.55) circle (0.24);
+  \node[font=\tiny\bfseries, text=white] at (2.75,-2.55) {04};
+  \draw[main, line width=0.6pt] (2.75,-2.09) -- (2.75,-2.31);
+  \node[font=\scriptsize, text=main!70, anchor=west] at (3.2,-2.55) {A05 y A08, holgura 4 \quad Yape, holgura 24};
+  \fill[main] (0,-3.55) rectangle (8.95,-4.05);
+  \fill[accent] (8.95,-3.55) rectangle (9.84,-4.05);
+  \fill[main!45] (9.84,-3.55) rectangle (10.7,-4.05);
+  \node[font=\scriptsize\bfseries, text=white, anchor=west] at (0.15,-3.8) {CAPEX 1\,420};
+  \node[font=\scriptsize, text=main!70, anchor=north west] at (0,-4.15) {Autorizado 1\,633\,000. En cobre, la contingencia, sin semana. El trabajo con semana es 1\,491\,000.};
+\end{tikzpicture}
 \end{frame}
 
 % ----- enfoque -----
 \begin{frame}{Enfoque de gestión.}
-\framesubtitle{Predictivo en el esqueleto. Scrum y Kanban en Consulta}
-\vspace{0.2em}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \fill[main] (0,0) rectangle (8.2,0.48);
-  \fill[accent] (8.2,0) rectangle (10.4,0.48);
-  \node[font=\scriptsize\bfseries, text=white] at (4.1,0.24) {36 semanas de plan};
-  \node[font=\scriptsize\bfseries, text=white] at (9.3,0.24) {8};
+\framesubtitle{Predictivo en el esqueleto. El tablero vive en las 8 semanas}
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.north)]
+  \fill[main] (0,0) rectangle (8.55,-0.42);
+  \fill[accent] (8.55,0) rectangle (10.7,-0.42);
+  \node[font=\scriptsize\bfseries, text=white] at (4.27,-0.21) {36 semanas de plan};
+  \node[font=\scriptsize\bfseries, text=white] at (9.62,-0.21) {8};
+  \foreach \i/\h/\m in {0/Listo/sin tope, 1/En curso/máximo 2, 2/Verificación/máximo 1, 3/Hecho/sin tope}{
+    \pgfmathsetmacro{\x}{\i*2.72}
+    \fill[white, rounded corners=2pt] (\x,-0.65) rectangle (\x+2.55,-2.85);
+    \draw[main!18, rounded corners=2pt] (\x,-0.65) rectangle (\x+2.55,-2.85);
+    \node[font=\scriptsize\bfseries, text=main] at (\x+1.27,-0.95) {\h};
+    \node[font=\tiny, text=main!60] at (\x+1.27,-1.28) {\m};
+  }
+  \fill[main!8, rounded corners=1pt] (0.18,-1.55) rectangle (2.37,-2.05);
+  \node[font=\scriptsize\bfseries, text=main] at (1.27,-1.8) {HU-02};
+  \fill[accent, rounded corners=1pt] (2.9,-1.55) rectangle (5.09,-2.05);
+  \fill[accent, rounded corners=1pt] (2.9,-2.15) rectangle (5.09,-2.65);
+  \node[font=\scriptsize\bfseries, text=white] at (4.0,-1.8) {HU-01};
+  \node[font=\scriptsize\bfseries, text=white] at (4.0,-2.4) {HU-03};
+  \node[font=\scriptsize, text=main!40] at (6.7,-1.85) {vacío};
+  \node[font=\scriptsize, text=main!40] at (9.42,-1.85) {vacío};
+  \foreach \i/\n/\r in {0/Franco/Producto, 1/Albert/Sprint, 2/Sergio/HU-01 y 03, 3/Carlos/HU-02 y 04, 4/Dennis/HU-05}{
+    \pgfmathsetmacro{\x}{\i*2.18}
+    \node[anchor=north, font=\scriptsize\bfseries, text=main] at (\x+0.9,-3.05) {\n};
+    \node[anchor=north, font=\tiny, text=main!60] at (\x+0.9,-3.38) {\r};
+  }
 \end{tikzpicture}\par
-\vspace{0.55em}
-{\scriptsize\color{main} Esas 8 son las semanas 17 a 24. El reparto es de semanas, no del presupuesto. El sprint de las semanas 17 a 20 busca un cliente de prueba. Los 5\,000 clientes siguen en la semana 24.\par}
-\vspace{0.3em}
-{\scriptsize\color{main} Franco lleva el producto. Albert, el sprint. Sergio, HU-01 y HU-03. Carlos, HU-02 y HU-04. Dennis, HU-05. En curso admite dos historias. En verificación, una. El tope es de la columna.\par}
-\pie{Si la semana 16 no cerró, HU-03, HU-04 y HU-05 no entran. El tablero de este expediente es la evidencia del flujo.}
+\pie{Lunes 17, si la vista cerró. Un cliente de prueba en la semana 20. Los 5\,000 siguen en la 24.}
 \end{frame}
 
 % ----- riesgos y control -----
 \begin{frame}{Riesgos y control.}
-\framesubtitle{Viernes de la semana 16. Escenario simulado}
-\vspace{0.1em}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \node[anchor=west, align=left] at (0,0.15) {%
-    {\fontsize{16}{18}\selectfont\bfseries\color{accent} 1,00}\\[0.02em]
-    {\scriptsize\color{main!70} CPI}};
-  \node[anchor=west, align=left] at (2.8,0.15) {%
-    {\fontsize{16}{18}\selectfont\bfseries\color{main} 0,726}\\[0.02em]
-    {\scriptsize\color{main!70} SPI}};
-  \node[anchor=west, align=left] at (5.8,0.15) {%
-    {\fontsize{16}{18}\selectfont\bfseries\color{main} 1\,491\,000}\\[0.02em]
-    {\scriptsize\color{main!70} EAC}};
-  \node[anchor=west, align=left] at (9.3,0.15) {%
-    {\fontsize{16}{18}\selectfont\bfseries\color{no} 48}\\[0.02em]
-    {\scriptsize\color{main!70} semana leída}};
+\framesubtitle{Curva acumulada, en miles de USD. El escenario se corta en la semana 16}
+\vspace{0.05em}
+\begin{tikzpicture}[x=0.175cm,y=0.00215cm,baseline=(current bounding box.south)]
+  \foreach \w in {0,8,16,24,32,40,44}
+    \draw[main!8] (\w,0) -- (\w,1491);
+  \foreach \v in {0,400,800,1200,1491}
+    \draw[main!8] (0,\v) -- (44,\v);
+  \foreach \w in {0,8,16,24,32,40,44}
+    \node[font=\tiny, text=main!70, anchor=north] at (\w,-40) {\w};
+  \foreach \v in {0,400,800,1200}
+    \node[font=\tiny, text=main!70, anchor=east] at (-1.2,\v) {\v};
+  \node[font=\tiny, text=accent, anchor=east] at (-1.2,1491) {1\,491};
+  \draw[accent, dashed, line width=0.6pt] (16,0) -- (16,1491);
+  \node[font=\tiny\bfseries, text=accent, anchor=south west] at (16.6,1380) {Semana 16};
+  \draw[main, line width=1.15pt]
+    (0,0) -- (4,16) -- (8,38) -- (12,459) -- (16,876)
+    -- (20,966) -- (24,1024) -- (28,1105) -- (32,1197)
+    -- (36,1408) -- (40,1470) -- (44,1491);
+  \node[font=\tiny\bfseries, text=main, anchor=west] at (44.5,1491) {PV};
+  \draw[accent, line width=1.15pt]
+    (0,0) -- (4,16) -- (8,38) -- (12,459) -- (16,636);
+  \draw[accent!55, dashed, line width=0.8pt]
+    (0,0) -- (4,16) -- (8,38) -- (12,459) -- (16,636);
+  \node[font=\tiny\bfseries, text=accent, anchor=west] at (16.6,760) {EV};
+  \node[font=\tiny, text=accent!80!main, anchor=west] at (16.6,500) {AC};
+  \node[anchor=west, align=left] at (50,1180) {%
+    {\fontsize{14}{16}\selectfont\bfseries\color{accent} 1,00}\\[0.05em]
+    {\tiny\color{main!70} CPI}};
+  \node[anchor=west, align=left] at (50,820) {%
+    {\fontsize{14}{16}\selectfont\bfseries\color{main} 0,726}\\[0.05em]
+    {\tiny\color{main!70} SPI}};
+  \node[anchor=west, align=left] at (50,460) {%
+    {\fontsize{14}{16}\selectfont\bfseries\color{no} 48}\\[0.05em]
+    {\tiny\color{main!70} semana leída}};
 \end{tikzpicture}\par
-\vspace{0.7em}
-{\scriptsize\color{main} PV 875\,808. EV y AC, 635\,808: no se pagó la mitad no entregada, USD~240\,000. El acta escala a las dos semanas de atraso, y ese viernes recién empiezan. Este control escala el mismo día, porque el SPI está bajo 0,80 y la severidad es 15.\par}
-\pie{H2 se lee 16 a 20, y el cierre 44 a 48. Esa fecha no reemplaza la línea base. La contingencia no se usa para repetir la vista.}
+\pie{PV es la línea base y llega a 1\,491. EV y AC se cortan en 636: no se pagó la mitad no entregada. La semana 48 no reemplaza la línea base.}
 \end{frame}
 
 % ----- calidad -----
 \begin{frame}{Calidad, TDR y SLA.}
 \framesubtitle{Un caso fallido bloquea la salida}
-\vspace{0.15em}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \node[anchor=west, font=\small\bfseries, text=main] at (0,0.55) {Pasarela};
-  \node[anchor=west, font=\small\bfseries, text=main] at (2.8,0.55) {Modelo};
-  \node[anchor=west, font=\small\bfseries, text=main] at (5.3,0.55) {Casos};
-  \node[anchor=west, font=\small\bfseries, text=accent] at (7.8,0.55) {CISO};
-  \draw[accent, line width=0.7pt] (2.15,0.55) -- (2.7,0.55);
-  \draw[accent, line width=0.7pt] (4.5,0.55) -- (5.2,0.55);
-  \draw[accent, line width=0.7pt] (6.7,0.55) -- (7.7,0.55);
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.north)]
+  \draw[main!30, line width=0.8pt] (0.55,-0.15) -- (10.15,-0.15);
+  \foreach \x/\s/\q in {0.55/20/Sesión, 2.95/23/Servicio, 5.35/24/Consulta, 7.75/32/Simulación, 10.15/40/Doce casos}{
+    \fill[accent] (\x,-0.15) circle (2pt);
+    \node[anchor=south, font=\scriptsize\bfseries, text=main] at (\x,0.05) {\s};
+    \node[anchor=north, font=\tiny, text=main!70, align=center, text width=1.8cm] at (\x,-0.38) {\q};
+  }
+  \foreach \i/\n/\l/\c in {0/99{,}5\,\%/propuesta/accent, 1/Cero/entrenamiento/main, 2/Cero/casos fallidos/main, 3/1 hora/propuesta/accent}{
+    \pgfmathsetmacro{\x}{\i*2.72}
+    \fill[white, rounded corners=2pt] (\x,-1.25) rectangle (\x+2.55,-2.85);
+    \draw[main!18, rounded corners=2pt] (\x,-1.25) rectangle (\x+2.55,-2.85);
+    \node[font=\small\bfseries, text=\c] at (\x+1.27,-1.8) {\n};
+    \node[font=\scriptsize, text=main!70] at (\x+1.27,-2.4) {\l};
+  }
 \end{tikzpicture}\par
-\vspace{0.45em}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \node[anchor=west, align=left] at (0,0) {%
-    {\fontsize{15}{17}\selectfont\bfseries\color{accent} 99,5\,\%}\\[0.02em]
-    {\scriptsize\color{main!70} propuesta}};
-  \node[anchor=west, align=left] at (3.1,0) {%
-    {\fontsize{15}{17}\selectfont\bfseries\color{main} Cero}\\[0.02em]
-    {\scriptsize\color{main!70} entrenamiento}};
-  \node[anchor=west, align=left] at (6.2,0) {%
-    {\fontsize{15}{17}\selectfont\bfseries\color{main} Cero}\\[0.02em]
-    {\scriptsize\color{main!70} casos fallidos}};
-  \node[anchor=west, align=left] at (9.2,0) {%
-    {\fontsize{15}{17}\selectfont\bfseries\color{accent} 1 hora}\\[0.02em]
-    {\scriptsize\color{main!70} propuesta}};
-\end{tikzpicture}
-\pie{Se paga con los USD~360\,000 de la pasarela. El 99,5\,\% no salva un caso fallido. No es un acuerdo ya firmado.}
+\pie{Se paga con los USD~360\,000. El 99,5\,\% no salva un caso fallido.}
 \end{frame}
 
 % ----- cierre -----
 \begin{frame}{Transferencia y cierre.}
 \framesubtitle{La semana 44 no abre otro presupuesto}
-\vspace{0.1em}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  h/.style={font=\scriptsize\bfseries, text=accent},
-  t/.style={anchor=west, font=\scriptsize, text=main, align=left, text width=8.6cm}]
-  \node[h] at (0.3,0.7) {24};
-  \node[t] at (1.3,0.7) {Conducta firma Consulta. El CISO, los casos y la traza. Riesgo revisa y no firma.};
-  \node[h] at (0.3,0.05) {32};
-  \node[t] at (1.3,0.05) {Conducta firma cuota, plazo, TCEA y total.};
-  \node[h] at (0.3,-0.6) {40};
-  \node[t] at (1.3,-0.6) {Las tres firmas, los doce casos y la vía humana.};
-  \node[h] at (0.3,-1.25) {44};
-  \node[t] at (1.3,-1.25) {Traspaso. El equipo se libera. Yape queda en una decisión.};
-\end{tikzpicture}
-\pie{El soporte sale del OPEX, USD~2\,217\,741 en cinco años. La contingencia no usada sigue sin asignar.}
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.north)]
+  \draw[accent, line width=0.8pt] (1.3,-0.15) -- (9.4,-0.15);
+  \foreach \i/\s/\a/\b in {0/24/Consulta/Conducta y CISO, 1/32/Simulación/Conducta, 2/40/Doce casos/Tres firmas, 3/44/Traspaso/El equipo se libera}{
+    \pgfmathsetmacro{\x}{1.3+\i*2.7}
+    \fill[accent] (\x,-0.15) circle (2.2pt);
+    \node[anchor=south, font=\small\bfseries, text=accent] at (\x,0.08) {\s};
+    \fill[white, rounded corners=2pt] (\x-1.15,-0.55) rectangle (\x+1.15,-2.15);
+    \draw[main!18, rounded corners=2pt] (\x-1.15,-0.55) rectangle (\x+1.15,-2.15);
+    \node[font=\scriptsize\bfseries, text=main] at (\x,-1.05) {\a};
+    \node[font=\tiny, text=main!70, align=center, text width=2.1cm] at (\x,-1.6) {\b};
+  }
+\end{tikzpicture}\par
+\pie{El soporte sale del OPEX. Yape queda en una decisión. La contingencia no usada sigue sin asignar.}
 \end{frame}
 
 % ----- lecturas -----
 \begin{frame}{Lo que este expediente sostiene.}
-\framesubtitle{Tres lecturas. Diez a doce minutos}
-\vspace{0.2em}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  n/.style={font=\small\bfseries, text=accent},
-  t/.style={anchor=west, font=\scriptsize, text=main, align=left, text width=9.8cm}]
-  \node[n] at (0,0.7) {01};
-  \node[t] at (1.0,0.7) {La semana 24 pide los casos de Consulta y 5\,000 clientes. Los doce casos cierran en la semana 40.};
-  \node[n] at (0,-0.15) {02};
-  \node[t] at (1.0,-0.15) {El compromiso del sprint y el pull del lunes 17 no son el mismo tablero. El tope de dos es de la columna.};
-  \node[n] at (0,-1.0) {03};
-  \node[t] at (1.0,-1.0) {Conducta firma Consulta en la semana 24 y la simulación en la 32. Las tres firmas cierran en la 40.};
-\end{tikzpicture}
-\pie{La semana 48 es la lectura del escenario. La línea base sigue en la semana 44 y en USD~1\,633\,000.}
+\framesubtitle{Tres lecturas}
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.north)]
+  \foreach \i/\n/\a/\b in {
+    0/24 $\rightarrow$ 40/Consulta en la 24/Doce casos en la 40,
+    1/Dos tableros/Compromiso y pull/El tope es de la columna,
+    2/Tres firmas/Consulta en la 24/Simulación en la 32}{
+    \pgfmathsetmacro{\x}{\i*3.65}
+    \fill[white, rounded corners=2pt] (\x,0) rectangle (\x+3.4,-3.15);
+    \draw[main!18, rounded corners=2pt] (\x,0) rectangle (\x+3.4,-3.15);
+    \fill[accent] (\x,0) rectangle (\x+3.4,-0.07);
+    \node[anchor=north, font=\small\bfseries, text=accent, align=center, text width=3cm] at (\x+1.7,-0.35) {\n};
+    \node[anchor=north, font=\scriptsize, text=main, align=center, text width=3cm] at (\x+1.7,-1.45) {\a};
+    \node[anchor=north, font=\scriptsize, text=main!70, align=center, text width=3cm] at (\x+1.7,-2.2) {\b};
+  }
+\end{tikzpicture}\par
+\pie{La semana 48 es la lectura. La línea base sigue en la semana 44.}
 \end{frame}
 
 % ----- gracias -----
