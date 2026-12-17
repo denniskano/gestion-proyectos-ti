@@ -31,9 +31,9 @@
 \definecolor{suave}{HTML}{F3EFE7}
 
 \setstretch{1.05}
-\setlength{\parskip}{0.32em}
+\setlength{\parskip}{0.26em}
 \setlength{\parindent}{0pt}
-\renewcommand{\arraystretch}{1.22}
+\renewcommand{\arraystretch}{1.12}
 \captionsetup{font=small,labelfont={bf,color=bcp},skip=6pt,justification=centering}
 \captionsetup[table]{position=top}
 \setcounter{tocdepth}{2}
@@ -51,8 +51,8 @@
 \titleformat{\section}{\Large\bfseries\color{bcp}}{\thesection.}{0.6em}{}[\vspace{-0.2em}{\color{cobre}\titlerule[0.8pt]}]
 \titleformat{\subsection}{\large\bfseries\color{bcp}}{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}{\normalsize\bfseries\color{bcp}}{\thesubsubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{0.85em}{0.55em}
-\titlespacing*{\subsection}{0pt}{0.75em}{0.35em}
+\titlespacing*{\section}{0pt}{0.6em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.5em}{0.25em}
 \titlespacing*{\subsubsection}{0pt}{0.6em}{0.25em}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
@@ -114,19 +114,19 @@ Dennis Jack Paitan Cano
 
 \subsection{Resumen ejecutivo}
 
-El agente informa y simula. No asesora, no coloca y no mueve dinero. Se construye dentro del banco, en Banca Móvil y en la banca por internet. Diez meses de producción y un mes de traspaso. El autorizado es \usd{1\,633\,000}. El cierre firmado es la semana~44.
+El 76\,\% de los clientes de Banca Personas ya entra por un canal digital, y aun así nadie le informa la posición vigente ni le deja probar un crédito, un plan o una oferta antes de decidir. Clara informa saldos y fechas, pero no simula ni proyecta. Salvador orienta al emprendedor, y el propio banco declara que no opera, no vende y no aprueba. Esa brecha tiene dos efectos: la simulación no llega a convertirse en producto, y el cliente puede endeudarse sin una proyección previa. El agente se propone para cerrarla en Banca Móvil y en la banca por internet. Informa la posición vigente y simula con el simulador del producto, solo con los permisos que el cliente concede y puede revocar. La persona confirma y el producto ejecuta, de modo que el agente no asesora, no coloca y no mueve dinero. No se le llama asesor, porque no hay norma de asesoría automatizada que lo autorice.
 
-El caso base, descontado al 12\,\%, da un VAN de \usd{2\,292\,923}, una TIR del 43,0\,\% y se recupera en 2,59 años. Con 250\,000 permisos vigentes el VAN pasa a \usd{-384\,557}. Esa adopción se mide después del cierre. No es meta del mes~11.
+Se recomienda construirlo dentro del banco. En diez meses, y sin pasar de \usd{1\,633\,000}, los tres perfiles quedan en producción; el mes~11, que es la semana~44, es el traspaso a operación, con cero operaciones del agente. Descontado al 12\,\%, el caso base da un VAN de \usd{2\,292\,923}, una TIR del 43,0\,\% y recupera la inversión en 2,59 años. En el año~3 el beneficio se parte en margen de crédito (\usd{1,44}~millones), pérdida evitada (\usd{0,63}~millones) y ofertas (\usd{0,22}~millones), y supone 500\,000 permisos vigentes. Esa cifra se mide después del cierre, a cargo de Banca Personas Digital, y no es una meta del mes~11.
 
-De las 44 semanas, 36 siguen el cronograma y 8 son el piloto de Consulta, de la semana~17 a la~24. El viernes de la semana~16, en un escenario simulado, el CPI queda en 1,00 y el SPI en 0,726. La semana~48 es la lectura de ese escenario. No es una línea base nueva.
+La adopción es el umbral que invalida la inversión. Con 250\,000 permisos vigentes, la mitad de la meta, el VAN pasa a \usd{-384\,557} y la TIR cae a 5,1\,\%, por debajo de la tasa. La sensibilidad calculada compara esa meta con su mitad. La otra palanca tiene su propio umbral: con la pérdida evitada, la conversión puede bajar hasta cerca del 0,7\,\% antes de que la TIR iguale el 12\,\%; sin esa partida el caso todavía pasa, con TIR del 24,0\,\%, y el umbral de conversión sube a cerca del 1,6\,\%. Si la adopción no llega a la meta, el acta ya fija la respuesta: R04 sigue el permiso vigente después del cierre, y R08 impide ampliar el alcance hacia Yape para hacer cuadrar el VAN. El director puede frenar una salida y usar la contingencia, y no puede prometer la conversión del 2\,\%.
 
-El expediente tiene ocho secciones: este resumen y el caso; el acta y los interesados; los requisitos y la EDT; el cronograma y el presupuesto; el enfoque de gestión; los riesgos y el control; la calidad, los términos de referencia y el nivel de servicio; y la transferencia, el cierre y las lecciones. Lo simulado se declara donde se usa: las duraciones, el reparto del costo entre actividades, el escenario de valor ganado y el ejemplo de lead time. Los libros de cálculo están en el anexo.
+De las 44 semanas, 36 siguen el cronograma y 8, de la 17 a la 24, son el piloto de Consulta. En el escenario simulado del viernes de la semana~16 el CPI queda en 1,00 y el SPI en 0,726, porque no se pagó la mitad de la vista que no se entregó; la lectura corre el cierre a la semana~48 y no reemplaza la línea base. Se pide aprobar el acta y esa línea base, con el autorizado de \usd{1\,633\,000} y el cierre en la semana~44, y dejar registrado que la inversión se justifica en el caso de 500\,000 permisos y deja de justificarse si el año~3 se queda en la mitad.
 
 \subsection{Problema y objetivo}
 
 Los clientes digitales de Banca Personas no tienen un asistente que, con su consentimiento, les informe la posición vigente y les deje simular un crédito, un plan o una oferta antes de decidir. Eso limita que la simulación se convierta en producto y deja al cliente decidir un endeudamiento sin una proyección previa. Los sistemas de producto siguen siendo dueños del saldo. Si la vista no está vigente, el agente no responde con el histórico ni completa el vacío.
 
-El cliente ya tiene la aplicación, la banca por internet y Yape. No tiene un agente propio, a cualquier hora, sobre su posición real y solo con lo que él autorizó. Clara informa saldos y fechas, y no simula ni proyecta. Salvador orienta, y el banco declara que no opera, no vende y no aprueba. El 76\,\% digital describe la escala del banco. No son los usuarios de este agente.
+El 76\,\% digital describe la escala del banco. No son los usuarios de este agente.
 
 \subsection{Objetivo}
 
