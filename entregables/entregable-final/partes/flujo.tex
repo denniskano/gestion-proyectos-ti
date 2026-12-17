@@ -94,6 +94,8 @@ Espera & 2 días hábiles, por el límite de dos historias en curso. \\
 
 El lead time cuenta la espera. El cycle time cuenta solo el trabajo desde que alguien toma la historia. Los dos días de diferencia son el efecto del límite: HU-02 no se abre el lunes para no tener tres historias en curso.
 
+Cuando haya historias en Hecho, el piloto reporta el lead time, el cycle time, la espera y el tiempo en verificación. Si la espera media pasa de 3 días hábiles, o la verificación pasa de 2, se informa a la dirección del proyecto. Antes de la primera historia terminada, esas cifras no existen.
+
 \subsection{Nota de enfoque}
 
 La incertidumbre no es la misma en todo el proyecto. Por eso no hay un solo modo de llevarlo.
@@ -114,5 +116,34 @@ Kanban & El paso de esas historias por Listo, En curso, En verificación y Hecho
 \end{table}
 
 El conjunto es híbrido. El esqueleto de 44 semanas y de USD~1\,633\,000 sigue siendo predictivo. Dentro del piloto, el sprint elige las historias y el Kanban limita cuántas se abren a la vez. Una actividad no lleva los dos modos: la vista de posición es una actividad del plan, y HU-03 es una historia que no entra a En curso hasta que esa vista está en prueba.
+
+De las 44 semanas, 36 siguen en el cronograma y 8 son el piloto, de la semana~17 a la~24. El reparto es de semanas, no del presupuesto. Kanban no suma un tercer tramo: no ocupa semanas propias.
+
+\begin{figure}[H]
+\centering
+\caption{36 semanas predictivas y 8 semanas del piloto. El porcentaje es de semanas.}
+\label{fig:pie-modelo}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \def\Rx{2.9} \def\Ry{1.45} \def\H{0.6}
+  \def\Aagil{24.5} \def\Aend{90} \def\ApredEnd{384.5}
+  \fill[bcp!60!black]
+    plot[domain=180:360,samples=40] ({\Rx*cos(\x)},{\Ry*sin(\x)})
+    -- plot[domain=360:180,samples=40] ({\Rx*cos(\x)},{\Ry*sin(\x)-\H})
+    -- cycle;
+  \fill[cobre]
+    (0,0) -- plot[domain=\Aagil:\Aend,samples=30] ({\Rx*cos(\x)},{\Ry*sin(\x)}) -- cycle;
+  \fill[bcp]
+    (0,0) -- plot[domain=\Aend:\ApredEnd,samples=60] ({\Rx*cos(\x)},{\Ry*sin(\x)}) -- cycle;
+  \draw[bcp!70] (0,0) ellipse ({\Rx} and {\Ry});
+  \draw[bcp!55!black] plot[domain=180:360,samples=40] ({\Rx*cos(\x)},{\Ry*sin(\x)-\H});
+  \draw[bcp!55!black] (-\Rx,0) -- (-\Rx,-\H) (\Rx,0) -- (\Rx,-\H);
+  \draw[cobre!80!black] (0.87,1.34) -- (1.7,2.35);
+  \node[font=\scriptsize,align=center,text=tinta,anchor=west] at (1.75,2.5)
+    {\textbf{\color{cobre}Ágil · 18\,\%}\\8 semanas: piloto Consulta};
+  \draw[bcp!80!black] (-0.87,-1.34) -- (-2.6,-2.1);
+  \node[font=\scriptsize,align=center,text=tinta,anchor=east] at (-2.65,-2.1)
+    {\textbf{\color{bcp}Predictivo · 82\,\%}\\36 semanas: cronograma,\\firmas y cierre};
+\end{tikzpicture}
+\end{figure}
 
 Planificación y Ofertas con confirmación no entran a este tablero. Siguen en los hitos H4 y H5. Yape sigue sin construirse.
