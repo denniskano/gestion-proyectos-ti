@@ -40,7 +40,27 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 4. El 76 % ya es digital.
+## 4. La problemática.
+
+**Se ve.** Cuatro líneas. Lo que el cliente ya tiene, y lo que la oferta actual no hace.
+
+**Se dice.** El cliente de Banca Personas ya tiene la aplicación, la banca por internet y Yape. Lo que no tiene es un agente propio, activo a cualquier hora, que trabaje sobre su posición real y solo con las facultades que él mismo otorgó. Clara informa saldos, préstamos y fechas de pago, y no simula ni proyecta un plan. Salvador orienta al emprendedor, y el propio banco declara que no opera, no vende y no aprueba. El 76 por ciento digital describe la escala del banco. No es el número de usuarios de este agente.
+
+**Si preguntan.** Clara y Salvador siguen. Este proyecto no los reemplaza y no les copia la ejecución. Ninguno de los dos cubre informar la posición vigente y simular antes de decidir, con un permiso que se concede y se revoca.
+
+---
+
+## 5. El problema.
+
+**Se ve.** El enunciado, y tres consecuencias: conversión, endeudamiento y la vista.
+
+**Se dice.** El problema es este. Los clientes digitales de Banca Personas no tienen un asistente que, con su consentimiento, les informe la posición vigente y les deje simular un crédito, un plan o una oferta antes de decidir. Eso limita que la simulación se convierta en producto, y deja al cliente decidir un endeudamiento sin una proyección previa. Los sistemas del producto siguen siendo dueños del saldo. Si la vista no está vigente, el agente no responde con el histórico ni completa el vacío con una estimación.
+
+**Si preguntan.** Completar el vacío es la falla que este trabajo se compromete a evitar. Esa falla es R01: informar una cifra que ya no es la del banco. Por eso, sin vista vigente, no hay cifra.
+
+---
+
+## 6. El 76 % ya es digital.
 
 **Se ve.** Una barra: 76 por ciento en tinta y 24 por ciento en claro. Tres frases cortas debajo.
 
@@ -50,17 +70,17 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 5. El objetivo cabe en una frase.
+## 7. El objetivo.
 
 **Se ve.** El objetivo en un párrafo y las cinco letras de SMART, cada una con su prueba.
 
-**Se dice.** El objetivo es este: en diez meses, y sin pasar de un millón seiscientos treinta y tres mil dólares, un agente en Banca Móvil y en la web que informa y simula con tres perfiles. El traspaso es el mes once. Específico, porque son seis habilidades, dos canales y tres perfiles. Medible, porque son doce casos de conducta, el gasto dentro del autorizado y cero operaciones del agente. Alcanzable, porque usa la posición y la sesión que el banco ya tiene. Relevante, porque el caso base da un VAN de 2,29 millones de dólares. Temporal, porque el tercer perfil cierra en el mes diez y el traspaso en el mes once.
+**Se dice.** El objetivo general es este: poner en producción, en diez meses y sin pasar de un millón seiscientos treinta y tres mil dólares, un agente en Banca Móvil y en la web que informa y simula sobre la posición vigente, con tres perfiles que el cliente concede y revoca. El traspaso es el mes once, con cero operaciones del agente. Específico, porque son seis habilidades, dos canales y tres perfiles. Medible, porque son doce casos de conducta, el gasto dentro del autorizado y cero operaciones del agente. Alcanzable, porque usa la posición y la sesión que el banco ya tiene. Relevante, porque el caso base da un VAN de 2,29 millones de dólares. Temporal, porque el tercer perfil cierra en el mes diez y el traspaso en el mes once.
 
-**Si preguntan.** Diez meses de construcción y el mes once de traspaso son los once meses de la lámina anterior. El mes del trabajo tiene cuatro semanas, así que cuarenta y cuatro semanas son once meses. El VAN de 2,29 millones es el valor a cinco años, descontado al 12 por ciento. No es una meta de la semana 44.
+**Si preguntan.** Diez meses de construcción y el mes once de traspaso son los once meses de la segunda lámina. El mes del trabajo tiene cuatro semanas, así que cuarenta y cuatro semanas son once meses. El VAN de 2,29 millones es el valor a cinco años, descontado al 12 por ciento. No es una meta de la semana 44.
 
 ---
 
-## 6. Informa y simula.
+## 8. Informa y simula.
 
 **Se ve.** Una ficha en cobre, «Sí», y tres fichas en burdeos: no asesora, no coloca, no mueve.
 
@@ -70,7 +90,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 7. La norma cierra el diseño.
+## 9. La norma cierra el diseño.
 
 **Se ve.** Cuatro fichas: SBS 3274-2017, SBS 01741-2026, SBS 504-2021 y la Ley 29733.
 
@@ -80,7 +100,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 8. Seis habilidades. Tres perfiles.
+## 10. Seis habilidades. Tres perfiles.
 
 **Se ve.** Seis habilidades, cada una con lo que no hace, y una barra de tres tramos: Consulta, Planificación y Ofertas con confirmación.
 
@@ -90,7 +110,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 9. Se construye dentro del banco.
+## 11. Se construye dentro del banco.
 
 **Se ve.** Cuatro alternativas. A2, en cobre, es la elegida.
 
@@ -100,7 +120,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 10. USD 1 633 000, y de dónde sale.
+## 12. USD 1 633 000, y de dónde sale.
 
 **Se ve.** Una barra de composición y seis barras de paquete, a escala de la vista.
 
@@ -110,7 +130,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 11. El caso pasa. La adopción lo tumba.
+## 13. El caso pasa. La adopción lo tumba.
 
 **Se ve.** VAN 2,29 millones, TIR 43,0 por ciento, recuperación en 2,59 años. El flujo de caja de los cinco años, con el año 3 en cobre. En burdeos, el golpe de los 250 000 permisos.
 
@@ -120,7 +140,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 12. Ocho riesgos. Dos reservan la contingencia.
+## 14. Ocho riesgos. Dos reservan la contingencia.
 
 **Se ve.** Ocho barras. R01 y R07 en cobre. R03 y R04 largas y claras. El resto en tinta, más cortas.
 
@@ -130,7 +150,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 13. Cuarenta y cuatro semanas.
+## 15. Cuarenta y cuatro semanas.
 
 **Se ve.** Una línea con siete hitos, de H0 a H6, y las tres marcas Must, Should y Won't.
 
@@ -140,7 +160,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 14. La ruta crítica no se negocia.
+## 16. La ruta crítica no se negocia.
 
 **Se ve.** Nueve círculos en tinta sobre una línea de cobre: 01, 02, 03, 07, 09, 10, 11, 15 y 16. El 04 cuelga del 03. En círculo abierto, 05, 08 y 06.
 
@@ -150,7 +170,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 15. El piloto no es el proyecto.
+## 17. El piloto no es el proyecto.
 
 **Se ve.** Una barra de 36 semanas en tinta y 8 en cobre. Cinco nombres. El contraste entre las semanas 17 a 20 y la semana 24.
 
@@ -160,7 +180,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 16. El lunes 17 hay dos tableros.
+## 18. El lunes 17 hay dos tableros.
 
 **Se ve.** A la izquierda, el compromiso. A la derecha, el pull. En el pull, «En curso» va en cobre, con HU-01 y HU-03.
 
@@ -170,7 +190,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 17. Diez días. Solo un ejemplo.
+## 19. Diez días. Solo un ejemplo.
 
 **Se ve.** Una barra corta de 2 y una larga de 8. La suma, 10. La regla de aviso al pie.
 
@@ -180,7 +200,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 18. No se pagó lo que no se entregó.
+## 20. No se pagó lo que no se entregó.
 
 **Se ve.** Tres barras: PV 875 808, EV 635 808, AC 635 808. Debajo, CPI 1,00, SPI 0,726, EAC 1 491 000 y la semana 48.
 
@@ -190,7 +210,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 19. El mismo viernes. Dos relojes.
+## 21. El mismo viernes. Dos relojes.
 
 **Se ve.** Dos fichas y cinco pares de semanas. Arriba el plan. Abajo, en cobre, la lectura.
 
@@ -200,7 +220,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 20. Cada verificación tiene semana.
+## 22. Cada verificación tiene semana.
 
 **Se ve.** Cinco puntos: 20, 23, 24, 32 y 40. H3 y H5 van en tinta.
 
@@ -210,7 +230,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 21. Un caso fallido bloquea la salida.
+## 23. Un caso fallido bloquea la salida.
 
 **Se ve.** La compuerta Pasarela, Modelo, Casos, CISO. Cuatro cifras: 99,5 por ciento, cero, cero y una hora.
 
@@ -220,7 +240,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 22. Tres firmas. Tres semanas distintas.
+## 24. Tres firmas. Tres semanas distintas.
 
 **Se ve.** Tres puntos: 24, 32 y 40. El último va en cobre.
 
@@ -230,7 +250,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 23. La semana 44 no abre otro presupuesto.
+## 25. La semana 44 no abre otro presupuesto.
 
 **Se ve.** Seis dueños del traspaso, cada uno con lo que se lleva.
 
@@ -240,7 +260,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 24. Tres lecturas que este informe cierra.
+## 26. Tres lecturas que este informe cierra.
 
 **Se ve.** Tres números, 01, 02 y 03, y una frase al pie sobre la semana 48.
 
@@ -250,7 +270,7 @@ Las cifras de este libreto son las del informe. No se redondean de otra manera, 
 
 ---
 
-## 25. ¡Gracias!
+## 27. ¡Gracias!
 
 **Se ve.** El logo, la regla en cobre, el agradecimiento, la universidad, el docente y los cinco nombres.
 

@@ -117,7 +117,7 @@ def paper(slide):
     fill.fore_color.rgb = PAPER
 
 
-def footer(slide, n, total=25):
+def footer(slide, n, total=27):
     rect(slide, 0.72, 7.08, 11.9, 0.01, LINE)
     box(slide, 0.72, 7.14, 4.2, 0.28, [T("Banca Personas", 11, MUTED)])
     box(slide, 4.6, 7.14, 4.2, 0.28, [T("Agente financiero personal", 11, MUTED)], PP_ALIGN.CENTER)
@@ -153,6 +153,8 @@ def build():
     cover(prs)
     tesis(prs)
     partes(prs)
+    problematica(prs)
+    problema(prs)
     digital(prs)
     objetivo(prs)
     limite(prs)
@@ -244,8 +246,47 @@ def partes(prs):
     box(s, 0.72, 6.0, 11.5, 0.4, [T("El cierre es la semana 44. No abre otro presupuesto ni otra fecha.", 14, MUTED)])
 
 
-def digital(prs):
+def problematica(prs):
     s = new(prs, 4)
+    head(s, "La problemática.", "Caso. Lo que el cliente ya tiene, y lo que no")
+    rows = [
+        ("01", "Ya tiene la aplicación, la banca por internet y Yape."),
+        ("02", "No tiene un agente propio, a cualquier hora, sobre su posición real y solo con lo que él autorizó."),
+        ("03", "Clara informa saldos y fechas. No simula ni proyecta."),
+        ("04", "Salvador orienta. El banco declara que no opera, no vende y no aprueba."),
+    ]
+    y = 1.7
+    for num, text in rows:
+        box(s, 0.72, y, 0.7, 0.7, [T(num, 18, COPPER, True, SERIF)], anchor="ctr")
+        box(s, 1.6, y, 10.6, 0.7, [T(text, 16, NAVY)], anchor="ctr")
+        y += 0.95
+    box(s, 0.72, 5.7, 11.5, 0.5, [T(
+        "El 76 % describe la escala del banco. No son los usuarios de este agente.", 15, MUTED,
+    )])
+
+
+def problema(prs):
+    s = new(prs, 5)
+    head(s, "El problema.", "Caso")
+    box(s, 0.72, 1.55, 11.8, 1.15, [T(
+        "Los clientes digitales de Banca Personas no tienen un asistente que, con su consentimiento, les informe la posición vigente y les deje simular un crédito, un plan o una oferta antes de decidir.",
+        18, NAVY,
+    )])
+    rows = [
+        ("Conversión", "La simulación no llega a convertirse en producto."),
+        ("Endeudamiento", "El cliente decide sin una proyección previa."),
+        ("La vista", "Si no está vigente, el agente no responde con el histórico ni completa el vacío."),
+    ]
+    y = 3.05
+    for k, v in rows:
+        rect(s, 0.72, y + 0.14, 0.08, 0.08, COPPER)
+        box(s, 1.05, y, 2.5, 0.55, [T(k, 15, COPPER, True)], anchor="ctr")
+        box(s, 3.7, y, 8.5, 0.55, [T(v, 16, NAVY)], anchor="ctr")
+        y += 0.85
+
+
+def digital(prs):
+    s = new(prs, 6)
     head(s, "El 76 % ya es digital.", "Caso")
     rect(s, 0.72, 2.15, 8.36, 0.62, NAVY)
     rect(s, 9.08, 2.15, 2.64, 0.62, PALE)
@@ -265,10 +306,10 @@ def digital(prs):
 
 
 def objetivo(prs):
-    s = new(prs, 5)
-    head(s, "El objetivo cabe en una frase.", "Caso")
-    box(s, 0.72, 1.5, 11.8, 0.7, [T(
-        "En diez meses, y sin pasar de USD 1 633 000, un agente en Banca Móvil y en la web que informa y simula con tres perfiles. El traspaso es el mes 11.",
+    s = new(prs, 7)
+    head(s, "El objetivo.", "Caso. Objetivo general")
+    box(s, 0.72, 1.48, 11.8, 1.05, [T(
+        "Poner en producción, en diez meses y sin pasar de USD 1 633 000, un agente en Banca Móvil y en la web que informa y simula sobre la posición vigente, con tres perfiles que el cliente concede y revoca. El traspaso es el mes 11, con cero operaciones del agente.",
         16, NAVY,
     )])
     rows = [
@@ -278,7 +319,7 @@ def objetivo(prs):
         ("Relevante", "El caso base da un VAN de USD 2,29 millones."),
         ("Temporal", "Tercer perfil en el mes 10. Traspaso en el mes 11."),
     ]
-    y = 2.4
+    y = 2.7
     for k, v in rows:
         rect(s, 0.72, y + 0.16, 0.08, 0.08, COPPER)
         box(s, 1.05, y, 2.3, 0.42, [T(k, 15, COPPER, True)], anchor="ctr")
@@ -287,7 +328,7 @@ def objetivo(prs):
 
 
 def limite(prs):
-    s = new(prs, 6)
+    s = new(prs, 8)
     head(s, "Informa y simula.", "Caso. El límite del agente")
     card(s, 0.72, 2.0, 3.7, 2.35, COPPER, None, [
         T("Sí", 22, WHITE, True, SERIF),
@@ -328,7 +369,7 @@ def card(slide, l, t, w, h, fill, line, lines):
 
 
 def norma(prs):
-    s = new(prs, 7)
+    s = new(prs, 9)
     head(s, "La norma cierra el diseño.", "Caso")
     items = [
         (0.72, 1.7, "SBS 3274-2017", "Transparencia y simulador del crédito."),
@@ -344,7 +385,7 @@ def norma(prs):
 
 
 def habilidades(prs):
-    s = new(prs, 8)
+    s = new(prs, 10)
     head(s, "Seis habilidades. Tres perfiles.", "Caso. El alcance")
     left = [
         ("Ver la posición", "no transfiere"),
@@ -376,7 +417,7 @@ def habilidades(prs):
 
 
 def alternativas(prs):
-    s = new(prs, 9)
+    s = new(prs, 11)
     head(s, "Se construye dentro del banco.", "Caso. La alternativa")
     cards = [
         (0.72, False, "A0", "Seguir como está", "USD 0", "No cierra la brecha."),
@@ -402,7 +443,7 @@ def bar_row(slide, y, label, value, length, fill, label_w=1.7):
 
 
 def inversion(prs):
-    s = new(prs, 10)
+    s = new(prs, 12)
     head(s, "USD 1 633 000, y de dónde sale.", "Caso. La inversión del año 0")
     # 1633 -> 9.4 in
     scale = 9.4 / 1633
@@ -439,7 +480,7 @@ def inversion(prs):
 
 
 def flujo(prs):
-    s = new(prs, 11)
+    s = new(prs, 13)
     head(s, "El caso pasa. La adopción lo tumba.", "Caso. Valor a cinco años. Tasa 12 %")
     kpis = [
         (0.72, "2,29", "VAN, millones de USD", COPPER),
@@ -477,7 +518,7 @@ def flujo(prs):
 
 
 def riesgos(prs):
-    s = new(prs, 12)
+    s = new(prs, 14)
     head(s, "Ocho riesgos. Dos reservan la contingencia.", "Caso. El acta")
     rows = [
         ("R01   Vista vencida", 15, COPPER, True),
@@ -504,7 +545,7 @@ def riesgos(prs):
 
 
 def semanas(prs):
-    s = new(prs, 13)
+    s = new(prs, 15)
     head(s, "Cuarenta y cuatro semanas.", "Línea base")
     rect(s, 0.95, 2.55, 11.4, 0.018, COPPER)
     hitos = [
@@ -536,7 +577,7 @@ def semanas(prs):
 
 
 def ruta(prs):
-    s = new(prs, 14)
+    s = new(prs, 16)
     head(s, "La ruta crítica no se negocia.", "Línea base. Holgura cero")
     xs = [1.15 + i * 1.22 for i in range(9)]
     codes = ["01", "02", "03", "07", "09", "10", "11", "15", "16"]
@@ -561,7 +602,7 @@ def ruta(prs):
 
 
 def piloto(prs):
-    s = new(prs, 15)
+    s = new(prs, 17)
     head(s, "El piloto no es el proyecto.", "Piloto de Consulta. Semanas 17 a 24")
     rect(s, 0.72, 1.6, 9.1, 0.48, NAVY)
     rect(s, 9.82, 1.6, 2.1, 0.48, COPPER)
@@ -602,7 +643,7 @@ def col(slide, x, y, title, body, accent=False, faded=False):
 
 
 def tableros(prs):
-    s = new(prs, 16)
+    s = new(prs, 18)
     head(s, "El lunes 17 hay dos tableros.", "Piloto y flujo")
     box(s, 0.72, 1.55, 3, 0.32, [T("Compromiso", 14, NAVY, True)])
     cols = [("Backlog", "HU-06\na HU-10", False), ("Por hacer", "HU-01\na HU-05", False),
@@ -625,7 +666,7 @@ def tableros(prs):
 
 
 def plazos(prs):
-    s = new(prs, 17)
+    s = new(prs, 19)
     head(s, "Diez días. Solo un ejemplo.", "Flujo")
     rect(s, 0.9, 2.35, 2.05, 0.7, PALE)
     rect(s, 2.95, 2.35, 8.2, 0.7, COPPER)
@@ -641,7 +682,7 @@ def plazos(prs):
 
 
 def valor(prs):
-    s = new(prs, 18)
+    s = new(prs, 20)
     head(s, "No se pagó lo que no se entregó.", "Control. Viernes de la semana 16")
     rows = [
         (1.7, 10.05, NAVY, "PV    875 808", WHITE),
@@ -664,7 +705,7 @@ def valor(prs):
 
 
 def relojes(prs):
-    s = new(prs, 19)
+    s = new(prs, 21)
     head(s, "El mismo viernes. Dos relojes.", "Control. Semana 16")
     rect(s, 0.72, 1.6, 5.7, 1.7, WHITE, LINE, 0.8, 0.06)
     rect(s, 6.7, 1.6, 5.9, 1.7, WHITE, COPPER, 1.15, 0.06)
@@ -691,7 +732,7 @@ def relojes(prs):
 
 
 def verificacion(prs):
-    s = new(prs, 20)
+    s = new(prs, 22)
     head(s, "Cada verificación tiene semana.", "Calidad")
     rect(s, 1.0, 2.45, 11.0, 0.015, LINE)
     points = [
@@ -715,7 +756,7 @@ def verificacion(prs):
 
 
 def compuerta(prs):
-    s = new(prs, 21)
+    s = new(prs, 23)
     head(s, "Un caso fallido bloquea la salida.", "Calidad")
     steps = [(0.9, "Pasarela"), (3.5, "Modelo"), (6.1, "Casos"), (8.7, "CISO")]
     for i, (x, name) in enumerate(steps):
@@ -740,7 +781,7 @@ def compuerta(prs):
 
 
 def firmas(prs):
-    s = new(prs, 22)
+    s = new(prs, 24)
     head(s, "Tres firmas. Tres semanas distintas.", "Cierre")
     rect(s, 1.5, 2.35, 9.6, 0.015, LINE)
     points = [
@@ -760,7 +801,7 @@ def firmas(prs):
 
 
 def traspaso(prs):
-    s = new(prs, 23)
+    s = new(prs, 25)
     head(s, "La semana 44 no abre otro presupuesto.", "Cierre. El traspaso")
     items = [
         (0.72, 1.6, "Banca Personas Digital", "El beneficio. No un presupuesto nuevo."),
@@ -781,7 +822,7 @@ def traspaso(prs):
 
 
 def lecturas(prs):
-    s = new(prs, 24)
+    s = new(prs, 26)
     head(s, "Tres lecturas que este informe cierra.", "Cierre")
     items = [
         ("01", "La semana 24 pide los casos de Consulta y 5 000 clientes. Los doce casos cierran en la semana 40."),

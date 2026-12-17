@@ -132,6 +132,43 @@
 \pie{El cierre es la semana~44. No abre otro presupuesto ni otra fecha.}
 \end{frame}
 
+% ----- problematica -----
+\begin{frame}{La problemática.}
+\framesubtitle{Caso. Lo que el cliente ya tiene, y lo que no}
+\vspace{0.2em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  k/.style={font=\scriptsize\bfseries, text=accent},
+  t/.style={anchor=west, font=\scriptsize, text=main, align=left, text width=10.2cm}]
+  \node[k] at (0,0.85) {01};
+  \node[t] at (0.7,0.85) {Ya tiene la aplicación, la banca por internet y Yape.};
+  \node[k] at (0,0.15) {02};
+  \node[t] at (0.7,0.15) {No tiene un agente propio, a cualquier hora, sobre su posición real y solo con lo que él autorizó.};
+  \node[k] at (0,-0.55) {03};
+  \node[t] at (0.7,-0.55) {Clara informa saldos y fechas. No simula ni proyecta.};
+  \node[k] at (0,-1.25) {04};
+  \node[t] at (0.7,-1.25) {Salvador orienta. El banco declara que no opera, no vende y no aprueba.};
+\end{tikzpicture}
+\pie{El 76\,\% describe la escala del banco. No son los usuarios de este agente.}
+\end{frame}
+
+% ----- problema -----
+\begin{frame}{El problema.}
+\framesubtitle{Caso}
+\vspace{0.15em}
+{\small\color{main} Los clientes digitales de Banca Personas no tienen un asistente que, con su consentimiento, les informe la posición vigente y les deje simular un crédito, un plan o una oferta antes de decidir.\par}
+\vspace{0.7em}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  k/.style={anchor=west, font=\scriptsize\bfseries, text=accent},
+  t/.style={anchor=west, font=\scriptsize, text=main, align=left, text width=9.4cm}]
+  \node[k] at (0,0.15) {Conversión};
+  \node[t] at (2.35,0.15) {La simulación no llega a convertirse en producto.};
+  \node[k] at (0,-0.55) {Endeudamiento};
+  \node[t] at (2.35,-0.55) {El cliente decide sin una proyección previa.};
+  \node[k] at (0,-1.25) {La vista};
+  \node[t] at (2.35,-1.25) {Si no está vigente, el agente no responde con el histórico ni completa el vacío.};
+\end{tikzpicture}
+\end{frame}
+
 % ----- caso: vacio -----
 \begin{frame}{El 76\,\% ya es digital.}
 \framesubtitle{Caso}
@@ -153,11 +190,11 @@
 \end{frame}
 
 % ----- objetivo -----
-\begin{frame}{El objetivo cabe en una frase.}
-\framesubtitle{Caso}
-\vspace{0.15em}
-{\small\color{main} En diez meses, y sin pasar de USD~1\,633\,000, un agente en Banca Móvil y en la web que informa y simula con tres perfiles. El traspaso es el mes~11.}
-\vspace{0.55em}
+\begin{frame}{El objetivo.}
+\framesubtitle{Caso. Objetivo general}
+\vspace{0.1em}
+{\small\color{main} Poner en producción, en diez meses y sin pasar de USD~1\,633\,000, un agente en Banca Móvil y en la web que informa y simula sobre la posición vigente, con tres perfiles que el cliente concede y revoca. El traspaso es el mes~11, con cero operaciones del agente.\par}
+\vspace{0.7em}
 
 \begin{tikzpicture}[x=1cm,y=1cm,
   k/.style={anchor=west, font=\scriptsize\bfseries, text=accent},
