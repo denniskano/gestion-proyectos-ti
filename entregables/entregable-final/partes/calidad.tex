@@ -26,31 +26,10 @@ Los 5\,000 clientes del piloto no son un criterio de esta tabla. Son la meta de 
 
 La tabla dice quién acepta. La figura siguiente dice en qué semana esa aceptación puede ocurrir. Nada de lo que sale en H3 se adelanta a la semana~20: esa semana solo pide abrir con la sesión que el cliente ya tiene.
 
-\begin{figure}[H]
-\centering
-\caption{Semana en que cierra cada verificación. Los 5\,000 clientes no son un punto de esta línea.}
-\label{fig:calendario}
-\begin{tikzpicture}[x=1cm,y=1cm]
-  \draw[bcp!35, line width=1.1pt] (0.5,0) -- (15.2,0);
-  \fill[cobre] (1.35,0) circle (2.1pt);
-  \fill[cobre] (4.7,0) circle (2.1pt);
-  \fill[bcp] (8.05,0) circle (2.4pt);
-  \fill[cobre] (11.4,0) circle (2.1pt);
-  \fill[bcp] (14.35,0) circle (2.4pt);
-  \node[anchor=south, font=\scriptsize\bfseries, text=bcp, align=center] at (1.35,0.25) {20};
-  \node[anchor=south, font=\scriptsize\bfseries, text=bcp, align=center] at (4.7,0.25) {23};
-  \node[anchor=south, font=\scriptsize\bfseries, text=bcp, align=center] at (8.05,0.25) {24 · H3};
-  \node[anchor=south, font=\scriptsize\bfseries, text=bcp, align=center] at (11.4,0.25) {32 · H4};
-  \node[anchor=south, font=\scriptsize\bfseries, text=bcp, align=center] at (14.35,0.25) {40 · H5};
-  \node[anchor=north, font=\scriptsize, text=tinta, align=center, text width=2.55cm] at (1.35,-0.28) {Sesión ya abierta\\[0.12em]\textcolor{cobre}{Canales}};
-  \node[anchor=north, font=\scriptsize, text=tinta, align=center, text width=2.55cm] at (4.7,-0.28) {Servicio en línea\\[0.12em]\textcolor{cobre}{Proveedor}};
-  \node[anchor=north, font=\scriptsize, text=tinta, align=center, text width=2.9cm] at (8.05,-0.28) {Cierre de Consulta\\[0.12em]\textcolor{cobre}{CISO, Conducta\\y Canales}};
-  \node[anchor=north, font=\scriptsize, text=tinta, align=center, text width=2.55cm] at (11.4,-0.28) {Texto de la simulación\\[0.12em]\textcolor{cobre}{Conducta}};
-  \node[anchor=north, font=\scriptsize, text=tinta, align=center, text width=2.55cm] at (14.35,-0.28) {Doce casos y dos canales\\[0.12em]\textcolor{cobre}{CISO y Canales}};
-\end{tikzpicture}
-\end{figure}
+El dibujo correspondiente está en el anexo~D.
 
-\subsection{Términos de referencia}
+
+\subsection{Términos de referencia (TDR)}
 
 El banco adquiere un servicio de inferencia. El modelo responde solo cuando la pasarela lo llama. No escribe en los sistemas de producto y no conversa con el cliente por fuera del banco.
 
@@ -87,28 +66,10 @@ Si una de las tres falla, el CISO no acepta el servicio y la historia que depend
 
 El pago sale del paquete de \usd{360\,000}. El director no compromete saldo por encima de lo que quede libre en ese paquete.
 
-\begin{figure}[H]
-\centering
-\caption{Compuerta del servicio. Un caso fallido o una exportación a entrenamiento impiden la firma.}
-\label{fig:compuerta}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  caja/.style={rectangle, rounded corners=1.5pt, draw=bcp, fill=bcp, text=white, font=\scriptsize, align=center, text width=2.7cm, minimum height=1.05cm},
-  paso/.style={font=\scriptsize,text=cobre}]
-  \node[caja] (p) at (1.55,0) {Pasarela\\del banco};
-  \node[caja] (m) at (5.15,0) {Modelo\\del proveedor};
-  \node[caja] (c) at (8.75,0) {Casos de\\comportamiento};
-  \node[caja] (d) at (12.35,0) {CISO};
-  \draw[cobre,line width=0.8pt] (p.east) -- (m.west);
-  \draw[cobre,line width=0.8pt] (m.east) -- (c.west);
-  \draw[cobre,line width=0.8pt] (c.east) -- (d.west);
-  \node[rectangle, rounded corners=1.5pt, draw=cobre, fill=suave, font=\scriptsize, align=center, text width=3.1cm, minimum height=0.85cm] (ok) at (10.3,-1.7) {Firma\\los tres criterios pasan};
-  \node[rectangle, rounded corners=1.5pt, draw=bcp, fill=white, font=\scriptsize, align=center, text width=3.1cm, minimum height=0.85cm] (no) at (14.15,-1.7) {Sin salida\\caso fallido o entrenamiento};
-  \draw[cobre,line width=0.7pt] (d.south) -- (ok.north);
-  \draw[bcp,line width=0.7pt] (d.south) ++(0.55,0) -- ++(0,-0.35) -| (no.north);
-\end{tikzpicture}
-\end{figure}
+El dibujo correspondiente está en el anexo~D.
 
-\subsection{Nivel de servicio}
+
+\subsection{Nivel de servicio propuesto (SLA)}
 
 Los cuatro indicadores son una propuesta del equipo para el contrato. No son un acuerdo ya firmado por el banco. Cada uno se mide, y cada uno tiene un umbral.
 
@@ -132,22 +93,5 @@ El 99,5\,\% y la hora de acuse son propuesta del equipo, no una cifra publicada 
 
 Si la disponibilidad del mes queda bajo el 99,5\,\%, el proveedor presenta la causa en cinco días hábiles y el CISO decide si el servicio sigue. Si aparece una exportación a entrenamiento, el servicio se suspende hasta que el registro del mes vuelva a cero. Si un caso falla, no hay salida, aunque la disponibilidad del mes esté dentro del umbral.
 
-\begin{figure}[H]
-\centering
-\caption{Consecuencia de cada incumplimiento. El 99,5\,\% no salva un caso fallido.}
-\label{fig:umbrales}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  hecho/.style={rectangle, rounded corners=1.5pt, draw=bcp, fill=white, font=\scriptsize, align=center, text width=3.7cm, minimum height=1.15cm},
-  sigue/.style={rectangle, rounded corners=1.5pt, draw=cobre, fill=suave, font=\scriptsize, align=center, text width=3.7cm, minimum height=1.15cm},
-  corta/.style={rectangle, rounded corners=1.5pt, draw=bcp, fill=bcp, text=white, font=\scriptsize, align=center, text width=3.7cm, minimum height=1.15cm}]
-  \node[hecho] (a) at (1.9,0) {Disponibilidad\\bajo 99,5\,\%};
-  \node[sigue] (a2) at (1.9,-1.85) {Causa en cinco días hábiles.\\El CISO decide.};
-  \node[hecho] (b) at (7.15,0) {Exportación\\a entrenamiento};
-  \node[corta] (b2) at (7.15,-1.85) {El servicio se suspende\\hasta volver a cero.};
-  \node[hecho] (c) at (12.4,0) {Caso fallido\\en la liberación};
-  \node[corta, fill=cobre, draw=cobre] (c2) at (12.4,-1.85) {No hay salida,\\aunque el mes cumpla.};
-  \draw[cobre, line width=0.7pt] (a.south) -- (a2.north);
-  \draw[bcp, line width=0.7pt] (b.south) -- (b2.north);
-  \draw[cobre, line width=0.7pt] (c.south) -- (c2.north);
-\end{tikzpicture}
-\end{figure}
+El dibujo correspondiente está en el anexo~D.
+

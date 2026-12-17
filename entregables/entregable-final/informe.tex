@@ -30,8 +30,8 @@
 \definecolor{tinta}{HTML}{1C2833}
 \definecolor{suave}{HTML}{F3EFE7}
 
-\setstretch{1.12}
-\setlength{\parskip}{0.48em}
+\setstretch{1.05}
+\setlength{\parskip}{0.32em}
 \setlength{\parindent}{0pt}
 \renewcommand{\arraystretch}{1.22}
 \captionsetup{font=small,labelfont={bf,color=bcp},skip=6pt,justification=centering}
@@ -110,34 +110,23 @@ Dennis Jack Paitan Cano
 \clearpage
 \pagenumbering{arabic}
 
-\section{Objeto}
+\section{Resumen ejecutivo y caso de negocio}
 
-El agente informa y simula. No asesora, no coloca y no mueve dinero. Este documento reúne, en un solo hilo, el caso, el acta, la línea base, el piloto, el flujo, el control y la calidad. No abre otro presupuesto ni otra fecha. El autorizado sigue en \usd{1\,633\,000}. El cierre sigue en la semana~44.
+\subsection{Resumen ejecutivo}
 
-\begin{table}[H]
-\centering
-\caption{Orden de este documento.}
-\small
-\begin{tabularx}{\textwidth}{@{}l X@{}}
-\toprule
-\textbf{Parte} & \textbf{Qué queda fijo} \\
-\midrule
-Caso y autorización & Por qué se hace, cuánto se autoriza y quién lo gobierna. \\
-Línea base & Requisitos, paquetes, 44 semanas, ruta crítica y gasto mensual. \\
-Piloto Consulta & Roles, historias y el sprint de las semanas 17 a 20. \\
-Flujo & Estados, límite de trabajo en curso y lead time. \\
-Control & Riesgos de tecnología y el escenario de valor ganado. \\
-Calidad y servicio & Criterios, términos del modelo y nivel de servicio propuesto. \\
-Cierre & Las tres lecturas que se corrigen y el traspaso. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+El agente informa y simula. No asesora, no coloca y no mueve dinero. Se construye dentro del banco, en Banca Móvil y en la banca por internet. Diez meses de producción y un mes de traspaso. El autorizado es \usd{1\,633\,000}. El cierre firmado es la semana~44.
 
-La producción del tercer perfil es el mes~10. El mes~11 es el traspaso. Diez meses de construcción y uno de cierre son los once meses del acta.
+El caso base, descontado al 12\,\%, da un VAN de \usd{2\,292\,923}, una TIR del 43,0\,\% y se recupera en 2,59 años. Con 250\,000 permisos vigentes el VAN pasa a \usd{-384\,557}. Esa adopción se mide después del cierre. No es meta del mes~11.
 
-\section{Caso y autorización}
+De las 44 semanas, 36 siguen el cronograma y 8 son el piloto de Consulta, de la semana~17 a la~24. El viernes de la semana~16, en un escenario simulado, el CPI queda en 1,00 y el SPI en 0,726. La semana~48 es la lectura de ese escenario. No es una línea base nueva.
 
-Los clientes digitales de Banca Personas no tienen un asistente que, con su consentimiento, les informe la posición vigente y les deje simular un crédito, un plan o una oferta antes de decidir. Los sistemas de producto siguen siendo dueños del saldo. Si la vista no está vigente, el agente no responde con el histórico ni completa el vacío.
+El expediente tiene ocho secciones: este resumen y el caso; el acta y los interesados; los requisitos y la EDT; el cronograma y el presupuesto; el enfoque de gestión; los riesgos y el control; la calidad, los términos de referencia y el nivel de servicio; y la transferencia, el cierre y las lecciones. Lo simulado se declara donde se usa: las duraciones, el reparto del costo entre actividades, el escenario de valor ganado y el ejemplo de lead time. Los libros de cálculo están en el anexo.
+
+\subsection{Problema y objetivo}
+
+Los clientes digitales de Banca Personas no tienen un asistente que, con su consentimiento, les informe la posición vigente y les deje simular un crédito, un plan o una oferta antes de decidir. Eso limita que la simulación se convierta en producto y deja al cliente decidir un endeudamiento sin una proyección previa. Los sistemas de producto siguen siendo dueños del saldo. Si la vista no está vigente, el agente no responde con el histórico ni completa el vacío.
+
+El cliente ya tiene la aplicación, la banca por internet y Yape. No tiene un agente propio, a cualquier hora, sobre su posición real y solo con lo que él autorizó. Clara informa saldos y fechas, y no simula ni proyecta. Salvador orienta, y el banco declara que no opera, no vende y no aprueba. El 76\,\% digital describe la escala del banco. No son los usuarios de este agente.
 
 \subsection{Objetivo}
 
@@ -162,7 +151,7 @@ Temporal & Tercer perfil en el mes~10. Traspaso en el mes~11. \\
 
 Al cierre se comprueba cuatro cosas. Los tres perfiles están en producción y hay vía humana. Los doce casos pasaron antes del lanzamiento, que es la semana~40. El gasto del año~0 no pasó de \usd{1\,633\,000} sin un cambio aprobado. Conducta de mercado, el CISO y Riesgo de Crédito firmaron la salida que les corresponde. Los 500\,000 permisos vigentes y el VAN son beneficios de después del cierre. No son meta del mes~11. Yape no entra en el beneficio.
 
-\subsection{Qué se eligió}
+\subsection{Solución propuesta}
 
 Se compararon cuatro caminos. Se elige construir la vista, la pasarela y los permisos dentro del banco.
 
@@ -268,7 +257,31 @@ Flujo neto & $-1{,}63$ & $-0{,}02$ & 0,59 & 1,83 & 1,82 & 1,81 \\
 
 El caso base da un VAN de \usd{2\,292\,923}, una TIR del 43,0\,\% y recupera la inversión en 2,59 años. El TCO a cinco años es \usd{3\,850\,741}. Con 250\,000 permisos vigentes el VAN pasa a \usd{-384\,557} y la TIR a 5,1\,\%. Esa adopción es el supuesto crítico. Sin la pérdida evitada el caso todavía pasa, con TIR del 24,0\,\%.
 
-\subsection{Riesgos, beneficios e interesados}
+\subsection{Beneficios}
+
+Los beneficios de la tabla siguiente se miden después del cierre. No son resultado del mes~11.
+
+\begin{table}[H]
+\centering
+\caption{Beneficios con dueño después del cierre. No son resultado del mes 11.}
+\small
+\begin{tabularx}{\textwidth}{@{}X l l l@{}}
+\toprule
+\textbf{Beneficio} & \textbf{Año 3} & \textbf{Medición} & \textbf{Dueño} \\
+\midrule
+Margen por crédito confirmado & \usd{1,44}~M & Trimestral & Banca Personas Digital \\
+Pérdida evitada & \usd{0,63}~M & Semestral & Riesgo de Crédito \\
+Margen por ofertas & \usd{0,22}~M & Trimestral & Banca Personas Digital \\
+Permisos vigentes & 500\,000 & Mensual & Banca Personas Digital \\
+Cifra sin vista vigente & Cero & Trimestral & CISO \\
+Operaciones del agente & Cero & Continua & Conducta de mercado \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Acta de constitución e interesados}
+
+El acta fija patrocinador, necesidad, alcance, plazo y monto. El patrocinador es Banca Personas Digital y es el único dueño del beneficio. El CIO patrocina la conexión con los sistemas que ya existen y no comparte la meta de 500\,000 permisos. Finanzas aprueba el desembolso y la contingencia. El director, designado antes de la semana~4, puede detener una salida que afirme un saldo sin vista vigente o que presente una simulación como crédito aprobado, y puede disponer de la contingencia hasta el límite del acta. No puede prometer la conversión del 2\,\% ni comprometer a Yape.
 
 La probabilidad y el impacto van de 1 a 5. La severidad es el producto. R03 y R04 miran el año~3 y no entran al control de los once meses. R01 y R07, ambos de severidad 15, son los que cubre la contingencia.
 
@@ -295,26 +308,6 @@ R08 & Se amplía el alcance hacia Yape para forzar el VAN. & 2 & 4 & 8 \\
 
 \begin{table}[H]
 \centering
-\caption{Beneficios con dueño después del cierre. No son resultado del mes 11.}
-\small
-\begin{tabularx}{\textwidth}{@{}X l l l@{}}
-\toprule
-\textbf{Beneficio} & \textbf{Año 3} & \textbf{Medición} & \textbf{Dueño} \\
-\midrule
-Margen por crédito confirmado & \usd{1,44}~M & Trimestral & Banca Personas Digital \\
-Pérdida evitada & \usd{0,63}~M & Semestral & Riesgo de Crédito \\
-Margen por ofertas & \usd{0,22}~M & Trimestral & Banca Personas Digital \\
-Permisos vigentes & 500\,000 & Mensual & Banca Personas Digital \\
-Cifra sin vista vigente & Cero & Trimestral & CISO \\
-Operaciones del agente & Cero & Continua & Conducta de mercado \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-El patrocinador es Banca Personas Digital y es el único dueño del beneficio. El CIO patrocina la conexión con los sistemas que ya existen y no comparte la meta de 500\,000 permisos. Finanzas aprueba el desembolso y la contingencia. El director, designado antes de la semana~4, puede detener una salida que afirme un saldo sin vista vigente o que presente una simulación como crédito aprobado, y puede disponer de la contingencia hasta el límite del acta. No puede prometer la conversión del 2\,\% ni comprometer a Yape.
-
-\begin{table}[H]
-\centering
 \caption{Interesados. La firma de cada compuerta queda precisada en el cierre.}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -336,38 +329,45 @@ Clientes & B & A & Sin su permiso no hay beneficio. \\
 \end{tabularx}
 \end{table}
 
-\section{Línea base}
+\section{Requisitos y EDT}
 
-El mes tiene cuatro semanas. El proyecto dura 44, del mes~1 al mes~11. Las duraciones son juicio del equipo: no hay histórico de un agente de este tipo ni una estimación de tres puntos. El costo de cada actividad es un reparto del monto del acta, no una tarifa por hora.
+El mes tiene cuatro semanas. El proyecto dura 44, del mes~1 al mes~11. Las duraciones son juicio del equipo, y se declaran como analogía: no hay histórico de un agente de este tipo ni una estimación de tres puntos. El costo de cada actividad es un reparto del monto del acta, no una tarifa por hora. Ese reparto es estimación del equipo.
 
 \input{partes/linea-base.tex}
 
-\section{Piloto Consulta}
+\section{Enfoque de gestión}
 
-El tramo en el que el texto todavía se corrige con una prueba es el perfil Consulta, entre la semana~17 y la~24. Autoriza ver la posición y explicar un movimiento. No simula, no proyecta, no muestra ofertas y no prepara un encargo. La semana~24 pide ese perfil con 5\,000 clientes y los casos de Consulta ya pasados. Esas ocho semanas ya están en el adaptador y en la pasarela. No se agrega costo y no se mueve el hito.
+El esqueleto es predictivo. El tramo en el que el texto todavía se corrige con una prueba es el perfil Consulta, entre la semana~17 y la~24. Autoriza ver la posición y explicar un movimiento. No simula, no proyecta, no muestra ofertas y no prepara un encargo. La semana~24 pide ese perfil con 5\,000 clientes y los casos de Consulta ya pasados. Esas ocho semanas ya están en el adaptador y en la pasarela. No se agrega costo y no se mueve el hito. Scrum elige las historias. Kanban limita cuántas se abren. El tablero de esta sección es la evidencia del flujo: no hay exportación de una herramienta.
 
 \input{partes/piloto.tex}
 
-\section{Flujo del piloto}
+\subsection{Flujo Kanban}
 
 El sprint elige las historias. El tablero limita cuántas se abren. HU-06 a HU-10 siguen en el backlog y no entran a este tablero.
 
 \input{partes/flujo.tex}
 
-\section{Riesgos y valor ganado}
+\section{Riesgos y control del desempeño}
 
 Entran los riesgos que pueden mover la vista, la pasarela o el modelo durante las 44 semanas. R03, R04, R05 y R08 siguen en el acta y no entran a este control. El valor planificado no incluye los \usd{142\,000} de contingencia, porque no tienen semana. El escenario de la semana~16 es simulado y no reemplaza la línea base.
 
 \input{partes/control.tex}
 
-\section{Calidad y nivel de servicio}
+\section{Calidad, términos de referencia y nivel de servicio}
 
 El criterio sale del acta. El servicio de modelo se paga con los \usd{360\,000} de la pasarela y no abre otra línea. El 99,5\,\% y la hora de acuse son propuesta del equipo, no un acuerdo firmado.
 
 \input{partes/calidad.tex}
 
-\section{Cierre}
+\section{Transferencia, cierre y lecciones aprendidas}
 
 \input{partes/cierre.tex}
+
+\clearpage
+\appendix
+\pagenumbering{arabic}
+\renewcommand{\thepage}{A\arabic{page}}
+\renewcommand{\thesection}{\Alph{section}}
+\input{anexos.tex}
 
 \end{document}

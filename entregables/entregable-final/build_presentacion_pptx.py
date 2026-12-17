@@ -117,7 +117,7 @@ def paper(slide):
     fill.fore_color.rgb = PAPER
 
 
-def footer(slide, n, total=27):
+def footer(slide, n, total=14):
     rect(slide, 0.72, 7.08, 11.9, 0.01, LINE)
     box(slide, 0.72, 7.14, 4.2, 0.28, [T("Banca Personas", 11, MUTED)])
     box(slide, 4.6, 7.14, 4.2, 0.28, [T("Agente financiero personal", 11, MUTED)], PP_ALIGN.CENTER)
@@ -151,31 +151,18 @@ def build():
     prs.core_properties.subject = "Universidad Nacional de Ucayali · Noviembre 2026"
 
     cover(prs)
-    tesis(prs)
-    partes(prs)
-    problematica(prs)
-    problema(prs)
-    digital(prs)
-    objetivo(prs)
-    limite(prs)
-    norma(prs)
-    habilidades(prs)
-    alternativas(prs)
-    inversion(prs)
-    flujo(prs)
-    riesgos(prs)
-    semanas(prs)
-    ruta(prs)
-    piloto(prs)
-    tableros(prs)
-    plazos(prs)
-    valor(prs)
-    relojes(prs)
-    verificacion(prs)
-    compuerta(prs)
-    firmas(prs)
-    traspaso(prs)
-    lecturas(prs)
+    s_problema(prs)
+    s_objetivo(prs)
+    s_limite(prs)
+    s_habilidades(prs)
+    s_viabilidad(prs)
+    s_acta(prs)
+    s_linea(prs)
+    s_enfoque(prs)
+    s_control(prs)
+    s_calidad(prs)
+    s_cierre(prs)
+    s_lecturas(prs)
     gracias(prs)
     prs.save(OUT)
 
@@ -853,6 +840,261 @@ def gracias(prs):
         T("Franco Stywar Antony Vargas Chino   ·   Albert Christian Hidalgo Sánchez", 14, NAVY),
         T("Sergio Perez Ruiz   ·   Carlos E. Ruiz Perez   ·   Dennis Jack Paitan Cano", 14, NAVY),
     ], PP_ALIGN.CENTER)
+
+
+def s_problema(prs):
+    s = new(prs, 2)
+    head(s, "Problema.", "Lo que ya existe, y lo que falta")
+    rows = [
+        ("01", "Ya tiene la aplicación, la banca por internet y Yape."),
+        ("02", "No tiene un agente propio, a cualquier hora, sobre su posición real y solo con lo que él autorizó."),
+        ("03", "Clara informa y no simula. Salvador orienta, y el banco declara que no opera, no vende y no aprueba."),
+    ]
+    y = 1.6
+    for num, text in rows:
+        box(s, 0.72, y, 0.7, 0.7, [T(num, 16, COPPER, True, SERIF)], anchor="ctr")
+        box(s, 1.6, y, 10.6, 0.7, [T(text, 16, NAVY)], anchor="ctr")
+        y += 0.85
+    box(s, 0.72, 4.3, 11.8, 1.0, [T(
+        "Los clientes digitales no tienen un asistente que, con su consentimiento, informe la posición vigente y deje simular un crédito, un plan o una oferta antes de decidir.",
+        16, NAVY,
+    )])
+    box(s, 0.72, 5.5, 11.8, 0.6, [T(
+        "Si la vista no está vigente, no hay cifra. El 76 % es la escala del banco, no los usuarios del agente.",
+        14, MUTED,
+    )])
+
+
+def s_objetivo(prs):
+    s = new(prs, 3)
+    head(s, "Objetivo.", "Diez meses de producción. Traspaso en el mes 11")
+    box(s, 0.72, 1.5, 11.8, 1.05, [T(
+        "Poner en producción, sin pasar de USD 1 633 000, un agente en Banca Móvil y en la web que informa y simula sobre la posición vigente, con tres perfiles que el cliente concede y revoca, y traspasarlo con cero operaciones del agente.",
+        16, NAVY,
+    )])
+    rows = [
+        ("Específico", "Seis habilidades. Dos canales. Tres perfiles."),
+        ("Medible", "Doce casos. Gasto dentro del autorizado. Cero operaciones."),
+        ("Alcanzable", "Usa la posición y la sesión que el banco ya tiene."),
+        ("Relevante", "El 76 % ya es digital. VAN de USD 2,29 millones."),
+        ("Temporal", "Tercer perfil en el mes 10. Traspaso en el mes 11."),
+    ]
+    y = 2.75
+    for k, v in rows:
+        rect(s, 0.72, y + 0.14, 0.08, 0.08, COPPER)
+        box(s, 1.05, y, 2.3, 0.45, [T(k, 15, COPPER, True)], anchor="ctr")
+        box(s, 3.5, y, 8.5, 0.45, [T(v, 15, NAVY)], anchor="ctr")
+        y += 0.62
+
+
+def s_limite(prs):
+    s = new(prs, 4)
+    head(s, "Informa y simula.", "El límite del agente")
+    box(s, 0.72, 1.55, 11.8, 0.7, [T("Sí.  Informa la posición vigente. Simula con el simulador del producto.", 18, NAVY)])
+    rows = [
+        ("No asesora.", "Ni recomienda valores."),
+        ("No coloca.", "Ni acepta una oferta."),
+        ("No mueve.", "El umbral de ejecución queda en cero."),
+    ]
+    y = 2.5
+    for k, v in rows:
+        box(s, 0.72, y, 2.6, 0.55, [T(k, 16, BURG, True)], anchor="ctr")
+        box(s, 3.4, y, 8.5, 0.55, [T(v, 16, NAVY)], anchor="ctr")
+        y += 0.7
+    box(s, 0.72, 4.9, 11.8, 0.6, [T(
+        "La persona confirma. El producto ejecuta. El agente no se llama asesor: no hay norma de asesoría automatizada.",
+        14, MUTED,
+    )])
+
+
+def s_habilidades(prs):
+    s = new(prs, 5)
+    head(s, "Seis habilidades. Tres perfiles.", "Cada una trae lo que no hace")
+    left = [
+        ("Ver la posición", "no transfiere"),
+        ("Explicar movimientos", "no abre disputa"),
+        ("Simular un crédito", "no desembolsa"),
+    ]
+    right = [
+        ("Proyectar un plan", "no aparta saldo"),
+        ("Mostrar ofertas", "no las acepta"),
+        ("Preparar un encargo", "no lo envía"),
+    ]
+    y = 1.55
+    for (a, b), (c, d) in zip(left, right):
+        box(s, 0.72, y, 3.4, 0.4, [T(a, 15, NAVY)], anchor="ctr")
+        box(s, 4.1, y, 2.2, 0.4, [T(b, 14, BURG)], anchor="ctr")
+        box(s, 6.5, y, 3.4, 0.4, [T(c, 15, NAVY)], anchor="ctr")
+        box(s, 9.9, y, 2.4, 0.4, [T(d, 14, BURG)], anchor="ctr")
+        y += 0.5
+    rect(s, 0.72, 3.3, 2.7, 0.48, NAVY)
+    rect(s, 3.42, 3.3, 3.9, 0.48, NAVY2)
+    rect(s, 7.32, 3.3, 4.9, 0.48, COPPER)
+    box(s, 0.72, 3.3, 2.7, 0.48, [T("Consulta", 14, WHITE, True)], PP_ALIGN.CENTER, "ctr")
+    box(s, 3.42, 3.3, 3.9, 0.48, [T("Planificación", 14, WHITE, True)], PP_ALIGN.CENTER, "ctr")
+    box(s, 7.32, 3.3, 4.9, 0.48, [T("Ofertas con confirmación", 14, WHITE, True)], PP_ALIGN.CENTER, "ctr")
+    box(s, 0.72, 4.1, 11.8, 0.6, [T(
+        "Cada perfil incluye al anterior. Yape no es un perfil: solo se financia un descubrimiento.",
+        15, MUTED,
+    )])
+
+
+def s_viabilidad(prs):
+    s = new(prs, 6)
+    head(s, "La inversión se justifica.", "Se construye dentro del banco")
+    kpis = [("2,29", "VAN, millones de USD", COPPER), ("43,0 %", "TIR, tasa 12 %", NAVY), ("2,59", "años para recuperar", NAVY)]
+    for i, (num, label, color) in enumerate(kpis):
+        x = 0.72 + i * 4.0
+        box(s, x, 1.6, 3.6, 0.55, [T(num, 32, color, True, SERIF)])
+        box(s, x, 2.2, 3.6, 0.3, [T(label, 13, MUTED)])
+    box(s, 0.72, 2.9, 11.8, 1.1, [T(
+        "A2 es construir: USD 1 633 000, diez meses, datos en el banco y vía humana. A0 no cierra la brecha. A1 no deja el permiso revocable. A3 duplica la norma.",
+        16, NAVY,
+    )])
+    box(s, 0.72, 4.3, 11.8, 0.8, [T(
+        "Con 250 000 permisos el VAN pasa a −384 557 y la TIR a 5,1 %. Sin la pérdida evitada la TIR sigue en 24,0 %.",
+        15, BURG,
+    )])
+
+
+def s_acta(prs):
+    s = new(prs, 7)
+    head(s, "Acta e interesados.", "Un patrocinador. Un director con límite")
+    box(s, 0.72, 1.5, 11.8, 0.9, [T(
+        "El patrocinador es Banca Personas Digital, único dueño del beneficio. El director puede frenar una salida y usar la contingencia. No promete el 2 % ni compromete a Yape.",
+        16, NAVY,
+    )])
+    rows = [
+        ("CIO", "Entrega la vista en la semana 16."),
+        ("Conducta", "Firma el texto. Cero operaciones del agente."),
+        ("CISO", "Traza, corte de la herramienta y casos."),
+        ("Riesgo", "Revisa la pérdida evitada. No firma lo que no sale."),
+    ]
+    y = 2.6
+    for k, v in rows:
+        box(s, 0.72, y, 2.2, 0.45, [T(k, 15, COPPER, True)], anchor="ctr")
+        box(s, 3.0, y, 9, 0.45, [T(v, 16, NAVY)], anchor="ctr")
+        y += 0.6
+    box(s, 0.72, 5.3, 11.8, 0.7, [T(
+        "R01 y R07, severidad 15, reservan los USD 142 000. R03 y R04 son del año 3 y no entran a los once meses.",
+        14, MUTED,
+    )])
+
+
+def s_linea(prs):
+    s = new(prs, 8)
+    head(s, "Alcance, plazo y costo.", "Cuarenta y cuatro semanas. Holgura cero en la ruta")
+    hitos = [("H0", "4"), ("H2", "16"), ("H3", "24"), ("H4", "32"), ("H5", "40"), ("H6", "44")]
+    rect(s, 0.9, 1.95, 10.6, 0.015, COPPER)
+    for i, (h, sem) in enumerate(hitos):
+        x = 0.9 + i * 2.1
+        oval(s, x, 1.96, 0.14, COPPER)
+        box(s, x - 0.5, 1.5, 1.0, 0.3, [T(h, 13, NAVY, True)], PP_ALIGN.CENTER)
+        box(s, x - 0.5, 2.1, 1.0, 0.3, [T(sem, 12, MUTED)], PP_ALIGN.CENTER)
+    box(s, 0.72, 2.7, 11.8, 0.9, [T(
+        "La ruta crítica es A01–A02–A03–A07–A09–A10–A11–A15–A16, con A04 unida a A03. A05 y A08 pueden demorarse 4 semanas. Yape, 24. El mes tiene cuatro semanas.",
+        15, NAVY,
+    )])
+    box(s, 0.72, 3.8, 11.8, 0.9, [T(
+        "CAPEX USD 1 420 000, contingencia USD 142 000, dirección USD 71 000. Autorizado USD 1 633 000. El trabajo con semana es USD 1 491 000: la contingencia no tiene semana.",
+        15, NAVY,
+    )])
+
+
+def s_enfoque(prs):
+    s = new(prs, 9)
+    head(s, "Enfoque de gestión.", "Predictivo en el esqueleto. Scrum y Kanban en Consulta")
+    rect(s, 0.72, 1.6, 9.1, 0.48, NAVY)
+    rect(s, 9.82, 1.6, 2.2, 0.48, COPPER)
+    box(s, 0.72, 1.6, 9.1, 0.48, [T("36 semanas de plan", 15, WHITE, True)], PP_ALIGN.CENTER, "ctr")
+    box(s, 9.82, 1.6, 2.2, 0.48, [T("8", 16, WHITE, True)], PP_ALIGN.CENTER, "ctr")
+    box(s, 0.72, 2.3, 11.8, 1.0, [T(
+        "Esas 8 son las semanas 17 a 24. El reparto es de semanas, no del presupuesto. El sprint de las semanas 17 a 20 busca un cliente de prueba. Los 5 000 clientes siguen en la semana 24.",
+        15, NAVY,
+    )])
+    box(s, 0.72, 3.4, 11.8, 1.1, [T(
+        "Franco lleva el producto. Albert, el sprint. Sergio, HU-01 y HU-03. Carlos, HU-02 y HU-04. Dennis, HU-05. En curso admite dos historias. En verificación, una. El tope es de la columna.",
+        15, NAVY,
+    )])
+    box(s, 0.72, 4.7, 11.8, 0.8, [T(
+        "Si la semana 16 no cerró, HU-03, HU-04 y HU-05 no entran. El tablero de este expediente es la evidencia del flujo.",
+        14, MUTED,
+    )])
+
+
+def s_control(prs):
+    s = new(prs, 10)
+    head(s, "Riesgos y control.", "Viernes de la semana 16. Escenario simulado")
+    kpis = [("1,00", "CPI", COPPER), ("0,726", "SPI", NAVY), ("1 491 000", "EAC", NAVY), ("48", "semana leída", BURG)]
+    for i, (num, label, color) in enumerate(kpis):
+        x = 0.72 + i * 3.05
+        box(s, x, 1.55, 2.8, 0.5, [T(num, 28, color, True, SERIF)])
+        box(s, x, 2.1, 2.8, 0.3, [T(label, 13, MUTED)])
+    box(s, 0.72, 2.7, 11.8, 1.3, [T(
+        "PV 875 808. EV y AC, 635 808: no se pagó la mitad no entregada, USD 240 000. El acta escala a las dos semanas de atraso, y ese viernes recién empiezan. Este control escala el mismo día, porque el SPI está bajo 0,80 y la severidad es 15.",
+        16, NAVY,
+    )])
+    box(s, 0.72, 4.2, 11.8, 0.8, [T(
+        "H2 se lee 16 a 20, y el cierre 44 a 48. Esa fecha no reemplaza la línea base. La contingencia no se usa para repetir la vista.",
+        15, MUTED,
+    )])
+
+
+def s_calidad(prs):
+    s = new(prs, 11)
+    head(s, "Calidad, TDR y SLA.", "Un caso fallido bloquea la salida")
+    steps = ["Pasarela", "Modelo", "Casos", "CISO"]
+    for i, name in enumerate(steps):
+        x = 0.72 + i * 3.0
+        box(s, x, 1.6, 2.4, 0.4, [T(name, 18, COPPER if name == "CISO" else NAVY, True, SERIF)])
+    nums = [("99,5 %", "propuesta", COPPER), ("Cero", "entrenamiento", NAVY), ("Cero", "casos fallidos", NAVY), ("1 hora", "propuesta", COPPER)]
+    for i, (num, label, color) in enumerate(nums):
+        x = 0.72 + i * 3.05
+        box(s, x, 2.4, 2.8, 0.5, [T(num, 26, color, True, SERIF)])
+        box(s, x, 2.95, 2.8, 0.3, [T(label, 13, MUTED)])
+    box(s, 0.72, 3.7, 11.8, 1.0, [T(
+        "Se paga con los USD 360 000 de la pasarela. El 99,5 % no salva un caso fallido. No es un acuerdo ya firmado.",
+        16, NAVY,
+    )])
+
+
+def s_cierre(prs):
+    s = new(prs, 12)
+    head(s, "Transferencia y cierre.", "La semana 44 no abre otro presupuesto")
+    rows = [
+        ("24", "Conducta firma Consulta. El CISO, los casos y la traza. Riesgo revisa y no firma."),
+        ("32", "Conducta firma cuota, plazo, TCEA y total."),
+        ("40", "Las tres firmas, los doce casos y la vía humana."),
+        ("44", "Traspaso. El equipo se libera. Yape queda en una decisión."),
+    ]
+    y = 1.6
+    for num, text in rows:
+        box(s, 0.72, y, 0.8, 0.6, [T(num, 18, COPPER, True, SERIF)], anchor="ctr")
+        box(s, 1.7, y, 10.5, 0.6, [T(text, 16, NAVY)], anchor="ctr")
+        y += 0.85
+    box(s, 0.72, 5.2, 11.8, 0.7, [T(
+        "El soporte sale del OPEX, USD 2 217 741 en cinco años. La contingencia no usada sigue sin asignar.",
+        14, MUTED,
+    )])
+
+
+def s_lecturas(prs):
+    s = new(prs, 13)
+    head(s, "Lo que este expediente sostiene.", "Tres lecturas")
+    rows = [
+        ("01", "La semana 24 pide los casos de Consulta y 5 000 clientes. Los doce casos cierran en la semana 40."),
+        ("02", "El compromiso del sprint y el pull del lunes 17 no son el mismo tablero. El tope de dos es de la columna."),
+        ("03", "Conducta firma Consulta en la semana 24 y la simulación en la 32. Las tres firmas cierran en la 40."),
+    ]
+    y = 1.7
+    for num, text in rows:
+        box(s, 0.72, y, 0.8, 0.8, [T(num, 20, COPPER, True, SERIF)], anchor="ctr")
+        box(s, 1.7, y, 10.5, 0.8, [T(text, 16, NAVY)], anchor="ctr")
+        y += 1.15
+    box(s, 0.72, 5.3, 11.8, 0.7, [T(
+        "La semana 48 es la lectura del escenario. La línea base sigue en la semana 44 y en USD 1 633 000.",
+        15, MUTED,
+    )])
 
 
 if __name__ == "__main__":
