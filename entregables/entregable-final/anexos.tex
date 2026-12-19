@@ -1,7 +1,36 @@
 \section{Red y diagrama de 44 semanas}
 \label{anx:red}
 
-La prosa de la ruta crítica está en el cuerpo. Aquí queda el dibujo.
+La prosa de la ruta crítica está en el cuerpo. Aquí quedan el cuadro de precedencias y el dibujo.
+
+\begin{table}[H]
+\centering
+\caption{Actividades, relaciones y holgura. En negrita, la ruta crítica.}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}l l X l r r r@{}}
+\toprule
+\textbf{Id} & \textbf{EDT} & \textbf{Actividad} & \textbf{Predecesora} & \textbf{Duración} & \textbf{Fin} & \textbf{Holgura} \\
+\midrule
+\textbf{A01} & 1.0 & Inicio y plan de dirección & --- & 4 & 4 & 0 \\
+\textbf{A02} & 1.0 & Arquitectura, amenazas y consentimiento & A01 & 4 & 8 & 0 \\
+\textbf{A03} & 1.1 & Vista de posición en prueba & A02 & 8 & 16 & 0 \\
+\textbf{A04} & 1.2 & Pasarela y consentimiento de Consulta & A02 & 8 & 16 & 0 \\
+A05 & 1.5 & Diseño de controles y de los doce casos & A02 & 6 & 14 & 4 \\
+A06 & 1.4 & Descubrimiento con Yape & A02 & 8 & 16 & 24 \\
+\textbf{A07} & 1.3 & Adaptador de Consulta & A03, A04 & 6 & 22 & 0 \\
+A08 & 1.6 & Habilitación del piloto & A05 & 4 & 18 & 4 \\
+\textbf{A09} & 1.5 & Pruebas y piloto de Consulta & A07, A08, A05 & 2 & 24 & 0 \\
+\textbf{A10} & 1.2 & Herramientas de Planificación & A09 & 4 & 28 & 0 \\
+\textbf{A11} & 1.3 & Adaptador de Planificación & A10 & 4 & 32 & 0 \\
+\textbf{A12} & 1.2 & Herramientas de Ofertas & A11 & 4 & 36 & 0 \\
+\textbf{A13} & 1.3 & Adaptador de Ofertas & A11 & 4 & 36 & 0 \\
+\textbf{A14} & 1.6 & Habilitación de la salida & A11 & 4 & 36 & 0 \\
+\textbf{A15} & 1.5 & Pruebas de producción y tres firmas & A12, A13, A14 & 4 & 40 & 0 \\
+\textbf{A16} & 1.0 & Cierre, traspaso y decisión sobre Yape & A15, A06 & 4 & 44 & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \begin{landscape}
 \thispagestyle{empty}
@@ -80,62 +109,6 @@ La prosa de la ruta crítica está en el cuerpo. Aquí queda el dibujo.
 \vfill
 \noindent\textcolor{tinta}{\footnotesize Banca Personas · BCP}\hfill\textcolor{tinta}{\footnotesize\thepage}
 \end{landscape}
-
-\begin{figure}[H]
-\centering
-\caption{Cronograma de 44 semanas. La barra cobre es ruta crítica. La barra azul tiene holgura, y la franja clara mide esa holgura.}
-\label{fig:gantt}
-\begin{tikzpicture}[x=0.242cm,y=0.46cm]
-  \foreach \x in {0,4,8,12,16,20,24,28,32,36,40,44}
-    \draw[black!15] (\x,0.35) -- (\x,16.7);
-  \foreach \m/\lab in {2/1,6/2,10/3,14/4,18/5,22/6,26/7,30/8,34/9,38/10,42/11}
-    \node[font=\scriptsize,text=bcp] at (\m,17.15) {\lab};
-  \node[anchor=east,font=\scriptsize,text=bcp] at (-0.45,17.15) {Mes};
-  % holgura
-  \fill[suave] (14,11.72) rectangle (18,12.28);
-  \fill[suave] (16,10.72) rectangle (40,11.28);
-  \fill[suave] (18,8.72) rectangle (22,9.28);
-  % ruta crítica
-  \fill[cobre] (0,15.72) rectangle (4,16.28);
-  \fill[cobre] (4,14.72) rectangle (8,15.28);
-  \fill[cobre] (8,13.72) rectangle (16,14.28);
-  \fill[cobre] (8,12.72) rectangle (16,13.28);
-  \fill[cobre] (16,9.72) rectangle (22,10.28);
-  \fill[cobre] (22,7.72) rectangle (24,8.28);
-  \fill[cobre] (24,6.72) rectangle (28,7.28);
-  \fill[cobre] (28,5.72) rectangle (32,6.28);
-  \fill[cobre] (32,4.72) rectangle (36,5.28);
-  \fill[cobre] (32,3.72) rectangle (36,4.28);
-  \fill[cobre] (32,2.72) rectangle (36,3.28);
-  \fill[cobre] (36,1.72) rectangle (40,2.28);
-  \fill[cobre] (40,0.72) rectangle (44,1.28);
-  % con holgura
-  \fill[bcp] (8,11.72) rectangle (14,12.28);
-  \fill[bcp] (8,10.72) rectangle (16,11.28);
-  \fill[bcp] (14,8.72) rectangle (18,9.28);
-  \node[anchor=east,font=\scriptsize] at (-0.4,16) {A01 Inicio};
-  \node[anchor=east,font=\scriptsize] at (-0.4,15) {A02 Arquitectura};
-  \node[anchor=east,font=\scriptsize] at (-0.4,14) {A03 Vista de posición};
-  \node[anchor=east,font=\scriptsize] at (-0.4,13) {A04 Pasarela Consulta};
-  \node[anchor=east,font=\scriptsize] at (-0.4,12) {A05 Diseño de pruebas};
-  \node[anchor=east,font=\scriptsize] at (-0.4,11) {A06 Descubrimiento Yape};
-  \node[anchor=east,font=\scriptsize] at (-0.4,10) {A07 Adaptador Consulta};
-  \node[anchor=east,font=\scriptsize] at (-0.4,9) {A08 Habilitación piloto};
-  \node[anchor=east,font=\scriptsize] at (-0.4,8) {A09 Piloto Consulta};
-  \node[anchor=east,font=\scriptsize] at (-0.4,7) {A10 Planificación};
-  \node[anchor=east,font=\scriptsize] at (-0.4,6) {A11 Adaptador Planificación};
-  \node[anchor=east,font=\scriptsize] at (-0.4,5) {A12 Ofertas};
-  \node[anchor=east,font=\scriptsize] at (-0.4,4) {A13 Adaptador Ofertas};
-  \node[anchor=east,font=\scriptsize] at (-0.4,3) {A14 Habilitación salida};
-  \node[anchor=east,font=\scriptsize] at (-0.4,2) {A15 Pruebas de producción};
-  \node[anchor=east,font=\scriptsize] at (-0.4,1) {A16 Cierre};
-  \foreach \x/\h in {4/H0,8/H1,16/H2,24/H3,32/H4,40/H5,44/H6}{
-    \node[diamond,fill=cobre,inner sep=1.15pt] at (\x,0.22) {};
-    \node[anchor=north,font=\scriptsize] at (\x,-0.02) {\h};
-  }
-\end{tikzpicture}
-\end{figure}
-
 
 \section{Costo por actividad y gasto mensual}
 \label{anx:costo}
@@ -256,34 +229,6 @@ Mes & 81\,456 & 91\,456 & 211\,456 & 61\,456 & 21\,456 & 1\,491\,000 \\
 
 \begin{table}[H]
 \centering
-\caption{Actividades, relaciones y holgura. En negrita, la ruta crítica.}
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{@{}l l X l r r r@{}}
-\toprule
-\textbf{Id} & \textbf{EDT} & \textbf{Actividad} & \textbf{Predecesora} & \textbf{Duración} & \textbf{Fin} & \textbf{Holgura} \\
-\midrule
-\textbf{A01} & 1.0 & Inicio y plan de dirección & --- & 4 & 4 & 0 \\
-\textbf{A02} & 1.0 & Arquitectura, amenazas y consentimiento & A01 & 4 & 8 & 0 \\
-\textbf{A03} & 1.1 & Vista de posición en prueba & A02 & 8 & 16 & 0 \\
-\textbf{A04} & 1.2 & Pasarela y consentimiento de Consulta & A02 & 8 & 16 & 0 \\
-A05 & 1.5 & Diseño de controles y de los doce casos & A02 & 6 & 14 & 4 \\
-A06 & 1.4 & Descubrimiento con Yape & A02 & 8 & 16 & 24 \\
-\textbf{A07} & 1.3 & Adaptador de Consulta & A03, A04 & 6 & 22 & 0 \\
-A08 & 1.6 & Habilitación del piloto & A05 & 4 & 18 & 4 \\
-\textbf{A09} & 1.5 & Pruebas y piloto de Consulta & A07, A08, A05 & 2 & 24 & 0 \\
-\textbf{A10} & 1.2 & Herramientas de Planificación & A09 & 4 & 28 & 0 \\
-\textbf{A11} & 1.3 & Adaptador de Planificación & A10 & 4 & 32 & 0 \\
-\textbf{A12} & 1.2 & Herramientas de Ofertas & A11 & 4 & 36 & 0 \\
-\textbf{A13} & 1.3 & Adaptador de Ofertas & A11 & 4 & 36 & 0 \\
-\textbf{A14} & 1.6 & Habilitación de la salida & A11 & 4 & 36 & 0 \\
-\textbf{A15} & 1.5 & Pruebas de producción y tres firmas & A12, A13, A14 & 4 & 40 & 0 \\
-\textbf{A16} & 1.0 & Cierre, traspaso y decisión sobre Yape & A15, A06 & 4 & 44 & 0 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\begin{table}[H]
-\centering
 \caption{Responsable de cada paquete. El costo ya está en el paquete y no se recalcula por persona.}
 \small
 \begin{tabularx}{\textwidth}{@{}l X X@{}}
@@ -379,86 +324,6 @@ Casos de simulación, de oferta, de encargo y de pedido de envío por Yape. & Se
 \end{tabularx}
 \end{table}
 
-\section{Valor ganado en gráfico}
-
-\begin{table}[H]
-\centering
-\caption{Escenario al fin de la semana 16, en USD. EV y AC de la vista están sombreados: son simulados. El PV es la línea base.}
-\small
-\begin{tabularx}{\textwidth}{@{}l r r r@{}}
-\toprule
-\textbf{Paquete} & \textbf{PV} & \textbf{EV} & \textbf{AC} \\
-\midrule
-1.0 Dirección & 40\,808 & 40\,808 & 40\,808 \\
-1.1 Vista de posición & 480\,000 & \cellcolor{suave}240\,000 & \cellcolor{suave}240\,000 \\
-1.2 Pasarela, tramo de Consulta & 200\,000 & 200\,000 & 200\,000 \\
-1.4 Descubrimiento Yape & 80\,000 & 80\,000 & 80\,000 \\
-1.5 Seguridad, tramo ya previsto & 60\,000 & 60\,000 & 60\,000 \\
-1.6 Habilitación, tramo ya previsto & 15\,000 & 15\,000 & 15\,000 \\
-\midrule
-Total & 875\,808 & 635\,808 & 635\,808 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-\label{anx:evm}
-
-PV es la línea base. EV y AC son el escenario simulado del viernes de la semana~16.
-
-\begin{figure}[H]
-\centering
-\caption{Valor a la semana 16, en miles de USD, sobre la escala del trabajo con semana. EV y AC son el escenario simulado.}
-\label{fig:eva}
-\begin{tikzpicture}[x=0.0092cm,y=0.9cm]
-  \foreach \v in {0,400,800,1200}
-    \draw[black!15] (\v,-0.15) -- (\v,3.35);
-  \draw[cobre,dashed,line width=0.7pt] (1491,-0.15) -- (1491,3.35);
-  \node[font=\scriptsize\bfseries,text=cobre,anchor=south] at (1491,3.4) {BAC};
-  \draw[bcp!55,dashed,line width=0.5pt] (876,-0.15) -- (876,3.35);
-  \foreach \v in {0,400,800,1200}
-    \node[font=\scriptsize,text=bcp,below] at (\v,-0.2) {\v};
-  \node[font=\scriptsize,text=cobre,below] at (1491,-0.2) {1\,491};
-  \fill[bcp] (0,2.72) rectangle (876,3.22);
-  \fill[cobre] (0,1.72) rectangle (636,2.22);
-  \fill[cobre!55] (0,0.72) rectangle (636,1.22);
-  \node[anchor=west,font=\scriptsize,text=white] at (12,2.97) {PV · 875\,808};
-  \node[anchor=west,font=\scriptsize,text=white] at (12,1.97) {EV · 635\,808};
-  \node[anchor=west,font=\scriptsize,text=tinta] at (12,0.97) {AC · 635\,808};
-\end{tikzpicture}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\caption{Curva acumulada, en miles de USD. PV es la línea base. EV y AC son el escenario y se cortan en la semana 16.}
-\label{fig:curvas}
-\begin{tikzpicture}[x=0.28cm,y=0.0042cm]
-  \foreach \w in {0,4,8,12,16,20,24,28,32,36,40,44}
-    \draw[black!12] (\w,0) -- (\w,1491);
-  \foreach \v in {0,400,800,1200,1491}
-    \draw[black!12] (0,\v) -- (44,\v);
-  \foreach \w in {0,8,16,24,32,40,44}
-    \node[font=\scriptsize,text=bcp,below] at (\w,-30) {\w};
-  \foreach \v in {0,400,800,1200}
-    \node[font=\scriptsize,text=bcp,anchor=east] at (-0.6,\v) {\v};
-  \node[font=\scriptsize,text=cobre,anchor=east] at (-0.6,1491) {1\,491};
-  \node[font=\scriptsize,text=bcp,below] at (22,-160) {Semana};
-  \draw[cobre,dashed,line width=0.6pt] (16,0) -- (16,1491);
-  \node[font=\scriptsize\bfseries,text=cobre,anchor=south west] at (16.4,1420) {Semana 16};
-  \draw[cobre,dashed,line width=0.6pt] (0,1491) -- (44,1491);
-  \draw[bcp,line width=1.1pt]
-    (0,0) -- (4,16) -- (8,38) -- (12,459) -- (16,876)
-    -- (20,966) -- (24,1024) -- (28,1105) -- (32,1197)
-    -- (36,1408) -- (40,1470) -- (44,1491);
-  \node[font=\scriptsize,text=bcp,anchor=west] at (44.4,1491) {PV};
-  \draw[cobre,line width=1.1pt]
-    (0,0) -- (4,16) -- (8,38) -- (12,459) -- (16,636);
-  \node[font=\scriptsize,text=cobre,anchor=west] at (16.4,700) {EV};
-  \draw[cobre!55,line width=1pt,dashed]
-    (0,0) -- (4,16) -- (8,38) -- (12,459) -- (16,636);
-  \node[font=\scriptsize,text=cobre!75!black,anchor=west] at (16.4,560) {AC};
-\end{tikzpicture}
-\end{figure}
-
-
 \section*{Libros de cálculo}
 \addcontentsline{toc}{section}{Libros de cálculo}
 \label{anx:libros}
@@ -472,10 +337,10 @@ Dos libros acompañan este expediente y no se pegan aquí.
 
 Las duraciones son juicio del equipo. El reparto del costo entre actividades es del equipo. El escenario de la semana~16 y el ejemplo de diez días de lead time son simulación. Cada uno está marcado en la sección que lo usa. No hay exportación de una herramienta de tablero: el tablero del enfoque es el dibujo de este expediente.
 
-\section{Figuras del enfoque, el control y la calidad}
+\section{Figuras de apoyo del enfoque, el control y la calidad}
 \label{anx:figuras}
 
-Los dibujos salen del cuerpo para dejar la decisión en las ocho secciones. Las cifras no cambian.
+Las figuras de decisión, el cronograma de 44 semanas, el tablero Kanban de la mañana de la semana~17, la curva del valor ganado y la matriz de riesgos, están integradas en el cuerpo. Aquí quedan los dibujos de apoyo: el tablero de Scrum, el ejemplo de plazos, el reparto del modelo, el plazo del escenario, el calendario de verificaciones, la compuerta del servicio y las consecuencias de cada incumplimiento. Las cifras no cambian.
 
 \begin{figure}[H]
 \centering
@@ -513,36 +378,7 @@ Los dibujos salen del cuerpo para dejar la decisión en las ocho secciones. Las 
 
 \begin{figure}[H]
 \centering
-\caption{Tablero Kanban al abrir la semana 17.}
-\label{fig:kanban}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  listo/.style={rectangle, rounded corners=1.2pt, draw=bcp!70, fill=white, text width=3.35cm, minimum height=1.15cm, align=center, inner sep=2pt, font=\scriptsize, text=tinta},
-  curso/.style={rectangle, rounded corners=1.2pt, draw=cobre, fill=suave, text width=3.35cm, minimum height=1.15cm, align=center, inner sep=2pt, font=\scriptsize, text=tinta}]
-  \draw[bcp!25, fill=bcp!4] (0,1.55) rectangle (3.9,6.55);
-  \draw[cobre!40, fill=cobre!7] (4.05,1.55) rectangle (7.95,6.55);
-  \draw[bcp!25, fill=bcp!4] (8.1,1.55) rectangle (12.0,6.55);
-  \draw[bcp!25, fill=bcp!4] (12.15,1.55) rectangle (16.05,6.55);
-  \fill[bcp] (0,6.55) rectangle (3.9,7.45);
-  \fill[cobre] (4.05,6.55) rectangle (7.95,7.45);
-  \fill[bcp] (8.1,6.55) rectangle (12.0,7.45);
-  \fill[bcp] (12.15,6.55) rectangle (16.05,7.45);
-  \node[text=white, align=center, font=\scriptsize] at (1.95,7.0) {\textbf{Listo}\\sin límite};
-  \node[text=white, align=center, font=\scriptsize] at (6.0,7.0) {\textbf{En curso}\\máximo 2};
-  \node[text=white, align=center, font=\scriptsize] at (10.05,7.0) {\textbf{En verificación}\\máximo 1};
-  \node[text=white, align=center, font=\scriptsize] at (14.1,7.0) {\textbf{Hecho}\\sin límite};
-  \node[listo] at (1.95,5.55) {{\bfseries HU-02}\\Conceder Consulta};
-  \node[listo] at (1.95,4.15) {{\bfseries HU-04}\\Dato no confirmado};
-  \node[listo] at (1.95,2.75) {{\bfseries HU-05}\\Herramienta vacía};
-  \node[curso] at (6.0,5.55) {{\bfseries\color{cobre} HU-01}\\Sesión en la app};
-  \node[curso] at (6.0,4.15) {{\bfseries\color{cobre} HU-03}\\Posición vigente};
-  \node[align=center, font=\scriptsize, text=tinta, text width=3.3cm] at (10.05,4.05) {Vacío. Cabe una historia cuando deja En curso.};
-  \node[align=center, font=\scriptsize, text=tinta, text width=3.3cm] at (14.1,4.05) {Vacío. Entra cuando el criterio se cumple.};
-\end{tikzpicture}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\caption{HU-02 en el ejemplo. En claro, la espera. En cobre, el cycle time. Las dos barras juntas son el lead time.}
+\caption{HU-03 en el ejemplo. En claro, la espera. En cobre, el cycle time. Las dos barras juntas son el lead time.}
 \label{fig:plazos}
 \begin{tikzpicture}[x=1.28cm,y=1cm]
   \fill[bcp!12] (0,0) rectangle (2,0.72);
@@ -581,50 +417,6 @@ Los dibujos salen del cuerpo para dejar la decisión en las ocho secciones. Las 
   \draw[bcp!80!black] (-0.87,-1.34) -- (-2.6,-2.1);
   \node[font=\scriptsize,align=center,text=tinta,anchor=east] at (-2.65,-2.1)
     {\textbf{\color{bcp}Predictivo · 82\,\%}\\36 semanas: cronograma,\\firmas y cierre};
-\end{tikzpicture}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\caption{Los cuatro riesgos de este control. La banda roja es severidad de 12 o más. R07, en cobre, abre el escenario.}
-\label{fig:matriz}
-\definecolor{sevBaja}{HTML}{DCEEDC}
-\definecolor{sevMedia}{HTML}{FFF2CC}
-\definecolor{sevAlta}{HTML}{F7CFCA}
-\begin{tikzpicture}[x=1.15cm,y=1.15cm]
-  \foreach \i in {1,...,5} \fill[sevBaja] (\i-0.5,0.5) rectangle (\i+0.5,1.5);
-  \foreach \i in {1,2} \fill[sevBaja] (\i-0.5,1.5) rectangle (\i+0.5,2.5);
-  \foreach \i in {3,4,5} \fill[sevMedia] (\i-0.5,1.5) rectangle (\i+0.5,2.5);
-  \fill[sevBaja] (0.5,2.5) rectangle (1.5,3.5);
-  \foreach \i in {2,3} \fill[sevMedia] (\i-0.5,2.5) rectangle (\i+0.5,3.5);
-  \foreach \i in {4,5} \fill[sevAlta] (\i-0.5,2.5) rectangle (\i+0.5,3.5);
-  \fill[sevBaja] (0.5,3.5) rectangle (1.5,4.5);
-  \fill[sevMedia] (1.5,3.5) rectangle (2.5,4.5);
-  \foreach \i in {3,4,5} \fill[sevAlta] (\i-0.5,3.5) rectangle (\i+0.5,4.5);
-  \fill[sevBaja] (0.5,4.5) rectangle (1.5,5.5);
-  \fill[sevMedia] (1.5,4.5) rectangle (2.5,5.5);
-  \foreach \i in {3,4,5} \fill[sevAlta] (\i-0.5,4.5) rectangle (\i+0.5,5.5);
-  \foreach \p in {1,...,5} {
-    \foreach \i in {1,...,5} {
-      \pgfmathtruncatemacro{\sev}{\p*\i}
-      \draw[white,line width=1pt] (\i-0.5,\p-0.5) rectangle (\i+0.5,\p+0.5);
-      \node[font=\scriptsize,text=tinta!55] at (\i+0.32,\p-0.32) {\sev};
-    }
-  }
-  \foreach \i in {1,...,5} \node[font=\scriptsize,text=bcp] at (\i,-0.05) {\i};
-  \foreach \p in {1,...,5} \node[font=\scriptsize,text=bcp] at (0.15,\p) {\p};
-  \node[font=\scriptsize\bfseries,text=bcp] at (3,-0.55) {Impacto};
-  \node[font=\scriptsize\bfseries,text=bcp,rotate=90] at (-0.45,3) {Probabilidad};
-  \node[circle,fill=bcp,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (5.18,2.78) {R01};
-  \node[circle,fill=bcp,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (5,2) {R02};
-  \node[circle,fill=bcp,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (3,3) {R06};
-  \node[circle,fill=cobre,text=white,inner sep=1.2pt,font=\scriptsize\bfseries] at (4.72,3.28) {R07};
-  \fill[sevBaja] (0.6,-1.25) rectangle (0.95,-0.95);
-  \node[anchor=west,font=\scriptsize,text=tinta] at (1.05,-1.1) {Baja, 1 a 5};
-  \fill[sevMedia] (3.15,-1.25) rectangle (3.5,-0.95);
-  \node[anchor=west,font=\scriptsize,text=tinta] at (3.6,-1.1) {Media, 6 a 11};
-  \fill[sevAlta] (5.7,-1.25) rectangle (6.05,-0.95);
-  \node[anchor=west,font=\scriptsize,text=tinta] at (6.15,-1.1) {Alta, 12 a 25};
 \end{tikzpicture}
 \end{figure}
 

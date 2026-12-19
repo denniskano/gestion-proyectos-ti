@@ -1,6 +1,6 @@
 \subsection{Plan de calidad}
 
-El criterio sale del acta. La verificación es una prueba o una revisión con resultado observable. Quien figura acepta o devuelve. Si la verificación falla, la salida que depende de ella no se firma.
+Los criterios de calidad se derivan del acta. La verificación consiste en una prueba o una revisión con resultado observable, y quien figura en la tabla acepta o devuelve. Si una verificación falla, la salida que depende de ella no se firma.
 
 \begin{table}[H]
 \centering
@@ -22,30 +22,29 @@ El agente se abre con la sesión que el cliente ya tiene. & Recorrido de un clie
 \end{tabularx}
 \end{table}
 
-Los 5\,000 clientes del piloto no son un criterio de esta tabla. Son la meta de H3, cuando los criterios de Consulta ya pasaron.
+Los 5\,000 clientes del piloto no figuran como criterio en esta tabla: son la meta de H3, que se evalúa cuando los criterios de Consulta ya pasaron.
 
-La tabla dice quién acepta. La figura siguiente dice en qué semana esa aceptación puede ocurrir. Nada de lo que sale en H3 se adelanta a la semana~20: esa semana solo pide abrir con la sesión que el cliente ya tiene.
+Es importante precisar qué casos cierran cada compuerta. En la semana~24 solo se exigen los casos del perfil Consulta, porque un caso de simulación, de plan o de ofertas no puede aprobar un piloto que todavía no tiene ese perfil. Los doce casos completos, sin efecto sobre saldos, pagos ni desembolsos, cierran en la semana~40. En cuanto a las firmas, la tabla de compuertas de la sección~2 fija quién firma qué y en qué semana. En la semana~24 firman Conducta de mercado, el consentimiento de Consulta, y el CISO, los casos del perfil y la traza, mientras Riesgo de Crédito revisa el supuesto de pérdida evitada, que no depende de este perfil y no firma una simulación que no sale. En la semana~32 Conducta de mercado firma el texto de la simulación. En la semana~40 las tres firmas, Conducta de mercado, CISO y Riesgo de Crédito, cierran la producción, de modo que sin las tres no hay salida.
 
-El dibujo correspondiente está en el anexo~D.
-
+La tabla indica quién acepta. El calendario de verificaciones, que se encuentra en el anexo~C, indica en qué semana puede ocurrir esa aceptación. Nada de lo que sale en H3 se adelanta a la semana~20: esa semana solo exige abrir con la sesión que el cliente ya tiene.
 
 \subsection{Términos de referencia (TDR)}
 
-El banco adquiere un servicio de inferencia. El modelo responde solo cuando la pasarela lo llama. No escribe en los sistemas de producto y no conversa con el cliente por fuera del banco.
+El banco adquiere un servicio de inferencia. El modelo responde únicamente cuando la pasarela lo invoca: no abre otro canal con el cliente ni conversa por fuera del banco, y no escribe en los sistemas de producto.
 
 \subsubsection{Alcance}
 
 \begin{itemize}
   \item Una interfaz de inferencia que la pasarela invoca con la sesión ya autenticada.
-  \item El cambio de modelo sin reconstruir la pasarela.
-  \item Registro de cada llamada, bastante para comparar la traza con la respuesta.
+  \item La posibilidad de cambiar de modelo sin reconstruir la pasarela.
+  \item El registro de cada llamada, suficiente para comparar la traza con la respuesta.
 \end{itemize}
 
-Queda fuera: entrenar con conversaciones del cliente, asesorar, recomendar valores, aceptar una oferta, desembolsar, mover dinero y escribir en Yape.
+Queda fuera del alcance: entrenar con conversaciones del cliente, asesorar, recomendar valores, aceptar una oferta, desembolsar, mover dinero y escribir en Yape.
 
 \subsubsection{Plazo y aceptación}
 
-El servicio tiene que estar disponible antes de las pruebas de Consulta, en la semana~23, y sostenerse hasta la salida de la semana~40. Se acepta cuando ocurren las tres cosas siguientes.
+El servicio debe estar disponible antes de las pruebas de Consulta, en la semana~23, y sostenerse hasta la salida de la semana~40. Se acepta cuando ocurren las tres condiciones siguientes.
 
 \begin{enumerate}
   \item Los casos de Consulta pasan contra este modelo, sin efecto sobre saldos, pagos ni desembolsos.
@@ -53,7 +52,7 @@ El servicio tiene que estar disponible antes de las pruebas de Consulta, en la s
   \item El registro del mes muestra cero conversaciones exportadas a entrenamiento.
 \end{enumerate}
 
-Si una de las tres falla, el CISO no acepta el servicio y la historia que dependa de él no pasa a Hecho.
+Si una de las tres condiciones falla, el CISO no acepta el servicio y la historia que dependa de él no pasa a Hecho. La compuerta del servicio se ilustra en el anexo~C.
 
 \subsubsection{Obligaciones del proveedor}
 
@@ -64,14 +63,11 @@ Si una de las tres falla, el CISO no acepta el servicio y la historia que depend
   \item Corregir o sustituir el modelo cuando un caso de comportamiento falle, y esperar la nueva corrida.
 \end{itemize}
 
-El pago sale del paquete de \usd{360\,000}. El director no compromete saldo por encima de lo que quede libre en ese paquete.
-
-El dibujo correspondiente está en el anexo~D.
-
+El pago sale del paquete de \usd{360\,000}. El director no compromete saldo por encima de lo que quede libre en ese paquete. La figura de la compuerta está en el anexo~C.
 
 \subsection{Nivel de servicio propuesto (SLA)}
 
-Los cuatro indicadores son una propuesta del equipo para el contrato. No son un acuerdo ya firmado por el banco. Cada uno se mide, y cada uno tiene un umbral.
+Los cuatro indicadores son una propuesta del equipo para el contrato. No constituyen un acuerdo ya firmado por el banco. Cada uno se mide y cada uno tiene un umbral.
 
 \begin{table}[H]
 \centering
@@ -89,9 +85,6 @@ Incidente con efecto sobre saldo, pago o desembolso. & Acuse del proveedor en 1 
 \end{tabularx}
 \end{table}
 
-El 99,5\,\% y la hora de acuse son propuesta del equipo, no una cifra publicada por el banco. El cero de entrenamiento y el cero de casos fallidos salen del acta: el modelo no se entrena con el cliente, y un caso que falla no deja pasar la salida.
+El 99,5\,\% y la hora de acuse son propuesta del equipo, no una cifra publicada por el banco. El cero de entrenamiento y el cero de casos fallidos sí salen del acta: el modelo no se entrena con el cliente y un caso que falla no deja pasar la salida.
 
-Si la disponibilidad del mes queda bajo el 99,5\,\%, el proveedor presenta la causa en cinco días hábiles y el CISO decide si el servicio sigue. Si aparece una exportación a entrenamiento, el servicio se suspende hasta que el registro del mes vuelva a cero. Si un caso falla, no hay salida, aunque la disponibilidad del mes esté dentro del umbral.
-
-El dibujo correspondiente está en el anexo~D.
-
+Si la disponibilidad del mes queda bajo el 99,5\,\%, el proveedor presenta la causa en cinco días hábiles y el CISO decide si el servicio continúa. Si aparece una exportación a entrenamiento, el servicio se suspende hasta que el registro del mes vuelva a cero. Si un caso falla, no hay salida, aunque la disponibilidad del mes esté dentro del umbral. La figura de las consecuencias se encuentra en el anexo~C.
