@@ -1,4 +1,14 @@
 .DS_Store
 
+# Artefactos de compilación LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+informe.pdf
+nul
+
 # Libros publicados. Viven en bibliografia/ y no se publican.
 bibliografia/
