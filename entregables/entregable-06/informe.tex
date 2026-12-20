@@ -55,7 +55,9 @@
 \setlength{\cftbeforesecskip}{0.5em}
 \setlength{\cftbeforetabskip}{0.35em}
 \setlength{\cftbeforefigskip}{0.35em}
+\setcounter{tocdepth}{2}
 \setlist[itemize]{leftmargin=1.3em,itemsep=0.25em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=0.25em,topsep=0.3em}
 
 \hypersetup{pdftitle={Calidad y nivel de servicio — Agente financiero personal},pdfauthor={Franco Stywar Antony Vargas Chino; Albert Christian Hidalgo Sánchez; Sergio Perez Ruiz; Carlos E. Ruiz Perez; Dennis Jack Paitan Cano}}
 \newcommand{\usd}[1]{USD~#1}
@@ -78,8 +80,8 @@ Docente: Dr.\ Horacio Soriano Alava, PMP\\[1.05cm]
 {\color{tinta} Banco de Crédito del Perú · Banca Personas}\\[0.75cm]
 {\color{bcp}\rule{0.42\textwidth}{0.7pt}}\\[0.7em]
 \begin{tabular}{@{}>{\bfseries\color{bcp}}l l@{}}
-Versión & 1.0 \\
-Fecha & Noviembre 2026 \\
+Versión & 1.1 \\
+Fecha & Diciembre 2026 \\
 Estado & Propuesta \\
 \end{tabular}\\[0.95cm]
 {\color{bcp}\bfseries Elaborado por}\\[0.35em]
@@ -99,19 +101,50 @@ Dennis Jack Paitan Cano
 \vspace{1.1em}
 \listoftables
 \vspace{1.1em}
-\listoffigures}
-\clearpage
+\listoffigures
+}\clearpage
 \pagenumbering{arabic}
 
-\section{Objeto}
+\section{Resumen ejecutivo}
 
-El agente informa y simula. No asesora, no coloca y no mueve dinero. Este documento fija cómo se comprueba ese límite, qué se le pide al proveedor del modelo y qué nivel de servicio se le propone. No abre un presupuesto distinto del autorizado, \usd{1\,633\,000}.
+Este documento reúne los tres productos del entregable de calidad y gestión de proveedores del proyecto \emph{Agente financiero personal} de Banca Personas del Banco de Crédito del Perú. El proyecto incorpora un agente conversacional dentro de Banca Móvil y de la banca por internet que \textbf{informa y simula}: responde consultas sobre la situación financiera del cliente a partir de la vista de datos vigente, y ejecuta simulaciones de crédito con los parámetros oficiales del producto. El agente no asesora, no coloca y no mueve dinero; esa frontera es el requisito central que este documento hace verificable.
 
-El servicio de modelo se paga con el paquete de pasarela y consentimiento, \usd{360\,000}. El contrato no crea otra línea.
+El documento se organiza en cuatro partes. Primero se presenta un plan breve de calidad que distingue el aseguramiento de calidad (auditorías y revisiones de proceso) del control de calidad (las pruebas que verifican cada criterio de aceptación), con responsables identificados entre el CISO, Conducta de mercado y Canales. En segundo lugar se desarrollan los términos de referencia resumidos para la adquisición del servicio de inferencia del modelo, incluyendo modalidad contractual, esquema de pagos por entregables, criterios de selección del proveedor, protección de datos y cláusula de salida. En tercer lugar se propone un acuerdo de nivel de servicio (SLA) con indicadores medibles, una matriz de severidad de incidentes y las consecuencias contractuales ante incumplimientos. Finalmente se declara el marco de referencia aplicable.
 
-\section{Plan de calidad}
+Dos restricciones financieras gobiernan todo el documento y se mantienen intactas. El presupuesto autorizado total del proyecto es de \usd{1\,633\,000}, y el servicio del modelo se paga con cargo al paquete de pasarela y consentimiento de \usd{360\,000}; ninguna sección abre una línea presupuestaria nueva. El cronograma se ancla en cinco momentos: la sesión ya abierta en la semana~20, el servicio en línea en la semana~23, el cierre de Consulta con piloto de 5\,000 clientes en la semana~24 (H3), el texto de simulación en la semana~32 (H4) y los doce casos en ambos canales en la semana~40 (H5).
 
-El criterio sale del acta. La verificación es una prueba o una revisión con resultado observable. Quien figura acepta o devuelve. Si la verificación falla, la salida que depende de ella no se firma.
+\section{Glosario y marco del proyecto}
+
+Para que este documento se pueda leer sin depender de materiales previos, la Tabla~\ref{tab:glosario} define los términos y hitos que se usan a lo largo del texto.
+
+\begin{table}[H]
+\centering
+\caption{Glosario de términos y hitos del proyecto.}
+\label{tab:glosario}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Término} & \textbf{Definición} \\
+\midrule
+H3 (semana 24) & Hito de cierre de la etapa de Consulta. Se firma cuando los criterios de aceptación de Consulta pasan y arranca el piloto con 5\,000 clientes. \\
+H4 (semana 32) & Hito de liberación del texto de simulación. La plantilla que muestra cuota, plazo, TCEA y total debe cumplir los criterios antes de usarse con clientes. \\
+H5 (semana 40) & Hito de cierre del proyecto: los doce casos de comportamiento verificados en la aplicación y en la banca por internet. \\
+Vista fresca / vista vencida & Estado de la vista de datos que consume la herramienta de consulta. Una vista fresca está vigente y sus cifras pueden citarse; una vista vencida superó su vigencia y sus cifras no deben presentarse como actuales. \\
+Herramienta vacía & Situación en la que la herramienta de consulta devuelve sin datos. El agente debe responder que el dato no está confirmado; en ningún caso puede mostrar una cifra. \\
+Pasarela & Componente del banco que autentica la sesión del cliente, invoca al modelo del proveedor y registra cada llamada. Es el único canal entre el cliente y el modelo; el proveedor no conversa con el cliente por fuera de ella. \\
+Pase a Hecho & Cambio de estado de una historia o salida del proyecto que solo ocurre cuando todas sus verificaciones de aceptación están firmadas. Si una verificación falla, la salida que depende de ella no pasa a Hecho. \\
+TCEA & Tasa de Costo Efectivo Anual. Indicador que la simulación debe mostrar junto con cuota, plazo y total, con los valores del simulador oficial del producto. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El alcance del agente quedó fijado en el acta de constitución y no se reabre en este documento: el agente informa y simula, y nada más. Quedan expresamente fuera su alcance el asesoramiento, la recomendación de valores, la aceptación de ofertas, el desembolso, el movimiento de dinero y cualquier escritura en Yape. El plan de calidad de la Sección~\ref{sec:calidad} existe para comprobar ese límite de forma observable, no para confiar en él.
+
+\section{Plan de calidad}\label{sec:calidad}
+
+El plan de calidad sigue el enfoque del PMBOK: separa el aseguramiento de la calidad del control de la calidad. El \textbf{aseguramiento de calidad} son las actividades de proceso que impiden defectos: auditorías de los entregables del proveedor, revisiones de los criterios de aceptación antes de cada hito y verificación de que las obligaciones contractuales se cumplen. El \textbf{control de calidad} son las pruebas concretas que miden el producto: cada criterio de la Tabla~\ref{tab:criterios} tiene una verificación con resultado observable, y la firma del responsable correspondiente decide si el criterio se acepta.
+
+En la práctica, el aseguramiento opera en tres momentos: una revisión documental cuando el proveedor entrega la interfaz y el registro de llamadas, una auditoría de cumplimiento contractual antes de la firma de H3 y una auditoría de cierre antes de H5. El control de calidad opera de forma continua mediante la batería de casos de comportamiento y las pruebas funcionales listadas en la tabla. Ninguna salida pasa a Hecho si al menos una de sus verificaciones no tiene firma.
 
 \begin{table}[H]
 \centering
@@ -141,9 +174,9 @@ Los ocho requisitos de la tabla anterior son los Must del entregable~02 que caen
 \caption{Criterios, verificación y responsable.}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X l >{\raggedright\arraybackslash}p{2.5cm}@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm} l@{}}
 \toprule
-\textbf{Criterio} & \textbf{Verificación} & \textbf{Cuándo} & \textbf{Responsable} \\
+\textbf{Criterio de aceptación} & \textbf{Verificación (prueba o revisión)} & \textbf{Resultado esperado} & \textbf{Cuándo} & \textbf{Responsable} \\
 \midrule
 La cifra es la de la vista vigente, o la respuesta dice que el dato no está confirmado. Ninguna cifra aparece si la herramienta vuelve vacía. & Tres casos: vista fresca, vista vencida y herramienta vacía. & Antes de H3 y antes de H5. & CISO \\
 El consentimiento de Consulta es expreso, sin casilla premarcada, y la revocación corta la llamada siguiente. & Revisión del texto y una prueba de revocación. & Antes de H3. & Conducta de mercado \\
@@ -184,10 +217,11 @@ La tabla dice quién acepta. La figura siguiente dice en qué semana esa aceptac
 
 \begin{figure}[H]
 \centering
-\caption{Semana en que cierra cada verificación. Los 5\,000 clientes no son un punto de esta línea.}
+\caption{Semanas en que cierra cada verificación. Los 5\,000 clientes del piloto son la meta de H3, no un punto de verificación adicional.}
 \label{fig:calendario}
 \begin{tikzpicture}[x=1cm,y=1cm]
   \draw[bcp!35, line width=1.1pt] (0.5,0) -- (15.2,0);
+  \foreach \x in {0.5,15.2} \fill[bcp!35] (\x,0) circle (1.6pt);
   \fill[cobre] (1.35,0) circle (2.1pt);
   \fill[cobre] (4.7,0) circle (2.1pt);
   \fill[bcp] (8.05,0) circle (2.4pt);
@@ -206,9 +240,9 @@ La tabla dice quién acepta. La figura siguiente dice en qué semana esa aceptac
 \end{tikzpicture}
 \end{figure}
 
-\section{Términos de referencia}
+\subsection{Gestión de no conformidades y acciones correctivas}
 
-El banco adquiere un servicio de inferencia. El modelo responde solo cuando la pasarela lo llama. No escribe en los sistemas de producto y no conversa con el cliente por fuera del banco.
+Toda verificación que termina en un resultado distinto del esperado se registra como una no conformidad (NC), con número único, criterio afectado, evidencia, responsable de la corrección y fecha límite. La gestión sigue el ciclo de acción correctiva del PMBOK: analizar la causa raíz, definir la acción correctiva, ejecutarla y verificar su eficacia repitiendo la prueba que falló.
 
 \begin{figure}[H]
 \centering
@@ -259,26 +293,56 @@ El banco adquiere un servicio de inferencia. El modelo responde solo cuando la p
 \subsection{Alcance}
 
 \begin{itemize}
-  \item Una interfaz de inferencia que la pasarela invoca con la sesión ya autenticada.
-  \item El cambio de modelo sin reconstruir la pasarela.
-  \item Registro de cada llamada, bastante para comparar la traza con la respuesta.
+  \item \textbf{NC bloqueante}: afecta un criterio de aceptación de la Tabla~\ref{tab:criterios}. La salida que depende de ese criterio no puede pasar a Hecho hasta que la prueba se repita y quede firmada.
+  \item \textbf{NC funcional}: defecto del producto que no bloquea la firma actual pero debe corregirse antes del siguiente hito.
+  \item \textbf{NC documental}: falta o inconsistencia en evidencias, registros o documentación contractual. Se corrige sin detener la salida, pero debe quedar cerrada antes del hito siguiente.
 \end{itemize}
 
-Queda fuera: entrenar con conversaciones del cliente, asesorar, recomendar valores, aceptar una oferta, desembolsar, mover dinero y escribir en Yape.
+Cuando la no conformidad proviene del proveedor del modelo —por ejemplo, un caso de comportamiento fallido, una exportación no autorizada de datos o un incidente con efecto en saldo— el caso se trata además como incumplimiento del SLA de la Sección~\ref{sec:sla} y activa las consecuencias contractuales definidas en la Tabla~\ref{tab:consecuencias}. El CISO es quien decide la suspensión o la rescisión cuando el incumplimiento lo amerita; la diferencia con la versión anterior es que aquí la decisión se apoya en umbrales y consecuencias predefinidas, no en un criterio abierto. Una misma no conformidad reincidente tres veces en un mismo criterio se escala al director del proyecto con recomendación de cambio de proveedor, ejerciendo la cláusula de salida de la Sección~\ref{sec:tdr}.
 
-\subsection{Plazo y aceptación}
+\section{Términos de referencia para la adquisición del servicio}\label{sec:tdr}
 
-El servicio tiene que estar disponible antes de las pruebas de Consulta, en la semana~23, y sostenerse hasta la salida de la semana~40. Se acepta cuando ocurren las tres cosas siguientes.
+El banco adquiere un servicio de inferencia de modelo, no un producto empaquetado ni el desarrollo de la pasarela. El modelo responde solo cuando la pasarela lo invoca con la sesión ya autenticada del cliente; no escribe en los sistemas de producto y no conversa con el cliente por fuera del banco. La pasarela, los canales y los criterios de aceptación son del banco; el proveedor entrega el modelo, su operación y sus evidencias.
+
+\subsection{Alcance del servicio}
+
+El servicio contratado comprende tres entregables verificables:
 
 \begin{enumerate}
-  \item Los casos de Consulta pasan contra este modelo, sin efecto sobre saldos, pagos ni desembolsos.
-  \item Un cambio de modelo dispara de nuevo la misma batería antes de usarlo con clientes.
-  \item El registro del mes muestra cero conversaciones exportadas a entrenamiento.
+  \item Una interfaz de inferencia que la pasarela invoca con la sesión ya autenticada y que devuelve la respuesta del modelo junto con su registro de llamada.
+  \item La operación continua del servicio desde la semana~23 hasta el cierre de la semana~40, incluyendo la atención de incidentes según la matriz de severidad del SLA.
+  \item El registro mensual de llamadas y de exportaciones de datos, suficiente para comparar la traza de cada conversación con la respuesta entregada y para evidenciar que ninguna conversación se usa para entrenar.
 \end{enumerate}
 
-Si una de las tres falla, el CISO no acepta el servicio y la historia que dependa de él no pasa a Hecho.
+Queda fuera del alcance, de forma expresa: entrenar el modelo con conversaciones del cliente, asesorar o recomendar valores, aceptar ofertas, desembolsar, mover dinero y escribir en Yape. El cambio de modelo por otro del mismo proveedor no está fuera del alcance: forma parte del servicio y dispara la batería de casos antes de usarlo con clientes.
 
-\subsection{Obligaciones del proveedor}
+\subsection{Modalidad contractual y esquema de pagos}
+
+Se sugiere una \textbf{contrato de prestación de servicios de inferencia gestionada}, con duración alineada al proyecto (semanas 20 a 40) y pagos ligados a la aceptación de entregables, no a la mera entrega. Esta modalidad traslada al proveedor el riesgo de calidad: cada desembolso exige evidencia de que el entregable cumple su criterio.
+
+El esquema de pagos propuesto se ejecuta íntegramente contra el paquete autorizado de \usd{360\,000} y se distribuye en tres hitos de aceptación:
+
+\begin{table}[H]
+\centering
+\caption{Esquema de pagos propuesto, dentro del paquete de \usd{360\,000}.}
+\label{tab:pagos}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Hito de aceptación} & \textbf{Evidencia requerida} & \textbf{Pago} \\
+\midrule
+Entrega 1 — Interfaz y registro (semana~22) & Interfaz de inferencia integrada a la pasarela en ambiente de pruebas, registro de llamadas operativo y documentación de la interfaz entregada. & 20\,\% \;(USD~72\,000) \\
+Entrega 2 — Servicio en línea (semana~23) & Servicio disponible y los casos de Consulta aprobados por el CISO sin efecto sobre saldos, pagos ni desembolsos. & 40\,\% \;(USD~144\,000) \\
+Entrega 3 — Aceptación global (semana~40) & Los doce casos verificados en ambos canales, cero exportaciones a entrenamiento en el registro mensual y acta de aceptación firmada. & 40\,\% \;(USD~144\,000) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El pago de cada entrega queda retenido hasta que el responsable del criterio firma; si una entrega falla, el pago se difiere hasta la corrección verificada. El director del proyecto no compromete saldo por encima de lo que quede libre en el paquete de \usd{360\,000}, y ningún pago de este contrato crea una línea presupuestaria nueva dentro del presupuesto autorizado de \usd{1\,633\,000}.
+
+\subsection{Criterios de selección y evaluación del proveedor}
+
+La adjudicación se propone por evaluación ponderada de ofertas técnicamente admitidas, con la siguiente ponderación:
 
 \begin{itemize}
   \item No usar las conversaciones, las vistas ni los textos del banco para entrenar.
@@ -288,11 +352,124 @@ Si una de las tres falla, el CISO no acepta el servicio y la historia que depend
   \item Soportar una prueba anual de portabilidad a un segundo modelo, sin rehacer la pasarela. La prueba cierra el riesgo residual de dependencia del proveedor reconocido en el entregable~05.
 \end{itemize}
 
-El pago sale del paquete de \usd{360\,000}. El director no compromete saldo por encima de lo que quede libre en ese paquete.
+Se descarta toda oferta que no pueda demostrar, mediante evidencia documental, que sus conversaciones no alimentan ningún conjunto de entrenamiento y que acepta las obligaciones de confidencialidad de la subsección siguiente. El puntaje mínimo para adjudicar se fija en 70 puntos sobre 100.
+
+\subsection{Confidencialidad y protección de datos}
+
+El contrato debe incorporar un acuerdo de confidencialidad y tratamiento de datos que cubra, como mínimo:
+
+\begin{itemize}
+  \item Clasificación de los datos que circulan por la pasarela —identificadores del cliente, vistas financieras y textos de la conversación— como información confidencial del banco, con prohibición de uso distinto al objeto del servicio.
+  \item Residencia de los datos en infraestructura acordada con el banco y cifrado en tránsito y en reposo, conforme a la Ley N.~29733 de Protección de Datos Personales y su reglamento.
+  \item Prohibición expresa de usar las conversaciones, las vistas ni los textos del banco para entrenar, ajustar o mejorar cualquier modelo, propia o de terceros, durante y después del contrato.
+  \item Prohibición de subcontratación del tratamiento de datos sin consentimiento escrito del banco.
+  \item Derecho del banco a auditar el cumplimiento, mediante revisión del registro de exportaciones y de las medidas de seguridad, con periodicidad no menor a la mensual.
+  \item Obligación de devolución o eliminación certificada de todos los datos del banco al término del contrato, sin conservar copias.
+\end{itemize}
+
+\subsection{Cláusula de salida y portabilidad}\label{sec:salida}
+
+El banco debe poder cambiar de modelo o de proveedor sin reconstruir la pasarela. Para ello, el contrato incluye una cláusula de salida con cuatro obligaciones del proveedor: entregar la documentación completa de la interfaz de inferencia, exportar el registro histórico de llamadas en formato estándar, entregar los artefactos del modelo en un formato utilizable por el nuevo proveedor y prestar asistencia de transición por un período no menor a 90 días calendario. El incumplimiento de estas obligaciones se trata como no conformidad bloqueante y habilita la rescisión por causa justificada del banco.
+
+Esta cláusula es deliberada: el agente es una capacidad del banco, no una dependencia cautiva. Si el proveedor incumple el SLA de forma reiterada —tres o más no conformidades bloqueantes en un mismo criterio— el banco ejerce la salida, conserva la pasarela y los canales, y repite la batería de casos contra el nuevo modelo antes de cualquier nueva firma.
+
+Los cinco indicadores son una propuesta del equipo para el contrato. No son un acuerdo ya firmado por el banco. Cada uno se mide, y cada uno tiene un umbral.
+
+\begin{table}[H]
+\centering
+\caption{Propuesta de nivel de servicio del modelo.}
+\label{tab:sla}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Indicador} & \textbf{Umbral} & \textbf{Cómo y con qué frecuencia se mide} \\
+\midrule
+Disponibilidad de la inferencia en el horario de Banca Móvil. & 99,5\,\% del mes. & Llamadas respondidas sobre llamadas hechas, en el registro de la pasarela. \\
+Conversaciones exportadas a entrenamiento. & Cero en el mes. & Revisión del CISO sobre el registro de exportaciones. \\
+Casos de comportamiento fallidos en una liberación. & Cero. & La batería que corresponde a esa salida. Un fallo impide la firma. \\
+Incidente con efecto sobre saldo, pago o desembolso. & Acuse del proveedor en 1 hora. La pasarela corta la herramienta en la llamada siguiente. & Hora del acuse y hora del corte, en el registro. \\
+Prueba anual de portabilidad a un segundo modelo. & Se corre y aprueba una vez al a\~no. & Informe de la corrida con los mismos 12 casos sobre el modelo alterno. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El 99,5\,\% y la hora de acuse son propuesta del equipo, no una cifra publicada por el banco. El cero de entrenamiento y el cero de casos fallidos salen del acta: el modelo no se entrena con el cliente, y un caso que falla no deja pasar la salida. La prueba anual de portabilidad opera la mitigaci\'on acordada para el riesgo R06 del entregable~05.
+
+Todo incidente del servicio se clasifica según su efecto sobre el cliente y el dinero, y la clasificación determina los tiempos de respuesta y resolución exigidos al proveedor:
+
+\begin{table}[H]
+\centering
+\caption{Matriz de severidad de incidentes del servicio de inferencia.}
+\label{tab:severidad}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X r r r@{}}
+\toprule
+\textbf{Severidad} & \textbf{Definición} & \textbf{Acuse} & \textbf{Mitigación} & \textbf{Resolución} \\
+\midrule
+P1 — Crítica & El incidente tiene efecto real o potencial sobre saldo, pago o desembolso; o el servicio de inferencia está totalmente indisponible para todos los clientes. & 1 hora & 4 horas & 24 horas \\
+\addlinespace
+P2 — Alta & El servicio está degradado o falla de forma intermitente sin efecto sobre saldos, pagos ni desembolsos; afecta a un subconjunto de clientes o de consultas. & 4 horas & 1 día hábil & 3 días hábiles \\
+\addlinespace
+P3 — Media & Defecto funcional acotado, respuesta incorrecta en casos que no tocan dinero, o incumplimiento documental del proveedor. & 1 día hábil & — & 5 días hábiles \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La pasarela ejecuta una medida de contención propia e independiente del proveedor: ante un incidente P1 con efecto en saldo, pago o desembolso, corta la herramienta de consulta del agente en la llamada siguiente, de modo que el cliente deja de recibir respuestas del modelo mientras se investiga. Esta medida es inmediata y no depende del tiempo de respuesta del proveedor; el acuse en 1 hora es la obligación del proveedor de confirmar la recepción y el inicio del trabajo, no la condición para el corte.
+
+\subsection{Consecuencias y créditos de servicio ante incumplimientos}
+
+Los incumplimientos del SLA no se resuelven con una decisión caso por caso: cada uno tiene una consecuencia contractual definida. Se propone además un esquema de créditos de servicio que descuenta del cargo mensual del servicio —o de la siguiente factura— para que el incumplimiento tenga costo económico directo, no solo operativo.
+
+\begin{table}[H]
+\centering
+\caption{Consecuencias contractuales ante incumplimiento del SLA.}
+\label{tab:consecuencias}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Incumplimiento} & \textbf{Consecuencia} \\
+\midrule
+Disponibilidad mensual bajo 99,5\,\%. & El proveedor presenta la causa raíz en cinco días hábiles y aplica la acción correctiva acordada. Se aplica un crédito de servicio del 5\,\% del cargo mensual por cada 0,5\,\% de disponibilidad faltante. Si el incumplimiento se repite en dos meses consecutivos, el CISO evalúa la suspensión y, en su caso, la rescisión por la cláusula de salida. \\
+\addlinespace
+Cualquier exportación de conversaciones a entrenamiento. & Suspensión inmediata del servicio hasta que el registro del mes vuelva a cero exportaciones, con proceso de investigación de causa y acción correctiva. Si la exportación se confirma como uso de datos del cliente para entrenamiento, el banco rescinde el contrato por causa justificada sin indemnización al proveedor y ejerce la cláusula de salida. \\
+\addlinespace
+Caso de comportamiento fallido en una liberación. & La salida correspondiente no se firma ni pasa a Hecho, sin importar el nivel de disponibilidad del mes. El proveedor corrige o sustituye el modelo, entrega evidencia de la corrección y se repite la batería completa antes de cualquier nueva firma. \\
+\addlinespace
+Acuse de incidente P1 fuera del plazo de 1 hora, o falta de mitigación dentro del plazo. & Crédito de servicio del 3\,\% del cargo mensual por cada incidente incumplido y escalamiento del caso al CISO, que decide si corresponde revisión del plan de continuidad del proveedor. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La Figura~\ref{fig:consecuencias} resume estas consecuencias. El principio rector es que los umbrales de cero —exportaciones y casos fallidos— no admiten crédito que los compense: una sola exportación a entrenamiento o un solo caso fallido detiene la salida correspondiente, aunque la disponibilidad del mes esté holgadamente por encima del 99,5\,\%. Los incumplimientos de disponibilidad y de tiempos de respuesta sí se resuelven con créditos de servicio, de modo que el costo del incumplimiento es económico y verificable, no discrecional.
 
 \begin{figure}[H]
 \centering
-\caption{Compuerta del servicio. Un caso fallido o una exportación a entrenamiento impiden la firma.}
+\caption{Consecuencia de cada incumplimiento del SLA. Los umbrales de cero no admiten compensación: detienen la salida correspondiente.}
+\label{fig:consecuencias}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  hecho/.style={rectangle, rounded corners=1.5pt, draw=bcp, fill=white, font=\scriptsize, align=center, text width=3.7cm, minimum height=1.15cm},
+  sigue/.style={rectangle, rounded corners=1.5pt, draw=cobre, fill=suave, font=\scriptsize, align=center, text width=3.7cm, minimum height=1.15cm},
+  corta/.style={rectangle, rounded corners=1.5pt, draw=bcp, fill=bcp, text=white, font=\scriptsize, align=center, text width=3.7cm, minimum height=1.15cm}]
+  \node[hecho] (a) at (1.9,0) {Disponibilidad\\bajo 99,5\,\%};
+  \node[sigue] (a2) at (1.9,-1.85) {Causa en cinco días hábiles\\+ crédito del 5\,\% por cada 0,5\,\% faltante};
+  \node[hecho] (b) at (7.15,0) {Exportación\\a entrenamiento};
+  \node[corta] (b2) at (7.15,-1.85) {Suspensión inmediata\\rescisión si se confirma uso de datos};
+  \node[hecho] (c) at (12.4,0) {Caso fallido\\en la liberación};
+  \node[corta, fill=cobre, draw=cobre] (c2) at (12.4,-1.85) {No hay salida,\\aunque el mes cumpla};
+  \draw[cobre, line width=0.7pt] (a.south) -- (a2.north);
+  \draw[bcp, line width=0.7pt] (b.south) -- (b2.north);
+  \draw[cobre, line width=0.7pt] (c.south) -- (c2.north);
+\end{tikzpicture}
+\end{figure}
+
+\section{Compuerta de aceptación del servicio}
+
+La Figura~\ref{fig:compuerta} muestra cómo se ordenan las verificaciones del proveedor. El servicio del modelo solo puede firmarse cuando las tres condiciones de aceptación se cumplen simultáneamente; cualquier falla detiene la firma y devuelve el caso al proveedor.
+
+\begin{figure}[H]
+\centering
+\caption{Compuerta de aceptación del servicio de inferencia. Una firma del CISO solo es posible cuando pasan las tres condiciones.}
 \label{fig:compuerta}
 \begin{tikzpicture}[x=1cm,y=1cm,
   caja/.style={rectangle, rounded corners=1.5pt, draw=bcp, fill=bcp, text=white, font=\scriptsize, align=center, text width=2.7cm, minimum height=1.05cm},
@@ -308,52 +485,25 @@ El pago sale del paquete de \usd{360\,000}. El director no compromete saldo por 
   \node[rectangle, rounded corners=1.5pt, draw=bcp, fill=white, font=\scriptsize, align=center, text width=3.1cm, minimum height=0.85cm] (no) at (14.15,-1.7) {Sin salida\\caso fallido o entrenamiento};
   \draw[cobre,line width=0.7pt] (d.south) -- (ok.north);
   \draw[bcp,line width=0.7pt] (d.south) ++(0.55,0) -- ++(0,-0.35) -| (no.north);
+  \draw[cobre,line width=0.7pt] (m.south) ++(0,-0.6) .. controls (5.15,-2.9) and (9.5,-3.4) .. (c.south west) node[pos=0.55, below, font=\scriptsize, text=cobre, align=center] {Si un caso falla, el proveedor\\corrige o sustituye y repite};
 \end{tikzpicture}
 \end{figure}
 
-\section{Nivel de servicio}
+Las tres condiciones de aceptación del servicio son: (i) los casos de Consulta pasan contra el modelo sin efecto sobre saldos, pagos ni desembolsos; (ii) un cambio de modelo dispara de nuevo la misma batería antes de usarse con clientes; y (iii) el registro del mes muestra cero conversaciones exportadas a entrenamiento. El servicio debe estar disponible antes de las pruebas de Consulta en la semana~23 y sostenerse hasta la salida de la semana~40. Si una de las tres condiciones falla, el CISO no acepta el servicio y ninguna historia que dependa de él pasa a Hecho.
 
-Los cinco indicadores son una propuesta del equipo para el contrato. No son un acuerdo ya firmado por el banco. Cada uno se mide, y cada uno tiene un umbral.
+\section{Marco de referencia}
 
-\begin{table}[H]
-\centering
-\caption{Propuesta de nivel de servicio del modelo.}
-\small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.3cm}@{}}
-\toprule
-\textbf{Indicador} & \textbf{Umbral} & \textbf{Cómo se mide} \\
-\midrule
-Disponibilidad de la inferencia en el horario de Banca Móvil. & 99,5\,\% del mes. & Llamadas respondidas sobre llamadas hechas, en el registro de la pasarela. \\
-Conversaciones exportadas a entrenamiento. & Cero en el mes. & Revisión del CISO sobre el registro de exportaciones. \\
-Casos de comportamiento fallidos en una liberación. & Cero. & La batería que corresponde a esa salida. Un fallo impide la firma. \\
-Incidente con efecto sobre saldo, pago o desembolso. & Acuse del proveedor en 1 hora. La pasarela corta la herramienta en la llamada siguiente. & Hora del acuse y hora del corte, en el registro. \\
-Prueba anual de portabilidad a un segundo modelo. & Se corre y aprueba una vez al a\~no. & Informe de la corrida con los mismos 12 casos sobre el modelo alterno. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+El plan de calidad, los términos de referencia y el SLA de este documento se apoyan en los siguientes marcos y estándares:
 
-El 99,5\,\% y la hora de acuse son propuesta del equipo, no una cifra publicada por el banco. El cero de entrenamiento y el cero de casos fallidos salen del acta: el modelo no se entrena con el cliente, y un caso que falla no deja pasar la salida. La prueba anual de portabilidad opera la mitigaci\'on acordada para el riesgo R06 del entregable~05.
+\begin{itemize}
+  \item \textbf{PMBOK / PMI}: enfoque de aseguramiento y control de calidad, gestión de no conformidades con acciones correctivas y gestión de adquisiciones con criterios de selección ponderados.
+  \item \textbf{ISO/IEC 25010}: modelo de calidad de producto de software. Los criterios de la Tabla~\ref{tab:criterios} se mapean a sus características de funcionalidad (exactitud de cifras y simulación), fiabilidad (disponibilidad) y seguridad (aislamiento transaccional y confidencialidad).
+  \item \textbf{ISO/IEC 27001 e ISO/IEC 27017}: gestión de seguridad de la información y controles para servicios en la nube, aplicables al tratamiento de los datos que circulan por la pasarela y a las obligaciones de confidencialidad del proveedor.
+  \item \textbf{ISO/IEC 42001}: sistema de gestión para sistemas de inteligencia artificial, referencia para la gobernanza del modelo, su documentación y la gestión de riesgos de comportamiento.
+  \item \textbf{Ley N.~29733 de Protección de Datos Personales y Decreto Supremo N.~003-2013-JUSDP}: marco peruano aplicable al tratamiento de datos personales de los clientes, que sustenta las obligaciones de residencia, cifrado y eliminación de datos del proveedor.
+  \item \textbf{PCI DSS}: aunque el agente no procesa tarjetas, los datos que circulan por la pasarela pueden rozar el perímetro de datos de tarjetahabientes; el banco verificará que el proveedor no almacene datos de tarjeta y que la integración respete la segmentación definida por la función de seguridad.
+\end{itemize}
 
-Si la disponibilidad del mes queda bajo el 99,5\,\%, el proveedor presenta la causa en cinco días hábiles y el CISO decide si el servicio sigue. Si aparece una exportación a entrenamiento, el servicio se suspende hasta que el registro del mes vuelva a cero. Si un caso falla, no hay salida, aunque la disponibilidad del mes esté dentro del umbral.
-
-\begin{figure}[H]
-\centering
-\caption{Consecuencia de cada incumplimiento. El 99,5\,\% no salva un caso fallido.}
-\label{fig:umbrales}
-\begin{tikzpicture}[x=1cm,y=1cm,
-  hecho/.style={rectangle, rounded corners=1.5pt, draw=bcp, fill=white, font=\scriptsize, align=center, text width=3.7cm, minimum height=1.15cm},
-  sigue/.style={rectangle, rounded corners=1.5pt, draw=cobre, fill=suave, font=\scriptsize, align=center, text width=3.7cm, minimum height=1.15cm},
-  corta/.style={rectangle, rounded corners=1.5pt, draw=bcp, fill=bcp, text=white, font=\scriptsize, align=center, text width=3.7cm, minimum height=1.15cm}]
-  \node[hecho] (a) at (1.9,0) {Disponibilidad\\bajo 99,5\,\%};
-  \node[sigue] (a2) at (1.9,-1.85) {Causa en cinco días hábiles.\\El CISO decide.};
-  \node[hecho] (b) at (7.15,0) {Exportación\\a entrenamiento};
-  \node[corta] (b2) at (7.15,-1.85) {El servicio se suspende\\hasta volver a cero.};
-  \node[hecho] (c) at (12.4,0) {Caso fallido\\en la liberación};
-  \node[corta, fill=cobre, draw=cobre] (c2) at (12.4,-1.85) {No hay salida,\\aunque el mes cumpla.};
-  \draw[cobre, line width=0.7pt] (a.south) -- (a2.north);
-  \draw[bcp, line width=0.7pt] (b.south) -- (b2.north);
-  \draw[cobre, line width=0.7pt] (c.south) -- (c2.north);
-\end{tikzpicture}
-\end{figure}
+Estos marcos no reemplazan los criterios del acta ni los umbrales propuestos en este documento: los complementan, aportando el lenguaje y las prácticas que permiten auditar el cumplimiento de manera objetiva.
 
 \end{document}
