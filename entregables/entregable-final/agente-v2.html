@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Agente financiero personal · versión 2</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #f4f0e8; }
+  .slide {
+    width: 13.333in; height: 7.5in; position: relative; overflow: hidden;
+    background: #f4f0e8; page-break-after: always;
+    font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #0b2545;
+  }
+  .bar { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: #0b2545; }
+  .bar:after { content: ""; position: absolute; right: 0; top: 0; width: 92px; height: 8px; background: #e07a2f; }
+  .logo { position: absolute; top: 22px; right: 28px; width: 46px; height: 46px; object-fit: contain; }
+  h1 { font-size: 32px; letter-spacing: -0.4px; padding: 28px 36px 0; font-weight: 750; }
+  .sub { padding: 4px 36px 0; color: #6d675e; font-size: 15px; }
+  .foot {
+    position: absolute; left: 36px; right: 36px; bottom: 16px;
+    display: flex; justify-content: space-between;
+    color: #8a847a; font-size: 11px; border-top: 1px solid #e2dbd0; padding-top: 8px;
+  }
+  .cards { display: flex; gap: 14px; padding: 22px 36px 0; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 16px 18px;
+    box-shadow: 0 1px 0 rgba(11,37,69,.04);
+    border-top: 3px solid #e07a2f;
+  }
+  .k { color: #c65d12; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+  .note {
+    margin: 16px 36px 0; background: #fff; border-left: 3px solid #e07a2f;
+    padding: 10px 14px; border-radius: 8px; font-size: 14px;
+  }
+  .cover { display: flex; height: 100%; }
+  .cover .left { width: 38%; background: #0b2545; display: flex; align-items: center; justify-content: center; }
+  .cover .left img { width: 210px; }
+  .cover .right { padding: 72px 56px; }
+  .cover h1 { padding: 0; font-size: 42px; line-height: 1.05; margin-top: 18px; }
+  .pill { display: inline-block; margin-top: 14px; background: #f3e2d2; color: #c65d12; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 700; }
+  .meta { display: flex; gap: 48px; margin-top: 36px; font-size: 14px; }
+  .meta b { display: block; color: #c65d12; font-size: 12px; margin-bottom: 4px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 22px 36px 0; }
+  .panel { background: #fff; border-radius: 16px; padding: 20px 22px; min-height: 280px; }
+  .panel h2 { font-size: 15px; color: #c65d12; margin-bottom: 14px; }
+  .chip { display: inline-block; background: #eef2f6; border-radius: 999px; padding: 6px 12px; margin: 0 6px 8px 0; font-weight: 650; }
+  .who { margin-top: 8px; font-size: 16px; }
+  .who span { color: #6d675e; }
+  .panel.falta { border-top: 3px solid #e07a2f; }
+  .panel.falta li { margin: 0 0 12px 18px; font-size: 16px; }
+  .five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 28px 36px 0; }
+  .five .card { min-height: 210px; }
+  .big { font-size: 28px; font-weight: 750; margin-top: 10px; line-height: 1.05; }
+  .muted { color: #6d675e; font-size: 13px; margin-top: 4px; }
+  .limit { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; padding: 28px 36px 0; }
+  .yes { background: #0b2545; color: #fff; border-radius: 16px; padding: 28px; min-height: 250px; }
+  .yes .tag { display: inline-block; background: #e07a2f; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; }
+  .yes p { font-size: 26px; font-weight: 700; margin-top: 18px; line-height: 1.25; }
+  .no { background: #fff; border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; font-size: 18px; }
+  .no b { color: #0b2545; }
+  .no em { font-style: normal; color: #8a847a; font-size: 14px; margin-left: 6px; }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 22px 36px 0; }
+  .skills .card { min-height: 92px; }
+  .skills b { display: block; font-size: 16px; }
+  .skills span { color: #6d675e; font-size: 13px; }
+  .profiles { display: flex; margin: 16px 36px 0; border-radius: 10px; overflow: hidden; }
+  .profiles div { flex: 1; text-align: center; color: #fff; padding: 10px; font-weight: 700; font-size: 14px; }
+  .demo { display: grid; grid-template-columns: 280px 1fr; gap: 22px; padding: 14px 36px 0; align-items: start; }
+  .phone {
+    width: 250px; height: 455px; margin: 0 auto; background: #fff; border: 8px solid #0b2545;
+    border-radius: 28px; overflow: hidden; position: relative;
+  }
+  .phone .top { background: #0b2545; color: #fff; padding: 10px 12px 8px; font-size: 12px; }
+  .phone .top small { display: block; color: #d5deea; font-size: 10px; }
+  .chat { padding: 8px; background: #f7f5f1; height: 360px; }
+  .bu { background: #0b2545; color: #fff; border-radius: 10px 10px 2px 10px; padding: 6px 8px; font-size: 11px; margin: 6px 0 6px 36px; }
+  .ba { background: #fff; border: 1px solid #e2dbd0; border-radius: 10px 10px 10px 2px; padding: 6px 8px; font-size: 11px; margin: 6px 36px 6px 0; }
+  .pos { background: #eef3f8; border-radius: 8px; padding: 7px 8px; font-size: 11px; margin: 6px 0; }
+  .pos b { display: block; }
+  .vig { color: #1f7a4d; font-size: 10px; font-weight: 700; }
+  .web {
+    background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2dbd0; min-height: 455px;
+  }
+  .chrome { background: #eef1f4; padding: 8px 12px; display: flex; gap: 6px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #c5cbd4; }
+  .url { flex: 1; background: #fff; border-radius: 6px; padding: 4px 10px; font-size: 12px; color: #5e6a78; }
+  .webbody { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; }
+  .sim { background: #f7f5f1; border-radius: 10px; padding: 12px; }
+  .sim h3 { font-size: 14px; margin-bottom: 8px; }
+  .row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px solid #e6e0d6; }
+  .warn { margin-top: 10px; background: #f8efe6; color: #7a3e12; border-radius: 8px; padding: 8px; font-size: 12px; }
+  .btn { margin-top: 10px; background: #0b2545; color: #fff; border-radius: 8px; padding: 8px; text-align: center; font-size: 12px; font-weight: 700; }
+  .kpis { display: flex; gap: 12px; padding: 18px 36px 0; }
+  .kpis .card { flex: 1; }
+  .kpis .big { color: #c65d12; font-size: 34px; }
+  .bars { display: flex; align-items: flex-end; gap: 28px; height: 210px; padding: 8px 48px 0; }
+  .bars .col { flex: 1; text-align: center; font-size: 12px; color: #5e6a78; }
+  .bars .v { font-weight: 700; color: #0b2545; margin-bottom: 4px; }
+  .bars .b { margin: 0 auto; width: 42px; background: #0b2545; border-radius: 4px 4px 0 0; }
+  .bars .b.neg { background: #c65d12; }
+  .six { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 18px 36px 0; }
+  .six .card { min-height: 78px; border-top: 0; }
+  .risks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px 36px 0; }
+  .risks .card { display: flex; gap: 14px; align-items: center; }
+  .sev { font-size: 42px; font-weight: 750; color: #c65d12; line-height: 1; }
+  .line { position: relative; margin: 28px 56px 0; height: 54px; }
+  .line:before { content: ""; position: absolute; left: 0; right: 0; top: 28px; height: 2px; background: #d9d1c5; }
+  .hit { position: absolute; top: 0; text-align: center; width: 70px; margin-left: -35px; font-size: 12px; }
+  .hit i { display: block; width: 10px; height: 10px; background: #c65d12; border-radius: 50%; margin: 22px auto 0; }
+  .path { display: flex; align-items: center; gap: 6px; padding: 8px 36px 0; }
+  .node { width: 36px; height: 36px; border-radius: 50%; background: #0b2545; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .arr { color: #c65d12; font-weight: 700; }
+  .money { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px 36px 0; }
+  .money .card { border-top: 0; }
+  .money .big { font-size: 18px; color: #c65d12; }
+  .split { display: flex; margin: 16px 36px 0; height: 36px; border-radius: 8px; overflow: hidden; color: #fff; font-size: 13px; font-weight: 700; }
+  .split .a { width: 82%; background: #5c6b7a; display: flex; align-items: center; justify-content: center; }
+  .split .b { width: 18%; background: #e07a2f; display: flex; align-items: center; justify-content: center; }
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 12px 36px 0; }
+  .col { background: #eef1f4; border-radius: 12px; padding: 10px; min-height: 150px; }
+  .col h3 { font-size: 13px; }
+  .col small { color: #6d675e; }
+  .story { background: #fff; border-radius: 8px; padding: 8px; margin-top: 8px; font-size: 13px; border-left: 3px solid #e07a2f; }
+  .people { display: flex; gap: 8px; padding: 10px 36px 0; }
+  .people span { background: #0b2545; color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 11px; }
+  .evm { display: grid; grid-template-columns: 1fr 180px; gap: 16px; padding: 12px 36px 0; }
+  .weeks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 18px 36px 0; }
+  .weeks .card { text-align: center; }
+  .weeks .big { color: #c65d12; }
+  .sla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 12px 36px 0; }
+  .tagp { display: inline-block; background: #f3e2d2; color: #c65d12; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .taga { display: inline-block; background: #0b2545; color: #fff; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .close { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 18px 36px 0; }
+  .close .big { color: #c65d12; font-size: 28px; }
+  .thanks {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 92px; background: #0b2545; color: #fff;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 36px;
+  }
+  .thanks strong { color: #e07a2f; font-size: 28px; }
+  .annex .foot, .close-slide .foot { display: none; }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div class="cover">
+    <div class="left"><img src="../images/logo-unu.png" alt="UNU"></div>
+    <div class="right">
+      <div style="width:42px;height:3px;background:#e07a2f"></div>
+      <p style="margin-top:16px;font-weight:700">Universidad Nacional de Ucayali</p>
+      <p style="color:#6d675e;font-size:14px">Escuela de Posgrado<br>Maestría en Ingeniería de Sistemas, mención en Gestión de Tecnologías de la Información</p>
+      <h1>Agente financiero<br>personal</h1>
+      <p style="color:#6d675e;margin-top:8px">Banca Móvil y banca por internet</p>
+      <div class="pill">Banca Personas</div>
+      <div class="meta">
+        <div><b>Docente</b>Dr. Horacio Soriano Alava, PMP<br><b style="margin-top:12px">Fecha</b>Noviembre 2026</div>
+        <div><b>Equipo</b>Franco Stywar Antony Vargas Chino<br>Albert Christian Hidalgo Sánchez<br>Sergio Perez Ruiz<br>Carlos E. Ruiz Perez<br>Dennis Jack Paitan Cano</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>Problema.</h1>
+  <p class="sub">Lo que ya existe, y lo que falta</p>
+  <div class="two">
+    <div class="panel">
+      <h2>Ya tiene</h2>
+      <div><span class="chip">Aplicación</span><span class="chip">Banca por internet</span><span class="chip">Yape</span></div>
+      <p class="who"><b>Clara</b> <span>informa</span></p>
+      <p class="who"><b>Salvador</b> <span>orienta</span></p>
+    </div>
+    <div class="panel falta">
+      <h2>Falta</h2>
+      <ul>
+        <li>La posición vigente.</li>
+        <li>Simular un crédito, un plan o una oferta antes de decidir.</li>
+        <li>El permiso que el cliente concede y revoca.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">76 % es la escala del banco. Si la vista no está vigente, no hay cifra.</div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>2 / 14</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>Objetivo.</h1>
+  <p class="sub">Mes 10 en producción. Mes 11, el traspaso. Cero operaciones del agente</p>
+  <div class="five">
+    <div class="card"><div class="k">Específico</div><div class="big">6</div><div class="muted">habilidades</div><div class="big">2</div><div class="muted">canales</div></div>
+    <div class="card"><div class="k">Medible</div><div class="big">12</div><div class="muted">casos</div><div class="big">0</div><div class="muted">operaciones</div></div>
+    <div class="card"><div class="k">Alcanzable</div><div class="big" style="font-size:20px;margin-top:28px">Posición y sesión que ya tiene el banco</div></div>
+    <div class="card"><div class="k">Relevante</div><div class="big">76 %</div><div class="muted">digital</div><div class="big">2,29</div><div class="muted">VAN</div></div>
+    <div class="card"><div class="k">Temporal</div><div class="big" style="font-size:22px">Mes 10</div><div class="muted">en producción</div><div class="big" style="font-size:22px">Mes 11</div><div class="muted">traspaso</div></div>
+  </div>
+  <div class="note">Cero operaciones son las del agente: la persona confirma y el producto ejecuta.</div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>3 / 14</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>Informa y simula.</h1>
+  <p class="sub">El límite del agente</p>
+  <div class="limit">
+    <div class="yes"><span class="tag">Sí</span><p>Informa la posición.<br>Simula con el producto.</p></div>
+    <div>
+      <div class="no"><b>No</b> asesora ni recomienda</div>
+      <div class="no"><b>No</b> coloca ni acepta</div>
+      <div class="no"><b>No</b> mueve <em>umbral en cero</em></div>
+    </div>
+  </div>
+  <div class="note">La persona confirma. El producto ejecuta.</div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>4 / 14</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>Seis habilidades. Tres perfiles.</h1>
+  <p class="sub">Cada una trae lo que no hace</p>
+  <div class="skills">
+    <div class="card"><b>Ver la posición</b><span>No transfiere</span></div>
+    <div class="card"><b>Explicar movimientos</b><span>No abre disputa</span></div>
+    <div class="card"><b>Simular un crédito</b><span>No desembolsa</span></div>
+    <div class="card"><b>Proyectar un plan</b><span>No aparta saldo</span></div>
+    <div class="card"><b>Mostrar ofertas</b><span>No las acepta</span></div>
+    <div class="card"><b>Preparar un encargo</b><span>No lo envía</span></div>
+  </div>
+  <div class="profiles">
+    <div style="background:#8b97a6">Consulta</div>
+    <div style="background:#0b2545">Planificación</div>
+    <div style="background:#16365c">Ofertas</div>
+  </div>
+  <div class="note">Cada perfil incluye al anterior. Yape no es un perfil.</div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>5 / 14</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>El agente, con un cliente.</h1>
+  <p class="sub">Referencia visual del piloto. Cifras de ejemplo. No es un cliente real ni un sistema en producción</p>
+  <div class="demo">
+    <div class="phone">
+      <div class="top">Asistente Banca<small>Banca Móvil · sesión abierta · en línea</small></div>
+      <div class="chat">
+        <div class="bu">¿Cuál es mi posición?</div>
+        <div class="ba">Con tu Consulta vigente, esta es tu posición según la última vista.</div>
+        <div class="pos">
+          <b>Saldo disponible S/ 12 450,00</b>
+          Obligaciones del mes S/ 3 180,00<br>
+          <span class="vig">Vista vigente hasta hoy 18:00</span>
+        </div>
+        <div class="ba">Es una foto del momento, no una promesa.</div>
+      </div>
+    </div>
+    <div class="web">
+      <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="url">banca por internet · sesión activa</div></div>
+      <div class="webbody">
+        <div>
+          <div class="bu">Quiero simular un crédito.</div>
+          <div class="ba">Puedo simular con el simulador del producto. No es una aprobación y yo no desembolso.</div>
+          <div class="ba">Si la vista no está vigente, no muestro una cifra.</div>
+        </div>
+        <div class="sim">
+          <h3>Simulación · ejemplo</h3>
+          <div class="row"><span>Cuota</span><b>la del simulador</b></div>
+          <div class="row"><span>Plazo</span><b>el del simulador</b></div>
+          <div class="row"><span>TCEA</span><b>la del simulador</b></div>
+          <div class="row"><span>Total</span><b>el del simulador</b></div>
+          <div class="warn">Esto no es un crédito aprobado. La persona confirma en el producto.</div>
+          <div class="btn">Hablar con una persona</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>6 / 14</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>La inversión se justifica.</h1>
+  <p class="sub">Flujo neto, en millones de USD. Tasa del 12 %</p>
+  <div style="display:grid;grid-template-columns:200px 1fr;gap:18px;padding:16px 36px 0">
+    <div>
+      <div class="card" style="margin-bottom:10px"><div class="k">VAN</div><div class="big" style="color:#c65d12">2,29</div></div>
+      <div class="card" style="margin-bottom:10px"><div class="k">TIR</div><div class="big" style="color:#c65d12">43,0 %</div></div>
+      <div class="card"><div class="k">Recuperación</div><div class="big" style="color:#c65d12">2,59 años</div></div>
+    </div>
+    <div class="card" style="border-top:0;height:340px">
+      <svg viewBox="0 0 640 300" width="100%" height="300">
+        <line x1="20" y1="150" x2="620" y2="150" stroke="#d9d1c5"/>
+        <rect x="48" y="150" width="46" height="98" fill="#c65d12"/>
+        <text x="71" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2545">−1,63</text>
+        <text x="71" y="268" text-anchor="middle" font-size="12" fill="#6d675e">Año 0</text>
+        <rect x="148" y="150" width="46" height="4" fill="#c65d12"/>
+        <text x="171" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2545">−0,02</text>
+        <text x="171" y="268" text-anchor="middle" font-size="12" fill="#6d675e">Año 1</text>
+        <rect x="248" y="115" width="46" height="35" fill="#0b2545"/>
+        <text x="271" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2545">0,59</text>
+        <text x="271" y="268" text-anchor="middle" font-size="12" fill="#6d675e">Año 2</text>
+        <rect x="348" y="40" width="46" height="110" fill="#0b2545"/>
+        <text x="371" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2545">1,83</text>
+        <text x="371" y="268" text-anchor="middle" font-size="12" fill="#6d675e">Año 3</text>
+        <rect x="448" y="41" width="46" height="109" fill="#0b2545"/>
+        <text x="471" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2545">1,82</text>
+        <text x="471" y="268" text-anchor="middle" font-size="12" fill="#6d675e">Año 4</text>
+        <rect x="548" y="41" width="46" height="109" fill="#0b2545"/>
+        <text x="571" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#0b2545">1,81</text>
+        <text x="571" y="268" text-anchor="middle" font-size="12" fill="#6d675e">Año 5</text>
+      </svg>
+    </div>
+  </div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>7 / 14</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>Acta, interesados y riesgos.</h1>
+  <p class="sub">Un patrocinador. Un director con límite. Dos riesgos de severidad 15</p>
+  <div class="six">
+    <div class="card"><div class="k">Patrocinador</div><b>Banca Personas Digital</b></div>
+    <div class="card"><div class="k">Director</div><b>Frena la salida</b></div>
+    <div class="card"><div class="k">CIO</div><b>Vista en la semana 16</b></div>
+    <div class="card"><div class="k">Conducta</div><b>Cero operaciones</b></div>
+    <div class="card"><div class="k">CISO</div><b>Traza y casos</b></div>
+    <div class="card"><div class="k">Riesgo de Crédito</div><b>No firma lo que no sale</b></div>
+  </div>
+  <div class="risks">
+    <div class="card"><div class="sev">15</div><div><div class="k">R01 · severidad</div><b>La cifra sin marca de vigencia</b><div class="muted">Probabilidad 3 · impacto 5</div></div></div>
+    <div class="card"><div class="sev">15</div><div><div class="k">R07 · severidad</div><b>El atraso de la vista</b><div class="muted">Probabilidad 3 · impacto 5</div></div></div>
+  </div>
+  <div class="note">R01 y R07 reservan los USD 142 000. R03 y R04 son del año 3.</div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>8 / 14</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>Alcance, plazo y costo.</h1>
+  <p class="sub">Cuarenta y cuatro semanas. Holgura cero en la ruta</p>
+  <div class="line">
+    <div class="hit" style="left:0%"><b>H0</b><br>sem. 4<i></i></div>
+    <div class="hit" style="left:27%"><b>H2</b><br>sem. 16<i></i></div>
+    <div class="hit" style="left:45%"><b>H3</b><br>sem. 24<i></i></div>
+    <div class="hit" style="left:64%"><b>H4</b><br>sem. 32<i></i></div>
+    <div class="hit" style="left:82%"><b>H5</b><br>sem. 40<i></i></div>
+    <div class="hit" style="left:100%"><b>H6</b><br>sem. 44<i></i></div>
+  </div>
+  <div class="card" style="margin:8px 36px 0;border-top:0">
+    <div class="k">Ruta crítica · holgura 0</div>
+    <div class="path">
+      <div class="node">01</div><span class="arr">→</span>
+      <div class="node">02</div><span class="arr">→</span>
+      <div class="node">03</div><span class="arr">→</span>
+      <div class="node">07</div><span class="arr">→</span>
+      <div class="node">09</div><span class="arr">→</span>
+      <div class="node">10</div><span class="arr">→</span>
+      <div class="node">11</div><span class="arr">→</span>
+      <div class="node">15</div><span class="arr">→</span>
+      <div class="node">16</div>
+    </div>
+    <p class="muted" style="margin-top:8px">Holgura 4: 04, A05 y A08. Yape, holgura 24.</p>
+  </div>
+  <div class="money">
+    <div class="card"><div class="k">CAPEX</div><div class="big">USD 1 420 000</div></div>
+    <div class="card"><div class="k">Autorizado</div><div class="big">USD 1 633 000</div></div>
+    <div class="card"><div class="k">Trabajo con semana</div><div class="big">USD 1 491 000</div></div>
+    <div class="card"><div class="k">Contingencia, sin semana</div><div class="big">USD 142 000</div></div>
+  </div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>9 / 14</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>Enfoque de gestión.</h1>
+  <p class="sub">Predictivo en el esqueleto. El tablero es un ejemplo simulado de las 8 semanas</p>
+  <div class="split"><div class="a">36 semanas de plan predictivo</div><div class="b">8 sem.</div></div>
+  <div class="board">
+    <div class="col"><h3>Listo</h3><small>sin tope</small><div class="story"><b>HU-03</b><br>espera un lugar</div></div>
+    <div class="col"><h3>En curso</h3><small>máximo 2 · 2/2</small><div class="story"><b>HU-01</b><br>Sergio</div><div class="story"><b>HU-02</b><br>Carlos</div></div>
+    <div class="col"><h3>Verificación</h3><small>máximo 1 · 0/1</small><p class="muted" style="margin-top:28px;text-align:center">vacío</p></div>
+    <div class="col"><h3>Hecho</h3><small>sin tope</small><p class="muted" style="margin-top:28px;text-align:center">vacío</p></div>
+  </div>
+  <div class="people">
+    <span>Franco · Producto</span><span>Albert · Sprint</span><span>Sergio · HU-01 y 03</span><span>Carlos · HU-02 y 04</span><span>Dennis · HU-05</span>
+  </div>
+  <div class="note">Lunes 17, si la vista cerró: Sergio toma HU-01 y Carlos toma HU-02; HU-03 espera un lugar. Un cliente de prueba en la semana 20. Los 5 000 siguen en la 24.</div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>10 / 14</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>EVM y escenario simulado.</h1>
+  <p class="sub">Curva acumulada, en miles de USD. El escenario simulado se corta en la semana 16</p>
+  <div class="evm">
+    <div class="card" style="border-top:0">
+      <svg viewBox="0 0 640 280" width="100%" height="280">
+        <line x1="40" y1="20" x2="40" y2="240" stroke="#e2dbd0"/>
+        <line x1="40" y1="240" x2="620" y2="240" stroke="#e2dbd0"/>
+        <text x="8" y="244" font-size="11" fill="#8a847a">0</text>
+        <text x="4" y="170" font-size="11" fill="#8a847a">400</text>
+        <text x="4" y="100" font-size="11" fill="#8a847a">800</text>
+        <text x="0" y="30" font-size="11" fill="#8a847a">1200</text>
+        <polyline fill="none" stroke="#0b2545" stroke-width="2.5" points="40,240 92,237 145,233 197,162 250,96 302,81 355,72 407,59 460,44 512,10 565,4 618,2"/>
+        <polyline fill="none" stroke="#c65d12" stroke-width="2.5" points="40,240 92,237 145,233 197,162 250,134"/>
+        <line x1="250" y1="20" x2="250" y2="240" stroke="#c65d12" stroke-dasharray="4 3"/>
+        <text x="256" y="36" font-size="11" fill="#c65d12">Semana 16</text>
+        <text x="560" y="16" font-size="11" fill="#0b2545">PV 1 491</text>
+        <text x="258" y="128" font-size="11" fill="#c65d12">EV = AC 635,8</text>
+        <text x="40" y="258" font-size="11" fill="#8a847a">0</text>
+        <text x="240" y="258" font-size="11" fill="#8a847a">16</text>
+        <text x="600" y="258" font-size="11" fill="#8a847a">44</text>
+      </svg>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:10px"><div class="k">CPI</div><div class="big" style="color:#c65d12">1,00</div></div>
+      <div class="card" style="margin-bottom:10px"><div class="k">SPI</div><div class="big" style="color:#c65d12">0,726</div></div>
+      <div class="card"><div class="k">Semana leída</div><div class="big" style="color:#c65d12">48</div></div>
+    </div>
+  </div>
+  <div class="note">Curvas ilustrativas. PV es la línea base y llega a USD 1 491 000. EV y AC son simulados y se cortan en USD 635 808: no se pagó la mitad no entregada. La semana 48 es una lectura; no reemplaza la línea base.</div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>11 / 14</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>Calidad, TDR y SLA.</h1>
+  <p class="sub">Un caso fallido bloquea la salida</p>
+  <div class="weeks">
+    <div class="card"><div class="big">20</div><div class="muted">Sesión</div></div>
+    <div class="card"><div class="big">23</div><div class="muted">Servicio</div></div>
+    <div class="card"><div class="big">24</div><div class="muted">Consulta</div></div>
+    <div class="card"><div class="big">32</div><div class="muted">Simulación</div></div>
+    <div class="card"><div class="big">40</div><div class="muted">Doce casos</div></div>
+  </div>
+  <div class="sla">
+    <div class="card"><span class="tagp">Propuesta del equipo</span><div class="big" style="color:#c65d12">99,5 %</div><div class="muted">disponibilidad</div></div>
+    <div class="card"><span class="tagp">Propuesta del equipo</span><div class="big" style="color:#c65d12">1 hora</div><div class="muted">de acuse</div></div>
+    <div class="card"><span class="taga">Del acta</span><div class="big" style="color:#c65d12">Cero</div><div class="muted">entrenamiento</div></div>
+    <div class="card"><span class="taga">Del acta</span><div class="big" style="color:#c65d12">Cero</div><div class="muted">casos fallidos</div></div>
+  </div>
+  <div class="note">Se paga con los USD 360 000 de la pasarela. Un caso fallido, no hay salida.</div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>12 / 14</span></div>
+</section>
+
+<section class="slide close-slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>Transferencia, cierre y firmas.</h1>
+  <p class="sub">La semana 44 no abre otro presupuesto</p>
+  <div class="close">
+    <div class="card"><div class="big">24</div><b>Consulta</b><p class="muted">Conducta de mercado y el CISO. Riesgo de Crédito revisa la pérdida evitada.</p></div>
+    <div class="card"><div class="big">32</div><b>Simulación</b><p class="muted">Conducta de mercado firma el texto de la simulación.</p></div>
+    <div class="card"><div class="big">40</div><b>Doce casos</b><p class="muted">Las tres firmas: Conducta de mercado, CISO y Riesgo de Crédito.</p></div>
+    <div class="card"><div class="big">44</div><b>Traspaso</b><p class="muted">Acta de traspaso y dueños del beneficio. El equipo se libera.</p></div>
+  </div>
+  <div class="money" style="grid-template-columns:1.2fr 1fr 1fr">
+    <div class="card"><div class="k">OPEX de cinco años, desde la semana 44</div><div class="big">USD 2 217 741</div></div>
+    <div class="card"><p>Yape queda en una decisión registrada.</p></div>
+    <div class="card"><p>La contingencia no usada sigue sin asignar.</p></div>
+  </div>
+  <div class="thanks"><strong>¡Gracias!</strong><span>Docente: Dr. Horacio Soriano Alava, PMP<br>Universidad Nacional de Ucayali</span></div>
+</section>
+
+<section class="slide">
+  <div class="bar"></div>
+  <img class="logo" src="../images/logo-unu.png" alt="">
+  <h1>Anexo. Lo que este expediente sostiene.</h1>
+  <p class="sub">Respaldo, fuera del mazo principal</p>
+  <div class="cards" style="padding-top:28px">
+    <div class="card" style="flex:1"><div class="k">Plazo</div><div class="big" style="color:#c65d12">24 → 40</div><p>Consulta en la 24</p><p>Doce casos en la 40</p></div>
+    <div class="card" style="flex:1"><div class="k">Dos tableros</div><div class="big" style="font-size:22px">Compromiso y pull</div><p class="muted">El tope es de la columna</p></div>
+    <div class="card" style="flex:1"><div class="k">Tres firmas</div><p>Consulta en la 24</p><p>Simulación en la 32</p><p>Doce casos en la 40</p></div>
+  </div>
+  <div class="note">La semana 48 es la lectura. La línea base sigue en la semana 44.</div>
+  <div class="foot"><span>Universidad Nacional de Ucayali · Banca Personas · Agente financiero personal</span><span>14 / 14</span></div>
+</section>
+
+</body>
+</html>
