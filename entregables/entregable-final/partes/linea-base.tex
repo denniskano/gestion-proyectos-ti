@@ -1,6 +1,6 @@
 \subsection{Requisitos priorizados}
 
-La prioridad sigue MoSCoW. Must es condición para dar por cumplido el proyecto. Should está en la línea base y puede retrasarse sin mover la ruta crítica. Won't queda fuera de la EDT: el acta ya lo excluyó.
+La priorización de los requisitos sigue el esquema MoSCoW. Los requisitos Must constituyen una condición para dar por cumplido el proyecto. Los Should forman parte de la línea base, pero pueden retrasarse sin mover la ruta crítica. Los Won't quedan excluidos de la EDT porque el acta ya los descartó.
 
 \begin{table}[H]
 \centering
@@ -29,9 +29,9 @@ RQ14 & Won't & No se rediseña la app, la web ni Yape, y no se escribe en los si
 \end{tabularx}
 \end{table}
 
-RQ11 es el único requisito de la línea base que no está en la ruta crítica: el descubrimiento puede terminar hasta la semana~40 sin mover el cierre. RQ12 habilita a las personas; la actividad del piloto tiene cuatro semanas de holgura, y la de la salida a producción está en la ruta porque comparte la ventana con las herramientas de Ofertas.
+RQ11 es el único requisito de la línea base que no se ubica en la ruta crítica: el descubrimiento puede extenderse hasta la semana~40 sin desplazar el cierre. RQ12 habilita al personal de canales. La actividad del piloto cuenta con cuatro semanas de holgura, mientras que la de la salida a producción se ubica en la ruta crítica por compartir ventana con las herramientas de Ofertas.
 
-Cada paquete cubre los requisitos que se listan a continuación.
+Cada paquete de la EDT cubre los requisitos que se indican a continuación.
 
 \begin{table}[H]
 \centering
@@ -41,22 +41,22 @@ Cada paquete cubre los requisitos que se listan a continuación.
 \toprule
 \textbf{EDT} & \textbf{Requisitos cubiertos} & \textbf{MoSCoW} \\
 \midrule
-1.1 & RQ01 — Vista vigente; cifra no confirmada si no lo está. & Must \\
+1.1 & RQ01 Vista vigente, con la cifra no confirmada si la vista no lo está. & Must \\
 1.2 & RQ02 Consentimiento, RQ03 Simulación, RQ04 No ejecutar. & Must \\
 1.3 & RQ07 Piloto Consulta, RQ08 Planificación, RQ09 Ofertas. & Must \\
 1.4 & RQ11 Descubrimiento Yape. & Should \\
 1.5 & RQ05 Vía humana, RQ06 Trazas, RQ10 Doce casos. & Must \\
 1.6 & RQ12 Personal habilitado. & Should \\
-1.0 & Dirección del proyecto. No apunta a un requisito funcional. & — \\
+1.0 & Dirección del proyecto. No apunta a un requisito funcional. & No aplica \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-RQ13 y RQ14 no tienen paquete. Están en la lista para dejar constancia de que no entran al alcance.
+RQ13 y RQ14 no tienen paquete asignado: se listan para dejar constancia de que quedan fuera del alcance.
 
 \subsection{EDT y diccionario}
 
-La EDT tiene un entregable mayor y siete paquetes. Los seis de producto conservan el identificador y el monto del acta. El paquete 1.0 es la dirección del proyecto y se financia con la reserva de gestión. La contingencia no es un paquete: no produce un entregable.
+La estructura de desglose del trabajo comprende un entregable mayor y siete paquetes. Los seis paquetes de producto conservan el identificador y el monto del acta. El paquete 1.0 corresponde a la dirección del proyecto y se financia con la reserva de gestión. La contingencia no constituye un paquete, ya que no produce un entregable.
 
 \begin{table}[H]
 \centering
@@ -81,7 +81,7 @@ La EDT tiene un entregable mayor y siete paquetes. Los seis de producto conserva
 \end{tabularx}
 \end{table}
 
-La EDT cubre el trabajo autorizado. Queda fuera, y por eso no tiene código: desembolsos del agente, asesoría, rediseño de canales, reemplazo de Clara o de Salvador, escritura en los sistemas de producto y entrenar el modelo con conversaciones.
+La EDT cubre todo el trabajo autorizado. Quedan fuera, sin código asignado: desembolsos del agente, asesoría, rediseño de canales, reemplazo de Clara o de Salvador, escritura en los sistemas de producto y entrenamiento del modelo con conversaciones.
 
 \subsubsection{Diccionario}
 
@@ -98,28 +98,82 @@ La EDT cubre el trabajo autorizado. Queda fuera, y por eso no tiene código: des
 1.2 & Seis habilidades, tres perfiles y revocación en la llamada siguiente. Simular no desembolsa. & Consulta en H3, Planificación en H4, Ofertas en H5. Banca Personas Digital. \\
 1.3 & El agente se abre con la sesión que el cliente ya tiene, en la app y en la web. No hay una aplicación nueva. & H3, H4 y H5. Dueño de canales. \\
 1.4 & Informe de enlace profundo o de una API que el dueño de Yape acepte. No se escribe en sus sistemas. & H6. Director del proyecto. \\
-1.5 & Trazas, mínimo privilegio y vía humana. Los casos de Consulta antes de H3; los doce casos antes de H5, sin efectos sobre saldos, pagos ni desembolsos. & H3 y H5. CISO y Conducta de mercado. \\
+1.5 & Trazas, mínimo privilegio y vía humana. Los casos de Consulta antes de H3 y los doce casos antes de H5, sin efectos sobre saldos, pagos ni desembolsos. & H3 y H5. CISO y Conducta de mercado. \\
 1.6 & El personal de canales conoce el límite: informa y simula, no asesora ni coloca. & H3 y H5. Banca Personas Digital. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Los doce casos de prueba no forman un paquete aparte. El acta los pide como criterio de éxito y su costo está dentro de los \usd{140\,000} de seguridad y conducta: \usd{60\,000} para diseñarlos, \usd{20\,000} para el piloto y \usd{60\,000} para la salida a producción.
+Los doce casos de prueba no forman un paquete independiente: el acta los exige como criterio de éxito y su costo está incluido en los \usd{140\,000} de seguridad y conducta, distribuidos en \usd{60\,000} para su diseño, \usd{20\,000} para el piloto y \usd{60\,000} para la salida a producción.
 
 \section{Cronograma y presupuesto}
 
 \subsection{Cronograma}
 
-La unidad es la semana. El mes tiene cuatro semanas: el mes~1 cierra en la semana~4 y el mes~11 en la semana~44. Los hitos quedan en el mes previsto en el acta. H0 en el mes~1, H1 en el mes~2, H2 en el mes~4, H3 en el mes~6, H4 en el mes~8, H5 en el mes~10 y H6 en el mes~11.
+La unidad de planificación es la semana: cada mes comprende cuatro semanas, de modo que el mes~1 cierra en la semana~4 y el mes~11 en la semana~44. Los hitos se ubican en los meses previstos por el acta: H0 en el mes~1, H1 en el mes~2, H2 en el mes~4, H3 en el mes~6, H4 en el mes~8, H5 en el mes~10 y H6 en el mes~11.
 
-La relación es fin-inicio, salvo el trabajo en paralelo. El inicio temprano es el fin de la predecesora más una semana. La holgura total es inicio tardío menos inicio temprano. La ruta crítica es la de holgura cero. El fin tardío del proyecto se ancla al fin temprano: si una actividad crítica se alarga, el cierre se mueve.
+Las relaciones de precedencia son de tipo fin-inicio, salvo en los trabajos que avanzan en paralelo. El inicio temprano de cada actividad es el fin de su predecesora más una semana, la holgura total es la diferencia entre el inicio tardío y el inicio temprano, y la ruta crítica corresponde a las actividades de holgura cero. El fin tardío del proyecto está anclado al fin temprano: si una actividad crítica se extiende, el cierre se desplaza.
 
-Las duraciones son juicio del equipo, por analogía con una integración bancaria de solo lectura. No hay histórico interno de un agente de este tipo, ni una estimación de tres puntos. Esas duraciones, y el costo de cada actividad, son datos de entrada del libro de trabajo.
+Las duraciones son una estimación por juicio del equipo, sustentada por analogía con una integración bancaria de solo lectura. No existe un histórico interno de un agente de este tipo ni una estimación de tres puntos. Tanto las duraciones como el costo de cada actividad constituyen datos de entrada del libro de trabajo.
 
-El detalle de esta tabla está en el anexo~B.
+La figura siguiente resume las 44 semanas del proyecto: la barra en cobre marca la ruta crítica y la barra azul, las actividades con holgura.
 
+\begin{figure}[H]
+\centering
+\caption{Cronograma de 44 semanas. La barra cobre es ruta crítica. La barra azul tiene holgura, y la franja clara mide esa holgura.}
+\label{fig:gantt}
+\begin{tikzpicture}[x=0.242cm,y=0.46cm]
+  \foreach \x in {0,4,8,12,16,20,24,28,32,36,40,44}
+    \draw[black!15] (\x,0.35) -- (\x,16.7);
+  \foreach \m/\lab in {2/1,6/2,10/3,14/4,18/5,22/6,26/7,30/8,34/9,38/10,42/11}
+    \node[font=\scriptsize,text=bcp] at (\m,17.15) {\lab};
+  \node[anchor=east,font=\scriptsize,text=bcp] at (-0.45,17.15) {Mes};
+  % holgura
+  \fill[suave] (14,11.72) rectangle (18,12.28);
+  \fill[suave] (16,10.72) rectangle (40,11.28);
+  \fill[suave] (18,8.72) rectangle (22,9.28);
+  % ruta crítica
+  \fill[cobre] (0,15.72) rectangle (4,16.28);
+  \fill[cobre] (4,14.72) rectangle (8,15.28);
+  \fill[cobre] (8,13.72) rectangle (16,14.28);
+  \fill[cobre] (8,12.72) rectangle (16,13.28);
+  \fill[cobre] (16,9.72) rectangle (22,10.28);
+  \fill[cobre] (22,7.72) rectangle (24,8.28);
+  \fill[cobre] (24,6.72) rectangle (28,7.28);
+  \fill[cobre] (28,5.72) rectangle (32,6.28);
+  \fill[cobre] (32,4.72) rectangle (36,5.28);
+  \fill[cobre] (32,3.72) rectangle (36,4.28);
+  \fill[cobre] (32,2.72) rectangle (36,3.28);
+  \fill[cobre] (36,1.72) rectangle (40,2.28);
+  \fill[cobre] (40,0.72) rectangle (44,1.28);
+  % con holgura
+  \fill[bcp] (8,11.72) rectangle (14,12.28);
+  \fill[bcp] (8,10.72) rectangle (16,11.28);
+  \fill[bcp] (14,8.72) rectangle (18,9.28);
+  \node[anchor=east,font=\scriptsize] at (-0.4,16) {A01 Inicio};
+  \node[anchor=east,font=\scriptsize] at (-0.4,15) {A02 Arquitectura};
+  \node[anchor=east,font=\scriptsize] at (-0.4,14) {A03 Vista de posición};
+  \node[anchor=east,font=\scriptsize] at (-0.4,13) {A04 Pasarela Consulta};
+  \node[anchor=east,font=\scriptsize] at (-0.4,12) {A05 Diseño de pruebas};
+  \node[anchor=east,font=\scriptsize] at (-0.4,11) {A06 Descubrimiento Yape};
+  \node[anchor=east,font=\scriptsize] at (-0.4,10) {A07 Adaptador Consulta};
+  \node[anchor=east,font=\scriptsize] at (-0.4,9) {A08 Habilitación piloto};
+  \node[anchor=east,font=\scriptsize] at (-0.4,8) {A09 Piloto Consulta};
+  \node[anchor=east,font=\scriptsize] at (-0.4,7) {A10 Planificación};
+  \node[anchor=east,font=\scriptsize] at (-0.4,6) {A11 Adaptador Planificación};
+  \node[anchor=east,font=\scriptsize] at (-0.4,5) {A12 Ofertas};
+  \node[anchor=east,font=\scriptsize] at (-0.4,4) {A13 Adaptador Ofertas};
+  \node[anchor=east,font=\scriptsize] at (-0.4,3) {A14 Habilitación salida};
+  \node[anchor=east,font=\scriptsize] at (-0.4,2) {A15 Pruebas de producción};
+  \node[anchor=east,font=\scriptsize] at (-0.4,1) {A16 Cierre};
+  \foreach \x/\h in {4/H0,8/H1,16/H2,24/H3,32/H4,40/H5,44/H6}{
+    \node[diamond,fill=cobre,inner sep=1.15pt] at (\x,0.22) {};
+    \node[anchor=north,font=\scriptsize] at (\x,-0.02) {\h};
+  }
+\end{tikzpicture}
+\end{figure}
 
-\noindent La columna Fin es la semana de fin temprano. La dirección, \usd{16\,000}, corre de la semana~1 a la~44 y no entra en la red.
+La columna Fin de la tabla de actividades, que se detalla en el anexo~A, expresa la semana de fin temprano. La dirección, por \usd{16\,000}, se ejecuta de la semana~1 a la~44 y no integra la red de precedencias.
 
 \subsubsection{Hitos}
 
@@ -134,36 +188,33 @@ El detalle de esta tabla está en el anexo~B.
 H0 & 4 & 1 & El plan de dirección está aprobado. \\
 H1 & 8 & 2 & Hay arquitectura, análisis de amenazas y diseño del consentimiento. \\
 H2 & 16 & 4 & La vista de cuentas, tarjetas y créditos responde en prueba. \\
-H3 & 24 & 6 & El piloto de Consulta está en marcha con 5\,000 clientes y los casos de Consulta pasaron. \\
+H3 & 24 & 6 & El piloto de Consulta está en marcha con 5\,000 clientes y pasaron los casos de ese perfil. \\
 H4 & 32 & 8 & Planificación está en la aplicación y en la web. \\
-H5 & 40 & 10 & Ofertas con confirmación está en producción y hay vía humana. Conducta de mercado, CISO y Riesgo de crédito firmaron. \\
+H5 & 40 & 10 & Ofertas con confirmación está en producción, pasaron los doce casos y hay vía humana. Conducta de mercado, el CISO y Riesgo de Crédito firman. \\
 H6 & 44 & 11 & Hay traspaso, soporte y una decisión registrada sobre Yape. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+Conviene precisar el alcance de las pruebas. En H3 solo se exigen los casos del perfil Consulta, porque un caso de simulación, de plan o de ofertas no puede aprobar un piloto que todavía no dispone de ese perfil. Los doce casos completos, sin efecto sobre saldos, pagos ni desembolsos, cierran en H5. En cuanto a las firmas, en la semana~24 firman Conducta de mercado y el CISO para Consulta, mientras Riesgo de Crédito revisa el supuesto de pérdida evitada. En la semana~32, Conducta firma el texto de la simulación. En la semana~40, las tres firmas, Conducta de mercado, CISO y Riesgo de Crédito, cierran la producción.
+
 \subsubsection{Ruta crítica}
 
-La ruta crítica dura 44 semanas y pone los tres perfiles en producción:
+La ruta crítica tiene una duración de 44 semanas y conduce a la producción de los tres perfiles: A01, A02, A03 y A04 en paralelo, A07, A09, A10, A11, y en paralelo A12, A13 y A14, para culminar en A15 y A16.
 
-A01, A02, A03 y A04 en paralelo, A07, A09, A10, A11, y en paralelo A12, A13 y A14, luego A15 y A16.
+A03 y A04 concluyen simultáneamente en la semana~16: si la vista de posición o la pasarela se atrasan, el piloto se retrasa. Es la dependencia que el acta ya identificaba a cargo del CIO. A12, A13 y A14 comparten la misma ventana, de la semana~33 a la~36, y las tres deben terminar para que comiencen las pruebas de producción. Alargar cualquiera de ellas desplaza H5 y H6.
 
-A03 y A04 terminan juntas en la semana~16. Si la vista de posición o la pasarela se atrasan, el piloto se atrasa. Es la dependencia que el acta ya identificaba a cargo del CIO. A12, A13 y A14 ocupan la misma ventana, de la semana~33 a la~36. Las tres tienen que terminar para que empiecen las pruebas de producción. Alargar cualquiera mueve H5 y H6.
+Fuera de la ruta crítica permanecen tres actividades: el diseño de los doce casos (A05) y la habilitación del piloto (A08) pueden demorarse cuatro semanas, y el descubrimiento con Yape (A06) hasta 24 semanas, pues su única sucesora es el cierre, que espera hasta la semana~41. Por esa razón Yape se clasifica como Should y no como Must.
 
-Fuera de la ruta quedan tres actividades. El diseño de los doce casos (A05) y la habilitación del piloto (A08) pueden demorarse cuatro semanas. El descubrimiento con Yape (A06) puede demorarse 24 semanas: su única sucesora es el cierre, que espera a la semana~41. Por eso Yape es Should y no Must.
-
-En la red, la flecha es fin-inicio y el recorrido va de izquierda a derecha: A01 abre el proyecto y A16 lo cierra. A03 y A04 son las dos críticas, igual que A12, A13 y A14: cualquiera de esas ramas, sumada al resto, da 44 semanas. La red completa y el diagrama de las 44 semanas están en el anexo~A.
-
-
+En la red, la flecha es fin-inicio y el recorrido avanza de izquierda a derecha: A01 abre el proyecto y A16 lo cierra. A03 y A04 son dos ramas críticas, al igual que A12, A13 y A14. Cualquiera de ellas, sumada al resto, totaliza 44 semanas. La red completa se encuentra en el anexo~A.
 
 \subsection{Presupuesto, recursos y supuestos}
 
 \subsubsection{De la actividad al presupuesto}
 
-El costo de un paquete es la suma de sus actividades. El acta fijó el monto del paquete; aquí solo se reparte entre actividades, según el peso del trabajo. No hay tarifa por hora. La vista de posición queda en una sola actividad, porque es un solo entregable de prueba. La pasarela y los adaptadores se reparten entre los tres perfiles, con más peso en Consulta, que abre el camino. El monto de cada actividad está en el anexo~B.
+El costo de un paquete es la suma de sus actividades. El acta fijó el monto del paquete. Aquí únicamente se reparte entre actividades según el peso del trabajo, sin recurrir a una tarifa por hora. La vista de posición se concentra en una sola actividad porque constituye un único entregable de prueba. La pasarela y los adaptadores se reparten entre los tres perfiles, con mayor peso en Consulta, que abre el camino. El monto de cada actividad se detalla en el anexo~B.
 
-
-La contingencia es \usd{142\,000}, el 10\,\% del CAPEX base, y no se asigna a una actividad. Cubre dos riesgos del acta, ambos con probabilidad~3, impacto~5 y severidad~15. El porcentaje es el del acta. No es un valor monetario esperado, y los \usd{142\,000} son una sola reserva para los dos riesgos.
+La contingencia asciende a \usd{142\,000}, equivalente al 10\,\% del CAPEX base, y no se asigna a ninguna actividad: cubre los riesgos R01 y R07 del acta, ambos con probabilidad~3, impacto~5 y severidad~15. El porcentaje es el establecido en el acta. No corresponde a un valor monetario esperado y los \usd{142\,000} representan una única reserva para ambos riesgos.
 
 \begin{table}[H]
 \centering
@@ -179,42 +230,35 @@ R07 & El CIO atrasa la vista de posición y H2 pasa de la semana~16. & 1.1 & Sos
 \end{tabularx}
 \end{table}
 
-El caso de negocio supone que esa reserva se gasta. En esta línea base permanece sin asignar hasta que el riesgo ocurra. El director del proyecto puede usarla hasta el límite del acta, sin una aprobación nueva.
+El caso de negocio supone que esa reserva se ejecuta. En la línea base, en cambio, permanece sin asignar hasta que el riesgo se materialice. El director del proyecto puede utilizarla hasta el límite del acta sin requerir una aprobación adicional.
 
-El presupuesto autorizado es CAPEX base más dirección más contingencia: \(1\,420\,000 + 71\,000 + 142\,000 = 1\,633\,000\). El gráfico de esos montos está en el anexo~B.
-
+El presupuesto autorizado equivale al CAPEX base más la dirección más la contingencia: \(1\,420\,000 + 71\,000 + 142\,000 = 1\,633\,000\). El gráfico de esos montos se encuentra en el anexo~B.
 
 \subsubsection{Gasto por mes}
 
-El gasto de cada actividad se reparte entre las semanas que van de su inicio temprano a su fin temprano. Si el costo no es divisible entre esas semanas, el residuo de dólares queda en las últimas. La contingencia no entra en la tabla: no tiene mes hasta que un riesgo la active. El descubrimiento con Yape aparece en los meses~3 y~4 porque esa es su posición temprana; las 24 semanas de holgura permiten correr esos \usd{80\,000} hasta los meses~9 y~10 sin mover el cierre. El gasto de cada paquete, mes a mes, está en el anexo~B.
+El gasto de cada actividad se distribuye entre las semanas comprendidas entre su inicio temprano y su fin temprano. Cuando el costo no es divisible entre esas semanas, el residuo de dólares se asigna a las últimas. La contingencia no aparece en la tabla porque no tiene mes hasta que un riesgo la active. El descubrimiento con Yape figura en los meses~3 y~4 por su posición temprana. Sus 24 semanas de holgura permiten desplazar esos \usd{80\,000} hasta los meses~9 y~10 sin alterar el cierre. El gasto detallado por paquete y mes se encuentra en el anexo~B.
 
-
-Al cierre del mes~4 van \usd{875\,808}, el 58,7\,\% del gasto de las actividades, porque en ese mes terminan la vista de posición y la pasarela de Consulta. Al mes~11 el acumulado es \usd{1\,491\,000}: CAPEX base más dirección. Los \usd{142\,000} de contingencia no tienen mes, y el presupuesto autorizado sigue en \usd{1\,633\,000}. Cuando el costo de una actividad no es divisible entre sus semanas, el residuo queda en las últimas. De ahí salen los \usd{73\,332} y \usd{36\,668} del adaptador de Consulta, y la diferencia de unos dólares en la dirección mensual.
+Al cierre del mes~4 se han devengado \usd{875\,808}, el 58,7\,\% del gasto de las actividades, porque en ese mes concluyen la vista de posición y la pasarela de Consulta. Al mes~11 el acumulado asciende a \usd{1\,491\,000}: el CAPEX base más la dirección. Los \usd{142\,000} de contingencia no tienen mes asignado y el presupuesto autorizado se mantiene en \usd{1\,633\,000}. Cuando el costo de una actividad no es divisible entre sus semanas, el residuo queda en las últimas. De ahí provienen los \usd{73\,332} y \usd{36\,668} del adaptador de Consulta y la diferencia de unos dólares en la dirección mensual.
 
 \subsubsection{Recursos}
 
-El detalle de esta tabla está en el anexo~B.
-
+La tabla de responsables por paquete se detalla en el anexo~B. El costo ya está asignado al paquete y no se recalcula por persona.
 
 \subsubsection{Supuestos de esta línea base}
 
 \begin{enumerate}
   \item El mes tiene cuatro semanas y el proyecto dura 44 semanas, del mes~1 al mes~11 del acta.
-  \item Las relaciones son fin-inicio. Donde hay paralelo, las ramas tienen que terminar antes de la actividad que las reúne.
+  \item Las relaciones son fin-inicio. Donde existe trabajo en paralelo, las ramas deben concluir antes de la actividad que las reúne.
   \item La duración es juicio del equipo, por analogía con una integración bancaria de solo lectura. No hay histórico interno ni estimación de tres puntos. En el libro de trabajo es un dato de entrada.
-  \item El costo del paquete es el del acta. El reparto entre actividades es del equipo y, en el libro de trabajo, es un dato de entrada.
-  \item La contingencia es el 10\,\% del CAPEX base. No se compone con la reserva de gestión y no sale de un valor monetario esperado: cubre R01 y R07, y sigue sin asignar.
-  \item El gasto mensual usa el inicio temprano. El residuo de dólares, cuando el costo no es divisible entre las semanas, queda en las últimas.
-  \item El OPEX de cinco años, \usd{2\,217\,741}, empieza después del cierre. No entra en los \usd{1\,633\,000}.
-  \item No se resta el sueldo de los asesores que hoy llevan cartera. El agente no toma ese trabajo: informa y simula, y la norma exige una vía humana.
+  \item El costo del paquete es el fijado en el acta. El reparto entre actividades es del equipo y, en el libro de trabajo, es un dato de entrada.
+  \item La contingencia es el 10\,\% del CAPEX base. No se compone con la reserva de gestión ni proviene de un valor monetario esperado: cubre R01 y R07 y permanece sin asignar.
+  \item El gasto mensual utiliza el inicio temprano. El residuo de dólares, cuando el costo no es divisible entre las semanas, queda en las últimas.
+  \item El OPEX de cinco años, \usd{2\,217\,741}, comienza después del cierre y no entra en los \usd{1\,633\,000}.
+  \item No se descuenta el sueldo de los asesores que hoy llevan cartera. El agente no asume ese trabajo: informa y simula, y la norma exige una vía humana.
 \end{enumerate}
 
 \subsection{Trazabilidad}
 
-Cada paquete queda ligado a un hito y a un monto.
+Cada paquete queda vinculado a un hito y a un monto. El detalle se encuentra en el anexo~B.
 
-El detalle de esta tabla está en el anexo~B.
-
-
-Si cambia la duración de A03, la vista de posición, se mueven H2, el piloto y los hitos posteriores, y cambia la holgura de Yape. Si cambia el costo de una actividad, el total del paquete deja de coincidir con el monto del acta, y el presupuesto autorizado tampoco.
-
+Si cambia la duración de A03, la vista de posición, se desplazan H2, el piloto y los hitos posteriores, y varía la holgura de Yape. Si cambia el costo de una actividad, el total del paquete deja de coincidir con el monto del acta y el presupuesto autorizado también se altera.

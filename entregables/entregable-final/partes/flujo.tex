@@ -1,6 +1,6 @@
 \subsection{Tablero}
 
-El tablero tiene cuatro estados. Una historia entra a Listo cuando ya se puede tomar. En curso significa que alguien la está construyendo. En verificación espera la revisión del texto o de la traza. Hecho exige el criterio de aceptación, la traza coincidente con lo que vio el cliente, y ningún efecto sobre saldos, pagos ni desembolsos.
+El tablero Kanban tiene cuatro estados. Una historia entra a Listo cuando ya puede ser tomada. En curso indica que alguien la está construyendo. En verificación espera la revisión del texto o de la traza. Hecho exige el criterio de aceptación cumplido, la traza coincidente con lo que vio el cliente y ningún efecto sobre saldos, pagos ni desembolsos.
 
 \begin{table}[H]
 \centering
@@ -18,22 +18,48 @@ Hecho & Ninguno & El criterio se cumplió. La historia no vuelve a Listo. \\
 \end{tabularx}
 \end{table}
 
-El límite de dos en curso cabe en el equipo del sprint: un desarrollador de canales y dos de herramientas y consentimiento. Abrir más historias no adelanta la semana~24. Si la vista de posición no está en prueba, HU-03, HU-04 y HU-05 salen de Listo y vuelven al backlog. El equipo no fabrica un saldo para llenar el tablero.
+Conviene distinguir dos tableros que no deben confundirse. El tablero de Scrum es el compromiso del sprint: las cinco historias elegidas permanecen en Por hacer y En curso inicia vacío. El tablero Kanban es el pull de cada mañana: muestra qué historias están realmente abiertas en ese momento. La figura siguiente representa el pull del lunes de la semana~17, en el escenario del plan en que la vista ya fue aceptada en H2. Ese día, Sergio Perez toma HU-01 y Carlos E. Ruiz toma HU-02: ocupan los dos lugares permitidos en En curso y el límite de dos se mantiene sin bloquear a Carlos, porque el límite es de la columna y no de una persona. HU-03 queda en Listo aunque la vista ya esté en prueba: espera un lugar, no una dependencia.
 
-La figura muestra el lunes de la semana~17, con la vista ya aceptada en H2, que es lo que el plan supone. HU-01 y HU-03 ocupan los dos lugares de En curso. HU-02 espera, aunque no necesite la vista.
+\begin{figure}[H]
+\centering
+\caption{Tablero Kanban al abrir la mañana de la semana 17. HU-01 la toma Sergio y HU-02 la toma Carlos, mientras HU-03 espera un lugar en En curso.}
+\label{fig:kanban}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  listo/.style={rectangle, rounded corners=1.2pt, draw=bcp!70, fill=white, text width=3.35cm, minimum height=1.15cm, align=center, inner sep=2pt, font=\scriptsize, text=tinta},
+  curso/.style={rectangle, rounded corners=1.2pt, draw=cobre, fill=suave, text width=3.35cm, minimum height=1.15cm, align=center, inner sep=2pt, font=\scriptsize, text=tinta}]
+  \draw[bcp!25, fill=bcp!4] (0,1.55) rectangle (3.9,6.55);
+  \draw[cobre!40, fill=cobre!7] (4.05,1.55) rectangle (7.95,6.55);
+  \draw[bcp!25, fill=bcp!4] (8.1,1.55) rectangle (12.0,6.55);
+  \draw[bcp!25, fill=bcp!4] (12.15,1.55) rectangle (16.05,6.55);
+  \fill[bcp] (0,6.55) rectangle (3.9,7.45);
+  \fill[cobre] (4.05,6.55) rectangle (7.95,7.45);
+  \fill[bcp] (8.1,6.55) rectangle (12.0,7.45);
+  \fill[bcp] (12.15,6.55) rectangle (16.05,7.45);
+  \node[text=white, align=center, font=\scriptsize] at (1.95,7.0) {\textbf{Listo}\\sin límite};
+  \node[text=white, align=center, font=\scriptsize] at (6.0,7.0) {\textbf{En curso}\\máximo 2};
+  \node[text=white, align=center, font=\scriptsize] at (10.05,7.0) {\textbf{En verificación}\\máximo 1};
+  \node[text=white, align=center, font=\scriptsize] at (14.1,7.0) {\textbf{Hecho}\\sin límite};
+  \node[listo] at (1.95,5.55) {{\bfseries HU-03}\\Posición vigente};
+  \node[listo] at (1.95,4.15) {{\bfseries HU-04}\\Dato no confirmado};
+  \node[listo] at (1.95,2.75) {{\bfseries HU-05}\\Herramienta vacía};
+  \node[curso] at (6.0,5.55) {{\bfseries\color{cobre} HU-01}\\Sesión en la app\\Sergio};
+  \node[curso] at (6.0,4.15) {{\bfseries\color{cobre} HU-02}\\Conceder Consulta\\Carlos};
+  \node[align=center, font=\scriptsize, text=tinta, text width=3.3cm] at (10.05,4.05) {Vacío. Cabe una historia cuando deja En curso.};
+  \node[align=center, font=\scriptsize, text=tinta, text width=3.3cm] at (14.1,4.05) {Vacío. Entra cuando el criterio se cumple.};
+\end{tikzpicture}
+\end{figure}
 
-El dibujo correspondiente está en el anexo~D.
-
+Si la vista de posición no está en prueba, HU-03, HU-04 y HU-05 salen de Listo y vuelven al backlog. El equipo no fabrica un saldo para llenar el tablero. Abrir más historias no adelanta la semana~24: el límite de dos en curso cabe en el equipo del sprint, formado por un desarrollador de canales y dos de herramientas y consentimiento.
 
 \subsection{Lead time y cycle time}
 
-No hay histórico de este agente. Las fechas que siguen son un ejemplo para leer los dos plazos. No son una medición del banco ni una promesa de la línea base.
+No existe un histórico de este agente, por lo que las fechas que se presentan constituyen un ejemplo para ilustrar los dos plazos. No son una medición del banco ni una promesa de la línea base.
 
-El ejemplo es HU-02, que el lunes espera porque En curso ya tiene dos historias. El miércoles HU-01 pasa a En verificación, se abre un lugar y HU-02 entra a En curso. El viernes de la semana~18 llega a Hecho.
+El ejemplo es HU-03, que el lunes espera porque En curso ya contiene dos historias: HU-01 de Sergio y HU-02 de Carlos. El miércoles HU-01 pasa a En verificación, se libera un lugar y HU-03 entra a En curso. El viernes de la semana~18 llega a Hecho.
 
 \begin{table}[H]
 \centering
-\caption{Ejemplo ilustrativo de HU-02. Las fechas no salen de un histórico.}
+\caption{Ejemplo ilustrativo de HU-03. Las fechas no salen de un histórico.}
 \small
 \begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule
@@ -49,16 +75,13 @@ Espera & 2 días hábiles, por el límite de dos historias en curso. \\
 \end{tabularx}
 \end{table}
 
-El dibujo correspondiente está en el anexo~D.
+El lead time cuenta la espera. El cycle time mide únicamente el trabajo desde que alguien toma la historia. Los dos días de diferencia son el efecto del límite: HU-03 no se abre el lunes para no tener tres historias en curso. El dibujo del ejemplo se encuentra en el anexo~C.
 
-
-El lead time cuenta la espera. El cycle time cuenta solo el trabajo desde que alguien toma la historia. Los dos días de diferencia son el efecto del límite: HU-02 no se abre el lunes para no tener tres historias en curso.
-
-Cuando haya historias en Hecho, el piloto reporta el lead time, el cycle time, la espera y el tiempo en verificación. Si la espera media pasa de 3 días hábiles, o la verificación pasa de 2, se informa a la dirección del proyecto. Antes de la primera historia terminada, esas cifras no existen.
+Cuando existan historias en Hecho, el piloto reportará el lead time, el cycle time, la espera y el tiempo en verificación. Si la espera media supera los 3 días hábiles, o la verificación los 2, se informará a la dirección del proyecto. Antes de la primera historia terminada, esas cifras no existen.
 
 \subsection{Nota de enfoque}
 
-La incertidumbre no es la misma en todo el proyecto. Por eso no hay un solo modo de llevarlo.
+La incertidumbre no es uniforme en todo el proyecto. Por ello no se adopta un único modo de gestión.
 
 \begin{table}[H]
 \centering
@@ -75,11 +98,8 @@ Kanban & El paso de esas historias por Listo, En curso, En verificación y Hecho
 \end{tabularx}
 \end{table}
 
-El conjunto es híbrido. El esqueleto de 44 semanas y de USD~1\,633\,000 sigue siendo predictivo. Dentro del piloto, el sprint elige las historias y el Kanban limita cuántas se abren a la vez. Una actividad no lleva los dos modos: la vista de posición es una actividad del plan, y HU-03 es una historia que no entra a En curso hasta que esa vista está en prueba.
+El enfoque resultante es híbrido. El esqueleto de 44 semanas y de \usd{1\,633\,000} sigue siendo predictivo. Dentro del piloto, el sprint elige las historias y el Kanban limita cuántas se abren a la vez. Una actividad no adopta los dos modos simultáneamente: la vista de posición es una actividad del plan, y HU-03 es una historia que no entra a En curso hasta que esa vista está en prueba.
 
-De las 44 semanas, 36 siguen en el cronograma y 8 son el piloto, de la semana~17 a la~24. El reparto es de semanas, no del presupuesto. Kanban no suma un tercer tramo: no ocupa semanas propias.
+De las 44 semanas, 36 siguen el cronograma y 8 corresponden al piloto, de la semana~17 a la~24. El reparto es de semanas, no del presupuesto. Kanban no suma un tercer tramo porque no ocupa semanas propias. La figura del reparto se encuentra en el anexo~C.
 
-El dibujo correspondiente está en el anexo~D.
-
-
-Planificación y Ofertas con confirmación no entran a este tablero. Siguen en los hitos H4 y H5. Yape sigue sin construirse.
+Planificación y Ofertas con confirmación no integran este tablero: siguen en los hitos H4 y H5. Yape permanece sin construirse.

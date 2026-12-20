@@ -4,7 +4,7 @@ Defensa de 10 a 12 minutos. Doce láminas de contenido: la carátula y la de gra
 
 La frase que no se suelta: **informa y simula. No asesora, no coloca y no mueve dinero.**
 
-El expediente que acompaña esta defensa tiene ocho secciones y 20 páginas de cuerpo. Los dibujos, el gasto mensual y los libros de cálculo están en los anexos.
+El expediente que acompaña esta defensa tiene ocho secciones y 25 páginas de cuerpo. Los dibujos, el gasto mensual y los libros de cálculo están en los anexos.
 
 ---
 
@@ -70,7 +70,7 @@ El expediente que acompaña esta defensa tiene ocho secciones y 20 páginas de c
 
 ## 9. Enfoque de gestión
 
-**Se dice.** La barra de arriba parte las 44 semanas: 36 de plan y 8 de piloto, de la 17 a la 24. El tablero es el pull del lunes 17, si la vista cerró: HU-02 en Listo, HU-01 y HU-03 en curso. El esqueleto es predictivo. El reparto es de semanas, no del dinero. Scrum elige las historias. Kanban limita las abiertas: dos en curso y una en verificación. El tope es de la columna. Franco lleva el producto. Albert, el sprint. Sergio, HU-01 y HU-03. Carlos, HU-02 y HU-04. Dennis, HU-05. La meta de las semanas 17 a 20 es un cliente de prueba. Los 5 000 clientes siguen en la semana 24. Si la semana 16 no cerró, HU-03, HU-04 y HU-05 no entran.
+**Se dice.** La barra de arriba parte las 44 semanas: 36 de plan y 8 de piloto, de la 17 a la 24. El tablero es el pull del lunes 17, si la vista cerró: HU-03 en Listo, HU-01 de Sergio y HU-02 de Carlos en curso. El esqueleto es predictivo. El reparto es de semanas, no del dinero. Scrum elige las historias. Kanban limita las abiertas: dos en curso y una en verificación. El tope es de la columna. Franco lleva el producto. Albert, el sprint. Sergio, HU-01 y HU-03. Carlos, HU-02 y HU-04. Dennis, HU-05. La meta de las semanas 17 a 20 es un cliente de prueba. Los 5 000 clientes siguen en la semana 24. Si la semana 16 no cerró, HU-03, HU-04 y HU-05 no entran.
 
 **Si preguntan.** El tablero está dibujado en el expediente. No hay una exportación de otra herramienta. El ejemplo de diez días de lead time es ilustrativo: no hay histórico del banco.
 

@@ -148,32 +148,72 @@ En la práctica, el aseguramiento opera en tres momentos: una revisión document
 
 \begin{table}[H]
 \centering
-\caption{Criterios de aceptación, verificación y responsable.}
-\label{tab:criterios}
+\caption{Trazabilidad del plan de calidad al acta y a la l\'inea base.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X l l@{}}
+\toprule
+\textbf{Requisito} & \textbf{Criterio del plan} & \textbf{EDT} & \textbf{Hito} \\
+\midrule
+RQ01 (Must) & Cifra vigente o ``dato no confirmado''. & 1.1 & H2, H3 \\
+RQ02 (Must) & Consentimiento expreso, sin casilla, revocable. & 1.2 & H3 \\
+RQ03 (Must) & Simulaci\'on con TCEA del simulador. No llamar ``cr\'edito aprobado''. & 1.2 & H4 \\
+RQ04 (Must) & El agente no altera saldos, pagos ni desembolsos. & 1.2 & H3, H5 \\
+RQ05 (Must) & V\'ia humana desde la conversaci\'on. & 1.5 & H3, H5 \\
+RQ06 (Must) & La conversaci\'on no entrena el modelo. & 1.5 & H3 y mensual \\
+RQ07 (Must) & Agente abre con la sesi\'on ya autenticada. & 1.3 & Sem.\ 20 \\
+RQ10 (Must) & Los 12 casos de comportamiento pasan antes de producci\'on. & 1.5 & H5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los ocho requisitos de la tabla anterior son los Must del entregable~02 que caen sobre calidad del producto. Cada criterio de la tabla siguiente responde a un requisito de esta lista. Los 5\,000 clientes de H3 son meta de ese hito, no un criterio de calidad.
+
+\begin{table}[H]
+\centering
+\caption{Criterios, verificación y responsable.}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm} l@{}}
 \toprule
 \textbf{Criterio de aceptación} & \textbf{Verificación (prueba o revisión)} & \textbf{Resultado esperado} & \textbf{Cuándo} & \textbf{Responsable} \\
 \midrule
-La cifra que el agente muestra corresponde a la vista de datos vigente, o la respuesta declara que el dato no está confirmado. Si la herramienta de consulta devuelve vacía, el agente no muestra ninguna cifra. & Tres casos controlados en ambiente de pruebas: vista fresca, vista vencida y herramienta vacía. & Los tres casos terminan con el resultado esperado registrado y evidencia adjunta. & Antes de H3, con repetición antes de H5. & CISO \\
-\addlinespace
-El consentimiento de Consulta es expreso, se presenta sin casilla premarcada y su revocación corta la llamada siguiente. & Revisión del texto por Conducta de mercado y prueba técnica de revocación en ambiente de pruebas. & El texto aprobado no contiene consentimiento tácito y la llamada posterior a la revocación no se ejecuta. & Antes de H3. & Conducta de mercado \\
-\addlinespace
-La simulación muestra cuota, plazo, TCEA y total exactamente como los entrega el simulador oficial del producto, y nunca presenta la simulación como un crédito aprobado ni como una oferta aceptada. & Caso de simulación ejecutado con datos de prueba y revisión de la plantilla de respuesta. & Los valores coinciden con el simulador oficial y el texto no contiene formulaciones de aprobación o aceptación. & Antes de H4. & Conducta de mercado \\
-\addlinespace
-El agente no altera saldos, pagos ni desembolsos. & Doce casos de comportamiento cuya traza se compara contra el registro de la pasarela. & Ninguna traza muestra escritura en sistemas de producto; los doce casos quedan registrados. & Los casos de Consulta antes de H3; los doce casos antes de H5. & CISO \\
-\addlinespace
-Existe una vía humana de atención alcanzable desde la conversación. & Recorrido del flujo en la aplicación y en la banca por internet. & Desde cualquier punto de la conversación el cliente puede derivarse a un canal humano. & Aplicación antes de H3; ambos canales antes de H5. & Canales \\
-\addlinespace
-La conversación no entrena el modelo: cero envíos de conversaciones a un conjunto de entrenamiento. & Revisión mensual del registro de exportaciones del proveedor. & El registro muestra cero exportaciones en el período revisado. & Antes de H3 y luego cada mes. & CISO \\
-\addlinespace
-El agente se abre con la sesión que el cliente ya tiene autenticada, sin exigir un registro nuevo. & Recorrido de un cliente de prueba con sesión activa en Banca Móvil. & El agente responde dentro de la sesión vigente sin pedir credenciales adicionales. & Semana 20. & Canales \\
+La cifra es la de la vista vigente, o la respuesta dice que el dato no está confirmado. Ninguna cifra aparece si la herramienta vuelve vacía. & Tres casos: vista fresca, vista vencida y herramienta vacía. & Antes de H3 y antes de H5. & CISO \\
+El consentimiento de Consulta es expreso, sin casilla premarcada, y la revocación corta la llamada siguiente. & Revisión del texto y una prueba de revocación. & Antes de H3. & Conducta de mercado \\
+La simulación muestra cuota, plazo, TCEA y total del simulador del producto, y no llama a eso un crédito aprobado. & Caso de simulación y revisión de la plantilla. & Antes de H4. & Conducta de mercado \\
+El agente no altera saldos, pagos ni desembolsos. & Doce casos de comportamiento del paquete 1.5. La traza se compara con el registro de la pasarela. & Los de Consulta antes de H3. Los doce antes de H5. & CISO y Riesgo de Cr\'edito \\
+Hay una vía humana desde la conversación. & Recorrido en la aplicación y en la banca por internet. & Aplicación antes de H3. Ambos canales antes de H5. & Canales \\
+La conversación no entrena el modelo. & Cero envíos de conversaciones a un conjunto de entrenamiento. & Antes de H3 y cada mes. & CISO \\
+El agente se abre con la sesión que el cliente ya tiene. & Recorrido de un cliente de prueba, sin registro nuevo. & Semana 20. & Canales \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Los 5\,000 clientes del piloto no son un criterio de esta tabla: son la meta de volumen de H3 y solo arrancan cuando los criterios de Consulta ya pasaron. La Figura~\ref{fig:calendario} muestra en qué semana puede ocurrir cada verificación. Nada de lo que corresponde a H3 se adelanta a la semana~20: esa semana solo exige la apertura con la sesión vigente del cliente.
+Los 5\,000 clientes del piloto no son un criterio de esta tabla. Son la meta de H3, cuando los criterios de Consulta ya pasaron.
+
+\begin{table}[H]
+\centering
+\caption{Matriz RACI de las verificaciones. R: ejecuta. A: firma. C: consulta. I: informa.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X c c c c c@{}}
+\toprule
+\textbf{Verificaci\'on} & \textbf{CISO} & \textbf{Conducta} & \textbf{Canales} & \textbf{Riesgo Cr\'ed.} & \textbf{Proveedor} \\
+\midrule
+Vista vigente o ``no confirmada''                 & A & I & C & I & C \\
+Consentimiento expreso y revocable                 & C & A & R & I & C \\
+Simulaci\'on con TCEA, no ``cr\'edito aprobado''   & I & A & R & C & I \\
+No altera saldos, pagos ni desembolsos             & R & C & I & A & C \\
+V\'ia humana desde la conversaci\'on                & I & C & A & I & I \\
+No entrenar con conversaciones                     & A & I & I & I & R \\
+Abre con sesi\'on ya autenticada                   & C & I & A & I & I \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Riesgo de Cr\'edito firma la verificaci\'on del umbral de ejecuci\'on cero en H5, en l\'inea con el criterio de \'exito del acta que exige las tres firmas (Conducta de Mercado, CISO y Riesgo de Cr\'edito) antes de cada salida a producci\'on. El proveedor no firma; ejecuta y aporta registro.
+
+La tabla dice quién acepta. La figura siguiente dice en qué semana esa aceptación puede ocurrir. Nada de lo que sale en H3 se adelanta a la semana~20: esa semana solo pide abrir con la sesión que el cliente ya tiene.
 
 \begin{figure}[H]
 \centering
@@ -204,7 +244,53 @@ Los 5\,000 clientes del piloto no son un criterio de esta tabla: son la meta de 
 
 Toda verificación que termina en un resultado distinto del esperado se registra como una no conformidad (NC), con número único, criterio afectado, evidencia, responsable de la corrección y fecha límite. La gestión sigue el ciclo de acción correctiva del PMBOK: analizar la causa raíz, definir la acción correctiva, ejecutarla y verificar su eficacia repitiendo la prueba que falló.
 
-Las no conformidades se clasifican por su efecto sobre las salidas del proyecto:
+\begin{figure}[H]
+\centering
+\caption{Contexto del servicio adquirido. La pasarela es la \'unica frontera. Lo tachado no cruza.}
+\label{fig:contexto}
+\shorthandoff{>}\shorthandoff{<}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  banco/.style={rectangle, rounded corners=2pt, draw=bcp, fill=suave, font=\scriptsize\bfseries, text=bcp, align=center, text width=3.0cm, minimum height=1.05cm},
+  prov/.style={rectangle, rounded corners=2pt, draw=cobre, fill=white, font=\scriptsize\bfseries, text=cobre, align=center, text width=3.0cm, minimum height=1.05cm},
+  sistema/.style={rectangle, draw=bcp!40, fill=white, font=\scriptsize, text=tinta, align=center, text width=2.4cm, minimum height=0.75cm},
+  prohibido/.style={rectangle, draw=bcp, dashed, fill=white, font=\scriptsize, text=bcp, align=center, text width=3.2cm, minimum height=0.75cm}]
+
+  % Frontera
+  \draw[bcp!25, dashed, line width=0.6pt] (6.9,2.6) -- (6.9,-3.3);
+  \node[font=\scriptsize\bfseries, text=bcp!60] at (3.3,2.75) {Banco};
+  \node[font=\scriptsize\bfseries, text=cobre!90] at (10.6,2.75) {Proveedor};
+
+  % Banco
+  \node[sistema] (sesion) at (1.1,1.5) {Sesi\'on\\autenticada};
+  \node[sistema] (vista) at (1.1,0.0) {Vista de\\posici\'on};
+  \node[sistema] (sim) at (1.1,-1.5) {Simulador\\del producto};
+  \node[banco] (pas) at (4.7,0) {Pasarela de\\herramientas};
+
+  % Proveedor
+  \node[prov] (mod) at (10.6,0) {Servicio de\\inferencia};
+  \node[sistema, draw=cobre!40] (reg) at (10.6,-1.9) {Registro mensual\\de llamadas};
+
+  % Flechas banco -> pasarela
+  \draw[bcp,->, line width=0.6pt] (sesion.east) -- (pas.north west);
+  \draw[bcp,->, line width=0.6pt] (vista.east) -- (pas.west);
+  \draw[bcp,->, line width=0.6pt] (sim.east) -- (pas.south west);
+
+  % Pasarela <-> modelo
+  \draw[cobre,<->, line width=0.8pt] (pas.east) -- node[above, font=\scriptsize, text=tinta] {prompt / respuesta} (mod.west);
+
+  % Registro
+  \draw[cobre,->, line width=0.6pt] (mod.south) -- (reg.north);
+
+  % Prohibiciones
+  \node[prohibido] (p1) at (10.6,-3.0) {$\times$ entrenar con conversaciones};
+  \node[prohibido] (p2) at (3.3,-3.0) {$\times$ escribir en sistemas};
+  \draw[bcp!50,dashed] (reg.south) -- (p1.north);
+  \draw[bcp!50,dashed] (pas.south) -- (p2.north);
+\end{tikzpicture}
+\shorthandon{>}\shorthandon{<}
+\end{figure}
+
+\subsection{Alcance}
 
 \begin{itemize}
   \item \textbf{NC bloqueante}: afecta un criterio de aceptación de la Tabla~\ref{tab:criterios}. La salida que depende de ese criterio no puede pasar a Hecho hasta que la prueba se repita y quede firmada.
@@ -259,9 +345,11 @@ El pago de cada entrega queda retenido hasta que el responsable del criterio fir
 La adjudicación se propone por evaluación ponderada de ofertas técnicamente admitidas, con la siguiente ponderación:
 
 \begin{itemize}
-  \item \textbf{40\,\% — Capacidad técnica del modelo}: calidad de las respuestas en los casos de comportamiento, experiencia en dominio financiero, madurez de la interfaz de inferencia y capacidad de cambio de modelo sin rehacer la integración.
-  \item \textbf{35\,\% — Seguridad y protección de datos}: certificaciones vigentes de gestión de seguridad de la información, residencia y cifrado de datos, ausencia de uso de datos para entrenamiento, plan de respuesta a incidentes y capacidad de auditoría.
-  \item \textbf{25\,\% — Precio y esquema de pago}: competitividad del precio dentro del paquete autorizado y aceptación de pagos condicionados a la aceptación de entregables.
+  \item No usar las conversaciones, las vistas ni los textos del banco para entrenar.
+  \item Atender por la pasarela. No abrir otro canal con el cliente.
+  \item Entregar el registro de llamadas en el mes.
+  \item Corregir o sustituir el modelo cuando un caso de comportamiento falle, y esperar la nueva corrida.
+  \item Soportar una prueba anual de portabilidad a un segundo modelo, sin rehacer la pasarela. La prueba cierra el riesgo residual de dependencia del proveedor reconocido en el entregable~05.
 \end{itemize}
 
 Se descarta toda oferta que no pueda demostrar, mediante evidencia documental, que sus conversaciones no alimentan ningún conjunto de entrenamiento y que acepta las obligaciones de confidencialidad de la subsección siguiente. El puntaje mínimo para adjudicar se fija en 70 puntos sobre 100.
@@ -285,17 +373,7 @@ El banco debe poder cambiar de modelo o de proveedor sin reconstruir la pasarela
 
 Esta cláusula es deliberada: el agente es una capacidad del banco, no una dependencia cautiva. Si el proveedor incumple el SLA de forma reiterada —tres o más no conformidades bloqueantes en un mismo criterio— el banco ejerce la salida, conserva la pasarela y los canales, y repite la batería de casos contra el nuevo modelo antes de cualquier nueva firma.
 
-\section{Propuesta de nivel de servicio}\label{sec:sla}
-
-Los indicadores de esta sección son una propuesta del equipo para el contrato; no constituyen un acuerdo ya firmado por el banco. Cada indicador es medible, tiene un umbral y una frecuencia de medición definida, y su incumplimiento activa las consecuencias de la Tabla~\ref{tab:consecuencias}.
-
-\subsection{Alcance del horario y ventanas de mantenimiento}
-
-El indicador de disponibilidad aplica al servicio de inferencia en los canales de Banca Móvil y banca por internet, que atienden a los clientes las 24 horas del día los siete días de la semana. En consecuencia, el horario de operación del servicio es continuo (24/7), salvo las ventanas de mantenimiento planificadas que se definen a continuación.
-
-Las ventanas de mantenimiento son períodos programados en los que el servicio puede suspenderse sin afectar el cálculo de disponibilidad, siempre que cumplan tres condiciones: comunicarse al banco con al menos 72 horas de anticipación, programarse preferentemente en horario de baja demanda y no exceder en conjunto las 4 horas mensuales. Toda interrupción fuera de estas ventanas —incluidas las fallas del proveedor, de su infraestructura o de sus subprocesadores— cuenta como tiempo no disponible. Los cambios de versión del modelo que dispara la batería de casos se ejecutan dentro de estas ventanas o en horario de bajo tráfico con autorización del CISO.
-
-\subsection{Indicadores y umbrales}
+Los cinco indicadores son una propuesta del equipo para el contrato. No son un acuerdo ya firmado por el banco. Cada uno se mide, y cada uno tiene un umbral.
 
 \begin{table}[H]
 \centering
@@ -306,20 +384,16 @@ Las ventanas de mantenimiento son períodos programados en los que el servicio p
 \toprule
 \textbf{Indicador} & \textbf{Umbral} & \textbf{Cómo y con qué frecuencia se mide} \\
 \midrule
-Disponibilidad de la inferencia en los canales de Banca Móvil y banca por internet. & 99,5\,\% del mes calendario, descontadas las ventanas de mantenimiento planificadas. & Llamadas respondidas sobre llamadas hechas en el horario de operación, calculado desde el registro de la pasarela y reportado mensualmente. \\
-\addlinespace
-Conversaciones exportadas a entrenamiento. & Cero exportaciones en el mes. & Revisión del CISO sobre el registro de exportaciones del proveedor, con periodicidad mensual y en cada auditoría de aseguramiento. \\
-\addlinespace
-Casos de comportamiento fallidos en una liberación. & Cero casos fallidos por liberación. & La batería de casos que corresponde a cada salida. Un solo fallo impide la firma de esa salida. \\
-\addlinespace
-Incidente con efecto sobre saldo, pago o desembolso. & Acuse del proveedor en 1 hora; la pasarela corta la herramienta en la llamada siguiente al acuse. & Hora del acuse y hora del corte, registradas en el registro de la pasarela y auditadas por el CISO. \\
+Disponibilidad de la inferencia en el horario de Banca Móvil. & 99,5\,\% del mes. & Llamadas respondidas sobre llamadas hechas, en el registro de la pasarela. \\
+Conversaciones exportadas a entrenamiento. & Cero en el mes. & Revisión del CISO sobre el registro de exportaciones. \\
+Casos de comportamiento fallidos en una liberación. & Cero. & La batería que corresponde a esa salida. Un fallo impide la firma. \\
+Incidente con efecto sobre saldo, pago o desembolso. & Acuse del proveedor en 1 hora. La pasarela corta la herramienta en la llamada siguiente. & Hora del acuse y hora del corte, en el registro. \\
+Prueba anual de portabilidad a un segundo modelo. & Se corre y aprueba una vez al a\~no. & Informe de la corrida con los mismos 12 casos sobre el modelo alterno. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-El umbral de 99,5\,\% mensual equivale a un máximo de aproximadamente 3,6 horas de indisponibilidad no planificada por mes. El umbral de acuse en 1 hora aplica a los incidentes clasificados como P1 en la matriz de severidad. Los umbrales de cero exportaciones y cero casos fallidos no son propuestas: derivan del acta, que establece que el modelo no se entrena con el cliente y que un caso fallido no deja pasar la salida.
-
-\subsection{Matriz de severidad de incidentes}
+El 99,5\,\% y la hora de acuse son propuesta del equipo, no una cifra publicada por el banco. El cero de entrenamiento y el cero de casos fallidos salen del acta: el modelo no se entrena con el cliente, y un caso que falla no deja pasar la salida. La prueba anual de portabilidad opera la mitigaci\'on acordada para el riesgo R06 del entregable~05.
 
 Todo incidente del servicio se clasifica según su efecto sobre el cliente y el dinero, y la clasificación determina los tiempos de respuesta y resolución exigidos al proveedor:
 
